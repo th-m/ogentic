@@ -1,0 +1,7 @@
+.env.local
+.homepage-demo.local.json
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.playwright-mcp/
