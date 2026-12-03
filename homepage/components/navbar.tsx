@@ -18,9 +18,11 @@ export function Navbar() {
     <header className="border-b bg-background">
       <Container className="flex min-h-17 flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
         <Brand />
-        <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium text-muted-foreground sm:gap-7">
+        <nav aria-label="Main" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-muted-foreground sm:gap-x-7">
           <a className="hover:text-foreground" href="/#capabilities">Capabilities</a>
           <a className="hover:text-foreground" href="/#audience">Who it’s for</a>
+          <a className="hover:text-foreground" href="/design-system">Design System</a>
+          <a className="hover:text-foreground" href="/ide">IDE</a>
         </nav>
         <Button asChild variant="outline" className="hidden sm:inline-flex">
           <a href="/#graph">Graph preview <IconArrowUpRight aria-hidden="true" /></a>
