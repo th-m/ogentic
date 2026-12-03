@@ -3,6 +3,7 @@ import { Features } from "@/components/features";
 import { Heading } from "@/components/heading";
 import { Hero } from "@/components/hero";
 import { readHomepage, type Testimonial } from "@/lib/homepage";
+import { readHomepageGraph } from "@/lib/homepage-graph";
 
 function Quotes({ testimonials }: { testimonials: Testimonial[] }) {
   return (
@@ -18,10 +19,17 @@ function Quotes({ testimonials }: { testimonials: Testimonial[] }) {
 }
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ demo?: string | string[] }> }) {
-  const homepage = await readHomepage((await searchParams).demo === "1").catch((error) => {
-    console.error("Unable to load Ogentic's published homepage", error);
-    return null;
-  });
+  const includeDemo = (await searchParams).demo === "1";
+  const [homepage, graph] = await Promise.all([
+    readHomepage(includeDemo).catch((error) => {
+      console.error("Unable to load Ogentic's published homepage", error);
+      return null;
+    }),
+    readHomepageGraph().catch((error) => {
+      console.error("Unable to load the Ogentic project graph", error);
+      return null;
+    }),
+  ]);
   const published = homepage?.content;
   const metric = homepage?.metric;
   const testimonials = homepage?.testimonials ?? [];
@@ -29,7 +37,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
 
   return (
     <>
-      <Hero content={published ?? null} unavailable={!homepage} />
+      <Hero content={published ?? null} unavailable={!homepage} graph={graph} />
       <Features audience={published?.audience_summary} />
       {(metric || testimonials.length > 0) && (
         <section id="customers" aria-label="Customer stories" className="border-t py-12 md:py-16">

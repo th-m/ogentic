@@ -14,7 +14,7 @@ type Metric = { customer_count: number; measured_on: string };
 export type Testimonial = { quote: string; attribution: string };
 type Demo = { customer_count: number; testimonials: Testimonial[] };
 
-async function readTable<Row>(table: string, filters: Record<string, string>): Promise<Row[]> {
+export async function readTable<Row>(table: string, filters: Record<string, string>): Promise<Row[]> {
   const { OGENTIC_HOMEPAGE_SUPABASE_URL, OGENTIC_HOMEPAGE_SUPABASE_PUBLISHABLE_KEY } = process.env;
   if (!OGENTIC_HOMEPAGE_SUPABASE_URL || !OGENTIC_HOMEPAGE_SUPABASE_PUBLISHABLE_KEY?.startsWith("sb_publishable_")) {
     throw new Error("Configure the Ogentic homepage Supabase URL and publishable key in .env.local");

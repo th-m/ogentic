@@ -23,9 +23,9 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./*"],
+      "@contracts/*": ["../../../contracts/*"],
+      "@features/*": ["../../../features/*"]
     }
   },
   "include": [
