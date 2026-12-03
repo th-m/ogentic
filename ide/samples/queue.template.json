@@ -1,0 +1,26 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "An encrypted SQS queue for practicing CloudFormation JSON authoring.",
+  "Metadata": {
+    "AWSToolsMetrics": {
+      "AWSAgentToolkit": "aws-cloudformation@3"
+    }
+  },
+  "Resources": {
+    "ExampleQueue": {
+      "Type": "AWS::SQS::Queue",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Buffer sample jobs until a worker can read them.",
+          "must": ["Keep server-side encryption enabled."]
+        }
+      },
+      "Properties": {
+        "SqsManagedSseEnabled": true,
+        "VisibilityTimeout": 30
+      }
+    }
+  }
+}

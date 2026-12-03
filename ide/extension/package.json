@@ -1,0 +1,15 @@
+{
+  "name": "ogentic-cloudformation",
+  "displayName": "Ogentic CloudFormation",
+  "description": "CloudFormation template language support for the Ogentic local IDE.",
+  "version": "0.1.0",
+  "publisher": "ogentic",
+  "private": true,
+  "engines": { "vscode": "^1.82.0" },
+  "main": "./extension.cjs",
+  "activationEvents": ["onLanguage:yaml", "onLanguage:json"],
+  "dependencies": {
+    "@aws/cloudformation-languageserver": "1.14.0",
+    "vscode-languageclient": "9.0.1"
+  }
+}

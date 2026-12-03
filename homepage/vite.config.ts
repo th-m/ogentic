@@ -1,0 +1,11 @@
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vite";
+
+const homepage = fileURLToPath(new URL("./", import.meta.url));
+
+export default defineConfig({
+  // The catalog builds into Next.js public assets, so copying that directory would recurse.
+  publicDir: false,
+  css: { postcss: homepage },
+  resolve: { alias: { "@": homepage } },
+});

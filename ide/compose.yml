@@ -1,0 +1,50 @@
+name: ogentic-ide
+
+services:
+  workbench:
+    build:
+      context: .
+      target: workbench
+    network_mode: none
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2
+    environment:
+      # Docker can otherwise copy proxy credentials from the developer's client configuration.
+      - HTTP_PROXY=
+      - HTTPS_PROXY=
+      - FTP_PROXY=
+      - ALL_PROXY=
+      - NO_PROXY=
+      - http_proxy=
+      - https_proxy=
+      - ftp_proxy=
+      - all_proxy=
+      - no_proxy=
+    tmpfs:
+      - /home/coder:uid=1000,gid=1000,mode=0700,size=512m
+      - /tmp:uid=1000,gid=1000,mode=1777,size=256m
+    volumes:
+      - socket:/ide-socket
+  gateway:
+    build:
+      context: .
+      target: gateway
+    depends_on: [workbench]
+    ports:
+      - "127.0.0.1:4174:8080"
+    user: "101:101"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:uid=101,gid=101,mode=0700,size=32m
+    volumes:
+      - socket:/ide-socket:ro
+
+volumes:
+  socket:
