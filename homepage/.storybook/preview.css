@@ -1,0 +1,6 @@
+@import "../app/globals.css";
+
+@theme inline {
+  --font-inter: "Inter Variable", "Avenir Next", system-ui, sans-serif;
+  --font-display: "Manrope Variable", "Avenir Next", system-ui, sans-serif;
+}

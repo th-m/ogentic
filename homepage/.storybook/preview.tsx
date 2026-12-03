@@ -1,6 +1,8 @@
 import { useLayoutEffect, type ReactNode } from "react";
 import type { Preview } from "@storybook/nextjs-vite";
-import "../app/globals.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/manrope";
+import "./preview.css";
 
 function PreviewTheme({ dark, children }: { dark: boolean; children: ReactNode }) {
   useLayoutEffect(() => {
