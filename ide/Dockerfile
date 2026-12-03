@@ -5,9 +5,19 @@ USER 101:101
 ENTRYPOINT ["nginx", "-g", "daemon off;"]
 
 FROM node:24-bookworm-slim AS extension
+ARG TARGETARCH
 WORKDIR /opt/extension
 COPY extension/package*.json ./
-RUN npm ci --omit=dev --ignore-scripts
+# tree-sitter-json 0.24.8 ships an x86-64 binary in its Linux ARM64 prebuild.
+RUN npm ci --omit=dev --ignore-scripts \
+    && if [ "$TARGETARCH" = arm64 ]; then \
+        apt-get update \
+        && apt-get install -y --no-install-recommends g++ make python3 \
+        && rm -rf /var/lib/apt/lists/* \
+        && rm node_modules/tree-sitter-json/prebuilds/linux-arm64/tree-sitter-json.node \
+        && npm_package_config_node_gyp_nodedir=/usr/local npm rebuild tree-sitter-json; \
+    fi \
+    && node -e "require('tree-sitter-json')"
 COPY extension/extension.cjs ./
 
 FROM codercom/code-server:4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9 AS workbench
