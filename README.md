@@ -4,7 +4,7 @@ Run `npm ci` with Node.js 22.12 or newer, then `npm run dev`. The app listens on
 
 ## Design System
 
-Open `/design-system` from the homepage to browse the public catalog. Use `npm run storybook` to develop stories with live reload on port 6006. Add stories under `homepage/stories` and configure controls in each story’s Storybook metadata. The Next.js build includes the static catalog automatically.
+Open `/design-system` from the homepage to browse the public catalog. Use `npm run storybook` to develop stories with live reload on port 6006. Add stories under `apps/ogentic/web/stories` and configure controls in each story’s Storybook metadata. The Next.js build includes the static catalog automatically.
 
 ## Local CloudFormation IDE
 
