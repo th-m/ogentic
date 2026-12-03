@@ -2,7 +2,7 @@
   "name": "ogentic",
   "deploy": {
     "install": "npm ci",
-    "build": "npm run build:storybook && npx --yes @aws-amplifygen3/adapter-nextjs@1.0.2 build apps/ogentic/web",
+    "build": "npm run amplify:bundle",
     "output_directory": "apps/ogentic/web/.amplify"
   }
 }
