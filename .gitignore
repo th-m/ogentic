@@ -5,4 +5,4 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .playwright-mcp/
-homepage/public/design-system/catalog/
+apps/ogentic/web/public/design-system/catalog/

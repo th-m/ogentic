@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "predev": "npm run build:storybook",
-    "dev": "next dev homepage --hostname 127.0.0.1 --port 4173",
+    "dev": "next dev apps/ogentic/web --hostname 127.0.0.1 --port 4173",
     "prebuild": "npm run build:storybook",
-    "build": "next build homepage",
-    "start": "next start homepage --hostname 127.0.0.1 --port 4173",
-    "storybook": "storybook dev --config-dir homepage/.storybook --host 127.0.0.1 --port 6006",
-    "build:storybook": "storybook build --config-dir homepage/.storybook --output-dir homepage/public/design-system/catalog",
+    "build": "next build apps/ogentic/web",
+    "start": "next start apps/ogentic/web --hostname 127.0.0.1 --port 4173",
+    "storybook": "storybook dev --config-dir apps/ogentic/web/.storybook --host 127.0.0.1 --port 6006",
+    "build:storybook": "storybook build --config-dir apps/ogentic/web/.storybook --output-dir apps/ogentic/web/public/design-system/catalog",
     "ide:up": "docker compose -f ide/compose.yml up --build --detach",
     "ide:down": "docker compose -f ide/compose.yml down --volumes"
   },
