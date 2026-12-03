@@ -6,6 +6,19 @@ Run `npm ci` with Node.js 22.12 or newer, then `npm run dev`. The app listens on
 
 Open `/design-system` from the homepage to browse the public catalog. Use `npm run storybook` to develop stories with live reload on port 6006. Add stories under `apps/ogentic/web/stories` and configure controls in each story’s Storybook metadata. The Next.js build includes the static catalog automatically.
 
+## Amplify Gen 3
+
+Build locally with Docker, then upload the bundle to Amplify. Use an AWS CLI that supports `aws amplifygen3` and sign in to the `thom_mango_sandbox` profile.
+
+```sh
+npm run amplify:build
+npm run amplify:deploy -- preview
+```
+
+The build uses the checked-out Git commit and packages Next.js and Storybook for Linux ARM64. Local environment files and uncommitted edits stay outside the bundle. The deploy command defaults to preview. After verifying preview, run `npm run amplify:deploy -- production` from the same commit to publish the same artifact. Amplify provides the Supabase variables at runtime.
+
+Set `OGENTIC_AWS_CLI` if the Gen 3 CLI is outside your PATH. Set `OGENTIC_AWS_PROFILE` to use another profile for AWS account `396608773802`.
+
 ## Local CloudFormation IDE
 
 1. With Docker Engine 28 or newer and Docker Compose available, run `npm run ide:up` from the checkout. The image build downloads the editor dependencies, validation tools, and CloudFormation schemas.

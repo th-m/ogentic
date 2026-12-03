@@ -6,3 +6,6 @@ next-env.d.ts
 *.tsbuildinfo
 .playwright-mcp/
 apps/ogentic/web/public/design-system/catalog/
+
+/.amplify/
+/apps/ogentic/web/.amplify/
