@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package ogentic.homepage.v1;
+
+import "ogentic/ontology/v1/options.proto";
+
+option (ogentic.ontology.v1.ontology) = {
+  iri: "https://ogentic.com/ontology/homepage"
+};
+
+message HomepageContent {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/homepage/HomepageContent"
+    kind: ENTITY
+    schema: "public"
+    table: "homepage_content"
+    paired_fields: { left: "cta_label" right: "cta_url" }
+  };
+
+  optional string page_key = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/homepage/pageKey"
+    column: "page_key"
+    required: true
+    primary_key: true
+    nonblank: true
+  }];
+  optional string headline = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/homepage/headline"
+    column: "headline"
+    required: true
+    nonblank: true
+  }];
+  optional string product_summary = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/homepage/productSummary"
+    column: "product_summary"
+    required: true
+    nonblank: true
+  }];
+  optional string audience_summary = 4 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/homepage/audienceSummary"
+    column: "audience_summary"
+    required: true
+    nonblank: true
+  }];
+  optional string cta_label = 5 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/homepage/ctaLabel"
+    column: "cta_label"
+    nonblank: true
+  }];
+  optional string cta_url = 6 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/homepage/ctaUrl"
+    column: "cta_url"
+    nonblank: true
+  }];
+  optional string published_at = 7 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/homepage/publishedAt"
+    column: "published_at"
+    format: TIMESTAMP
+  }];
+}

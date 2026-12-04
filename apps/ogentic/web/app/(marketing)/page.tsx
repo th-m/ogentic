@@ -1,9 +1,14 @@
+import type { VerifiedEntity } from "@contracts/domains/projects/api-components";
 import { Container } from "@/components/container";
 import { Features } from "@/components/features";
 import { Heading } from "@/components/heading";
 import { Hero } from "@/components/hero";
 import { readHomepage, type Testimonial } from "@/lib/homepage";
 import { readHomepageGraph } from "@/lib/homepage-graph";
+import type { HomepageContent, HomepageContentCompatibilityVersion } from "../../../../../ontology/projects/ogentic-homepage/generated/types.ts";
+
+type MarketingHomepageContent = VerifiedEntity<HomepageContent, HomepageContentCompatibilityVersion,
+  "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5">;
 
 function Quotes({ testimonials }: { testimonials: Testimonial[] }) {
   return (
@@ -30,7 +35,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
       return null;
     }),
   ]);
-  const published = homepage?.content;
+  const published: MarketingHomepageContent | null | undefined = homepage?.content;
   const metric = homepage?.metric;
   const testimonials = homepage?.testimonials ?? [];
   const demo = homepage?.demo;
@@ -38,7 +43,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
   return (
     <>
       <Hero content={published ?? null} unavailable={!homepage} graph={graph} />
-      <Features audience={published?.audience_summary} />
+      <Features audience={published?.audienceSummary} />
       {(metric || testimonials.length > 0) && (
         <section id="customers" aria-label="Customer stories" className="border-t py-12 md:py-16">
           <Container>

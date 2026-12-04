@@ -1,0 +1,18 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ogentic.com/ontology/homepage> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:4b960120d355d6381e4787c48ae663e393b2f629c4766a50565513307f924530> .
+
+<https://ogentic.com/ontology/homepage/HomepageContent> a owl:Class ; rdfs:label "HomepageContent" .
+<https://ogentic.com/ontology/homepage/pageKey> a owl:DatatypeProperty ; rdfs:label "page_key" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/headline> a owl:DatatypeProperty ; rdfs:label "headline" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/productSummary> a owl:DatatypeProperty ; rdfs:label "product_summary" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/audienceSummary> a owl:DatatypeProperty ; rdfs:label "audience_summary" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/ctaLabel> a owl:DatatypeProperty ; rdfs:label "cta_label" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/ctaUrl> a owl:DatatypeProperty ; rdfs:label "cta_url" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/publishedAt> a owl:DatatypeProperty ; rdfs:label "published_at" ; rdfs:range xsd:dateTime .

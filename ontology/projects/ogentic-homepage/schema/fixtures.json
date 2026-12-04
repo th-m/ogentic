@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "name": "published homepage uses the default CTA when both fields are absent",
+      "instances": [
+        {
+          "iri": "urn:ogentic:fixture:homepage:default-cta",
+          "entity": "https://ogentic.com/ontology/homepage/HomepageContent",
+          "fields": {
+            "pageKey": "home",
+            "headline": "See how your app fits together",
+            "productSummary": "Inspect your application graph.",
+            "audienceSummary": "For platform engineers.",
+            "publishedAt": "2026-12-04T00:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "homepage can publish an explicit CTA",
+      "instances": [
+        {
+          "iri": "urn:ogentic:fixture:homepage:explicit-cta",
+          "entity": "https://ogentic.com/ontology/homepage/HomepageContent",
+          "fields": {
+            "pageKey": "home",
+            "headline": "See how your app fits together",
+            "productSummary": "Inspect your application graph.",
+            "audienceSummary": "For platform engineers.",
+            "ctaLabel": "Explore Ogentic",
+            "ctaUrl": "/#graph"
+          }
+        }
+      ]
+    },
+    {
+      "name": "the headline is required",
+      "conforms": false,
+      "instances": [
+        {
+          "iri": "urn:ogentic:fixture:homepage:missing-headline",
+          "entity": "https://ogentic.com/ontology/homepage/HomepageContent",
+          "fields": {
+            "pageKey": "home",
+            "productSummary": "Inspect your application graph.",
+            "audienceSummary": "For platform engineers."
+          }
+        }
+      ]
+    },
+    {
+      "name": "a CTA must provide its label and URL together",
+      "conforms": false,
+      "instances": [
+        {
+          "iri": "urn:ogentic:fixture:homepage:incomplete-cta",
+          "entity": "https://ogentic.com/ontology/homepage/HomepageContent",
+          "fields": {
+            "pageKey": "home",
+            "headline": "See how your app fits together",
+            "productSummary": "Inspect your application graph.",
+            "audienceSummary": "For platform engineers.",
+            "ctaLabel": "Explore Ogentic"
+          }
+        }
+      ]
+    }
+  ]
+}

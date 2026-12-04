@@ -1,0 +1,86 @@
+name: Ontology
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'ogentic/ontology/**']
+
+permissions:
+  contents: read
+
+jobs:
+  ontology-contracts:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.10-bookworm
+        env:
+          POSTGRES_PASSWORD: ontology-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      ONTOLOGY_POSTGRES_URL: postgres://postgres:ontology-ci@127.0.0.1:5432/postgres
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Install the pinned Rust toolchain
+        run: rustup show
+        working-directory: ontology
+      - name: Install sqlc
+        run: |
+          curl --fail --silent --show-error --location https://downloads.sqlc.dev/sqlc_1.31.1_linux_amd64.tar.gz --output /tmp/ogentic-sqlc.tar.gz
+          mkdir -p /tmp/ogentic-sqlc
+          tar -xzf /tmp/ogentic-sqlc.tar.gz --directory /tmp/ogentic-sqlc sqlc
+          printf '%s\n' '0496fbc18f603e2fbd10c752942d1389a1fa9bc3d18de7243ec00cccd611575f  /tmp/ogentic-sqlc/sqlc' | sha256sum -c -
+          printf '%s\n' /tmp/ogentic-sqlc >> "$GITHUB_PATH"
+      - name: Apply migrations and exercise draft and release workflow
+        run: |
+          psql "$ONTOLOGY_POSTGRES_URL" -v ON_ERROR_STOP=1 -f supabase/tests/ontology/postgres-bootstrap.sql
+          for migration in supabase/migrations/*.sql; do
+            psql "$ONTOLOGY_POSTGRES_URL" -v ON_ERROR_STOP=1 -f "$migration"
+          done
+          psql "$ONTOLOGY_POSTGRES_URL" -v ON_ERROR_STOP=1 -f supabase/tests/ontology/workflow.sql
+      - name: Verify ontologies against the Git base
+        env:
+          ONTOLOGY_GIT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" = push && "$GITHUB_REF" = refs/heads/ogentic/ontology/* ]]; then
+            ONTOLOGY_GIT_BASE=$(git merge-base HEAD origin/main)
+          fi
+          if [[ "$ONTOLOGY_GIT_BASE" =~ ^[0-9a-f]{40}$ && "$ONTOLOGY_GIT_BASE" != 0000000000000000000000000000000000000000 ]]; then
+            npm run check:ontologies -- --base "$ONTOLOGY_GIT_BASE"
+          else
+            npm run check:ontologies
+          fi
+      - name: Check PostgreSQL bindings and stored queries
+        run: |
+          sqlc diff
+          sqlc vet
+          node --experimental-strip-types tools/check-ontology-postgres.ts
+      - name: Compile and test the Rust workspace
+        run: OGENTIC_ONTOLOGY_TEST_DATABASE_URL="$ONTOLOGY_POSTGRES_URL" cargo test --locked --manifest-path ontology/Cargo.toml --workspace -- --include-ignored
+      - name: Check TypeScript and project bindings
+        run: |
+          npm exec --no -- next typegen apps/ogentic/web
+          npm exec --no -- tsc --noEmit --project apps/ogentic/web/tsconfig.json
+          npm exec --no -- tsc --noEmit --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --allowImportingTsExtensions tools/check-ontology-projects.ts tools/check-ontology-postgres.ts tools/record-ontology-deployment.ts tools/test-ontology-compatibility.ts
+          shopt -s globstar
+          npm exec --no -- tsc --noEmit --skipLibCheck --target es2022 --module esnext --moduleResolution bundler ontology/projects/*/generated/wire/typescript/**/*_pb.ts
+          npm run check:app-specs
+          npm run test:app-specs
+      - name: Exercise additive and breaking changes in the bound components
+        run: node --experimental-strip-types tools/test-ontology-compatibility.ts

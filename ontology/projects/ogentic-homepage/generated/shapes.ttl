@@ -1,0 +1,29 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> a sh:NodeShape ; sh:targetClass <https://ogentic.com/ontology/homepage/HomepageContent> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> sh:property <urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/1> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/1> a sh:PropertyShape ; sh:path <https://ogentic.com/ontology/homepage/pageKey> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]" .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> sh:property <urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/2> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/2> a sh:PropertyShape ; sh:path <https://ogentic.com/ontology/homepage/headline> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]" .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> sh:property <urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/3> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/3> a sh:PropertyShape ; sh:path <https://ogentic.com/ontology/homepage/productSummary> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]" .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> sh:property <urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/4> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/4> a sh:PropertyShape ; sh:path <https://ogentic.com/ontology/homepage/audienceSummary> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]" .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> sh:property <urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/5> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/5> a sh:PropertyShape ; sh:path <https://ogentic.com/ontology/homepage/ctaLabel> ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]" .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> sh:property <urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/6> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/6> a sh:PropertyShape ; sh:path <https://ogentic.com/ontology/homepage/ctaUrl> ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]" .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> sh:property <urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/7> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/7> a sh:PropertyShape ; sh:path <https://ogentic.com/ontology/homepage/publishedAt> ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:pattern "^([1-9][0-9]{3}|0[1-9][0-9]{2}|00[1-9][0-9]|000[1-9])-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?(Z|[+-](0[0-9]|1[0-3]):[0-5][0-9]|[+-]14:00)$" .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132> sh:node <urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/pair/0> .
+<urn:ogentic:ontology:shape:cafe6fe13123024653c73e65628856e96bbfef461eb306ca3321deb9905cf132/pair/0> a sh:NodeShape ; sh:or (
+  [ sh:property [ sh:path <https://ogentic.com/ontology/homepage/ctaLabel> ; sh:minCount 1 ], [ sh:path <https://ogentic.com/ontology/homepage/ctaUrl> ; sh:minCount 1 ] ]
+  [ sh:property [ sh:path <https://ogentic.com/ontology/homepage/ctaLabel> ; sh:maxCount 0 ], [ sh:path <https://ogentic.com/ontology/homepage/ctaUrl> ; sh:maxCount 0 ] ]
+) .
+

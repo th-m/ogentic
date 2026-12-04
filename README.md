@@ -34,6 +34,10 @@ Use TanStack CLI for library, documentation, and add-on discovery. TanStack Inte
 
 Use an app specification to describe Supabase PostgREST tables or AWS API Gateway HTTP API routes and targets. Run `npm run check:app-specs` to validate the declarations. [App API component guide](docs/app-api-components.md)
 
+## Project ontologies
+
+Open `/projects` to author and verify project ontologies. Verified Protobuf revisions generate Rust, TypeScript, and PostgreSQL contracts. The editor opens a PR for review and type checking. [Ontology workflow and setup](docs/ontology-workflow.md)
+
 ## Amplify Gen 3
 
 Build locally with Docker, then upload the bundle to Amplify. Use an AWS CLI that supports `aws amplifygen3` and sign in to the `thom_mango_sandbox` profile.
