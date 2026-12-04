@@ -63,7 +63,10 @@ test("Vector Buckets show their indexes while hosted availability remains unveri
 test("Vector Buckets reject invalid index names, duplicate indexes, dimensions, and metrics", () => {
   const [index] = bucket.indexes;
   const resourceFor = lookup(project, table);
-  assert.throws(() => resolveVectorResource({ ...bucket, indexes: [{ ...index, name: "Not valid" }] }, resourceFor), /Invalid Vector Bucket index name/);
+  for (const name of ["Not valid", "a".repeat(46)]) {
+    assert.throws(() => resolveVectorResource({ ...bucket, indexes: [{ ...index, name }] }, resourceFor), /Invalid Vector Bucket index name/);
+  }
+  assert.doesNotThrow(() => resolveVectorResource({ ...bucket, indexes: [{ ...index, name: "documents.v2" }] }, resourceFor));
   assert.throws(() => resolveVectorResource({ ...bucket, indexes: [index, index] }, resourceFor), /Duplicate Vector Bucket index/);
   for (const dimensions of [0, 1.25, 4097]) {
     assert.throws(() => resolveVectorResource({ ...bucket, indexes: [{ ...index, dimensions }] }, resourceFor), /from 1 to 4096/);

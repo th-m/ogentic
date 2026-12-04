@@ -9,7 +9,7 @@ import {
 const postgresDistances = new Set(["cosine", "l2", "inner-product"]);
 const bucketDistances = new Set(["cosine", "euclidean"]);
 const postgresIndexes = new Set(["hnsw", "ivfflat"]);
-const storageVectorName = /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/;
+const vectorIndexName = /^[a-z0-9][a-z0-9.-]{1,43}[a-z0-9]$/;
 
 function checkDimensions(dimensions: number, maximum: number, label: string) {
   if (!Number.isInteger(dimensions) || dimensions < 1 || dimensions > maximum) {
@@ -53,12 +53,10 @@ export function resolveVectorResource(
     };
   }
 
-  if (!storageVectorName.test(resource.name)) {
-    throw new Error(`Invalid Vector Bucket name "${resource.name}"`);
-  }
+  if (!resource.name.trim()) throw new Error("A Vector Bucket name must be nonempty");
   const indexNames = new Set<string>();
   const details = resource.indexes.map((index) => {
-    if (!storageVectorName.test(index.name)) throw new Error(`Invalid Vector Bucket index name "${index.name}"`);
+    if (!vectorIndexName.test(index.name)) throw new Error(`Invalid Vector Bucket index name "${index.name}"`);
     if (indexNames.has(index.name)) throw new Error(`Duplicate Vector Bucket index "${index.name}"`);
     indexNames.add(index.name);
     if (!bucketDistances.has(index.distance)) {
