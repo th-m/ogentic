@@ -72,7 +72,11 @@ if (supabaseStreams.length) {
   const directory = mkdtempSync(join(tmpdir(), "ogentic-supabase-test-"));
   const project = basename(directory).toLowerCase();
   const configPath = join(directory, "supabase", "config.jsonc");
-  const cli = (args) => run("npm", ["exec", "--yes", "--package=supabase@3.5.0", "--", "supabase", ...args, "--workdir", directory], { cwd: directory });
+  const cli = (args, options) => run(
+    "npm",
+    ["exec", "--yes", "--package=supabase@3.5.0", "--", "supabase", ...args, "--workdir", directory],
+    { cwd: directory, ...options },
+  );
   let attemptedStart = false;
   try {
     const automation = supabaseStreams.includes("automation");
@@ -84,7 +88,10 @@ if (supabaseStreams.length) {
     if (!automation) excluded.push("edge-runtime");
     console.log("Starting disposable Supabase services");
     attemptedStart = true;
-    cli(["start", "--exclude", excluded.join(",")]);
+    cli(["start", "--exclude", excluded.join(",")], {
+      stdio: ["ignore", "pipe", "inherit"],
+      timeout: 8 * 60 * 1000,
+    });
     const status = JSON.parse(cli(["status", "-o", "json"]));
     const url = new URL(status.API_URL);
     if (!["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)) throw new Error("Expected a loopback Supabase URL");
@@ -106,15 +113,17 @@ if (supabaseStreams.length) {
     console.error(error.message);
     process.exitCode = 1;
   } finally {
+    let stopped = true;
     if (attemptedStart && existsSync(configPath)) {
       try {
         cli(["stop", "--no-backup"]);
       } catch (error) {
-        console.error(`Could not stop disposable project "${project}": ${error.message}`);
+        console.error(`Could not stop disposable project "${project}" in ${directory}: ${error.message}`);
         process.exitCode = 1;
+        stopped = false;
       }
     }
-    rmSync(directory, { recursive: true, force: true });
+    if (stopped) rmSync(directory, { recursive: true, force: true });
   }
 }
 
