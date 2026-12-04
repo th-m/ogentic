@@ -1,0 +1,7 @@
+{
+  "name": "@ogentic/web",
+  "private": true,
+  "dependencies": {
+    "@tanstack/react-table": "9.3.1"
+  }
+}

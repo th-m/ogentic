@@ -6,6 +6,24 @@ Run `npm ci` with Node.js 22.12 or newer, then `npm run dev`. The app listens on
 
 Open `/design-system` from the homepage to browse the public catalog. Use `npm run storybook` to develop stories with live reload on port 6006. Add stories under `apps/ogentic/web/stories` and configure controls in each story’s Storybook metadata. The Next.js build includes the static catalog automatically.
 
+Use shadcn/ui as the UI foundation and TanStack as the application utility layer across Ogentic projects. Use Aceternity UI for interactive and visual elements that build on the existing homepage theme. See the [feature component guide](docs/feature-components.md) for compositions and the Data Table reference. [shadcn/ui docs](https://ui.shadcn.com/docs) · [Aceternity UI components](https://ui.aceternity.com/components) · [TanStack libraries](https://tanstack.com/libraries)
+
+After `npm ci`, open the checkout root in Codex, Claude Code, or Grok Build. Trust the checkout and enable the project's `shadcn` MCP server if prompted. It searches both public registries. Run the equivalent CLI commands from the checkout root. The launcher targets the web workspace, and component dependencies use the root npm lockfile.
+
+```sh
+npm run shadcn -- docs dialog
+npm run shadcn -- search @aceternity --query bento-grid
+npm run shadcn -- add @aceternity/bento-grid --dry-run
+npm exec -- tanstack libraries --json
+npm exec -- intent list --json
+```
+
+Use TanStack CLI for library, documentation, and add-on discovery. TanStack Intent loads skills shipped with the installed libraries. The shared agent instructions describe how to use both tools. [TanStack CLI](https://tanstack.com/cli/latest) · [TanStack Intent](https://tanstack.com/intent/latest)
+
+## App API components
+
+Use an app specification to describe Supabase PostgREST tables or AWS API Gateway HTTP API routes and targets. Run `npm run check:app-specs` to validate the declarations. [App API component guide](docs/app-api-components.md)
+
 ## Amplify Gen 3
 
 Build locally with Docker, then upload the bundle to Amplify. Use an AWS CLI that supports `aws amplifygen3` and sign in to the `thom_mango_sandbox` profile.

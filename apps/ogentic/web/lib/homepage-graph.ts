@@ -1,4 +1,5 @@
 import type { GraphNode, HomepageGraph } from "@contracts/domains/projects/graph";
+import { homepageTables } from "@/app-spec";
 import { readTable } from "./homepage";
 
 type RepositoryRow = { owner: string; name: string };
@@ -37,11 +38,11 @@ function toGraphNode({ kind, name, summary, facts, sources }: NodeRow, repositor
 }
 
 export async function readHomepageGraph(): Promise<HomepageGraph | null> {
-  const [project] = await readTable<ProjectRow>("ogentic_graph_projects", {
+  const [project] = await readTable<ProjectRow>(homepageTables.projects, {
     select: [
-      "repository:ogentic_graph_repositories(owner,name)",
-      "nodes:ogentic_graph_nodes(node_key,kind,name,summary,facts," +
-        "sources:ogentic_graph_node_sources(source_key,label,path,commit_sha,line_start,line_end))",
+      `repository:${homepageTables.repositories}(owner,name)`,
+      `nodes:${homepageTables.nodes}(node_key,kind,name,summary,facts,` +
+        `sources:${homepageTables.sources}(source_key,label,path,commit_sha,line_start,line_end))`,
     ].join(","),
     slug: "eq.ogentic-homepage",
     "nodes.sources.order": "source_key",

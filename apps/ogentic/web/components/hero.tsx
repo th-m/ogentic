@@ -1,12 +1,16 @@
 import { IconArrowDown, IconArrowUpRight } from "@tabler/icons-react";
+import { resolveAppApis } from "@contracts/domains/projects/api-components";
 import type { HomepageGraph } from "@contracts/domains/projects/graph";
 import { HomepageGraphPreview } from "@features/projects/inspect-graph/homepage-graph";
+import { appSpec } from "@/app-spec";
 import type { HomepageCopy } from "@/lib/homepage";
 import { Container } from "./container";
 import { GradientDivider } from "./gradient-divider";
 import { Heading } from "./heading";
 import { Subheading } from "./subheading";
 import { Button } from "./ui/button";
+
+const homepageApis = resolveAppApis(appSpec);
 
 export function Hero({ content, unavailable, graph }: {
   content: HomepageCopy | null;
@@ -48,7 +52,7 @@ export function Hero({ content, unavailable, graph }: {
             </Button>
           </div>
         </div>
-        <HomepageGraphPreview graph={graph} />
+        <HomepageGraphPreview graph={graph} apis={homepageApis} />
       </Container>
       <GradientDivider />
     </section>

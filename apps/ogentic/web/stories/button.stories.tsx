@@ -21,3 +21,4 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
 export const Outline: Story = { args: { variant: "outline" } };
+export const Destructive: Story = { args: { variant: "destructive", children: "Delete workspace" } };
