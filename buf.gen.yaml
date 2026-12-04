@@ -1,0 +1,9 @@
+version: v2
+plugins:
+  - local: protoc-gen-es
+    out: contracts/generated
+    opt:
+      - target=ts
+      - import_extension=ts
+      - erasable_syntax=true
+      - rewrite_imports=**/buf/validate/validate_pb.js:@bufbuild/protovalidate/gen

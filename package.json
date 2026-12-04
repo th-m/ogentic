@@ -15,10 +15,13 @@
     "build": "next build apps/ogentic/web",
     "start": "next start apps/ogentic/web --hostname 127.0.0.1 --port 4173",
     "storybook": "storybook dev --config-dir apps/ogentic/web/.storybook --host 127.0.0.1 --port 6006",
-    "prebuild:storybook": "npm run check:app-specs",
+    "prebuild:storybook": "npm run check:app-specs && npm run check:harness-graph",
     "build:storybook": "storybook build --config-dir apps/ogentic/web/.storybook --output-dir apps/ogentic/web/public/design-system/catalog",
     "check:app-specs": "node --experimental-strip-types tools/check-app-specs.mjs",
     "test:app-specs": "node --experimental-strip-types --test tools/app-specs.test.mjs tools/tests/supabase/*.test.mjs",
+    "generate:harness-contracts": "buf lint && buf generate && buf build --as-file-descriptor-set --exclude-source-info -o contracts/rust/graph.binpb",
+    "check:harness-graph": "node --experimental-strip-types tools/check-harness-graph.mjs",
+    "test:harness-graph": "node --experimental-strip-types --test tools/tests/harness-graph.test.mjs",
     "test:supabase-integrations": "node tools/test-supabase-integrations.mjs",
     "shadcn": "cd apps/ogentic/web && shadcn",
     "ide:up": "docker compose -f ide/compose.yml up --build --detach",
@@ -28,10 +31,14 @@
     "amplify:deploy": "node tools/amplify.mjs deploy"
   },
   "dependencies": {
+    "@bufbuild/protobuf": "2.17.0",
+    "@bufbuild/protovalidate": "1.3.0",
     "@radix-ui/react-slot": "^1.3.0",
     "@tabler/icons-react": "^3.44.0",
+    "ajv": "8.20.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "effect": "3.22.6",
     "motion": "^12.42.2",
     "next": "16.5.0",
     "radix-ui": "^1.8.1",
@@ -40,6 +47,8 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@bufbuild/buf": "1.76.0",
+    "@bufbuild/protoc-gen-es": "2.17.0",
     "@fontsource-variable/inter": "5.3.0",
     "@fontsource-variable/manrope": "5.3.0",
     "@storybook/addon-docs": "11.0.1",

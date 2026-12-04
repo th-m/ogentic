@@ -1,5 +1,13 @@
 # Ogentic
 
+Ogentic is an AI harness and development factory. Build the UI so users can express foundational decisions about projects, applications, environments, and components. Store those decisions as explicit constraints the harness can validate and use during development. AWS Threads custom harness integration is planned. Use the same versioned project contracts for Ogentic and other projects.
+
+## Harness contracts
+
+- Define shared node layers, relationships, and transfer messages in the [versioned Protobuf contract](contracts/proto/ogentic/harness/v1/graph.proto). Add field rules with Protovalidate. Generate TypeScript bindings with Protobuf-ES and Rust bindings with Prost. Preserve existing field numbers and reserve numbers and names when removing fields.
+- Run validation after decoding. Use Effect for TypeScript workflows and typed failures. Validate graph-wide relationship rules and port schemas before returning data to a consumer.
+- Keep node input, generated code, and provider deployment configuration tied to explicit versions. Follow the [harness graph guide](docs/harness-graph.md) for verification and the pending schema persistence, component binding, code generation, and AWS Threads work.
+
 <!-- intent-skills:start -->
 ## Skill loading
 

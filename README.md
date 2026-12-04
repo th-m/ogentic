@@ -1,6 +1,16 @@
 # Ogentic
 
+Ogentic is an AI harness and development factory. Its UI is being built so users can make foundational project decisions, such as what an application must do, where it runs, and which data its components exchange. Ogentic records those decisions as versioned, validated constraints that the AI harness can build and verify against.
+
+The project graph represents those decisions as typed nodes and relationships. The current homepage demonstrates graph inspection using its own frontend, data reader, and Supabase schema. A future integration with the AWS Threads custom harness tool will use the same contracts to define and manage other projects.
+
+## Getting started
+
 Run `npm ci` with Node.js 22.12 or newer, then `npm run dev`. The app listens on `http://127.0.0.1:4173`. Use `npm run build` and `npm start` to serve the production build.
+
+## Harness contracts
+
+Versioned Protobuf files define the shared node, relationship, and data-transfer contracts for TypeScript and Rust. Protovalidate checks message constraints. The graph validator checks relationships and input/output compatibility, and Effect runs the TypeScript validation and data-transfer workflow. See the [harness graph guide](docs/harness-graph.md) for generation, verification, and the schema storage and harness integration to-dos.
 
 ## Design System
 

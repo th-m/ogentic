@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "id": "ogentic",
+      "name": "Ogentic",
+      "project": {
+        "objective": "Let application teams inspect how the Ogentic homepage is connected.",
+        "acceptanceCriteria": [
+          "Show the frontend, server-side data reader, and database with links to their source."
+        ]
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Preview",
+      "environment": { "stage": "STAGE_PREVIEW" }
+    },
+    {
+      "id": "website",
+      "name": "Ogentic website",
+      "application": { "purpose": "Show the project graph and design system." }
+    },
+    {
+      "id": "homepage",
+      "name": "Ogentic homepage",
+      "frontend": { "framework": "Next.js" },
+      "inputs": [{ "id": "content", "schemaId": "homepage-copy-v1" }]
+    },
+    {
+      "id": "data-reader",
+      "name": "Homepage data reader",
+      "backend": { "runtime": "Next.js server" },
+      "constraints": ["Read only published homepage copy from the Supabase Data API."],
+      "inputs": [{ "id": "published-copy", "schemaId": "homepage-copy-v1" }],
+      "outputs": [{ "id": "content", "schemaId": "homepage-copy-v1" }]
+    },
+    {
+      "id": "content-db",
+      "name": "Homepage database",
+      "database": { "engine": "PostgreSQL" },
+      "outputs": [{ "id": "copy", "schemaId": "homepage-copy-v1" }]
+    },
+    {
+      "id": "hosting",
+      "name": "Preview hosting",
+      "infrastructure": { "provider": "AWS", "resourceType": "Amplify Gen 3" }
+    }
+  ],
+  "relationships": [
+    { "id": "project-preview", "sourceId": "ogentic", "targetId": "preview", "contains": {} },
+    { "id": "project-website", "sourceId": "ogentic", "targetId": "website", "contains": {} },
+    { "id": "website-homepage", "sourceId": "website", "targetId": "homepage", "contains": {} },
+    { "id": "website-reader", "sourceId": "website", "targetId": "data-reader", "contains": {} },
+    { "id": "website-db", "sourceId": "website", "targetId": "content-db", "contains": {} },
+    { "id": "preview-hosting", "sourceId": "preview", "targetId": "hosting", "contains": {} },
+    { "id": "website-preview", "sourceId": "website", "targetId": "preview", "deploysTo": {} },
+    {
+      "id": "database-to-reader",
+      "sourceId": "content-db",
+      "targetId": "data-reader",
+      "dataFlow": { "outputPort": "copy", "inputPort": "published-copy" }
+    },
+    {
+      "id": "reader-to-homepage",
+      "sourceId": "data-reader",
+      "targetId": "homepage",
+      "dataFlow": { "outputPort": "content", "inputPort": "content" }
+    }
+  ],
+  "dataSchemas": [
+    {
+      "id": "homepage-copy-v1",
+      "jsonSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["headline", "product_summary", "audience_summary", "cta_label", "cta_url"],
+        "properties": {
+          "headline": { "type": "string" },
+          "product_summary": { "type": "string" },
+          "audience_summary": { "type": "string" },
+          "cta_label": { "type": ["string", "null"] },
+          "cta_url": { "type": ["string", "null"] }
+        }
+      }
+    }
+  ]
+}
