@@ -3,7 +3,9 @@
 import { IconArrowUpRight, IconDatabase, IconLayoutSidebarRight, IconPackage, IconRelationManyToMany, IconServer } from "@tabler/icons-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment, useRef, useState } from "react";
+import type { ResolvedApiComponent } from "@contracts/domains/projects/api-components";
 import { homepageGraphNodeKeys, type HomepageGraph, type HomepageGraphNodeKey } from "@contracts/domains/projects/graph";
+import { ApiConnections } from "./api-connections";
 
 const appearance = {
   homepage: { Icon: IconPackage, tone: "tone-app" },
@@ -16,7 +18,7 @@ const connections = [
   { from: "data-reader", to: "database-schema", outgoing: "Reads tables defined by", incoming: "Defines tables read by" },
 ] as const;
 
-function GraphWorkspace({ graph }: { graph: HomepageGraph }) {
+function GraphWorkspace({ graph, apis }: { graph: HomepageGraph; apis: readonly ResolvedApiComponent[] }) {
   const [selected, setSelected] = useState<HomepageGraphNodeKey>("homepage");
   const buttons = useRef<Partial<Record<HomepageGraphNodeKey, HTMLButtonElement | null>>>({});
   const active = graph[selected];
@@ -109,12 +111,18 @@ function GraphWorkspace({ graph }: { graph: HomepageGraph }) {
             </li>
           ))}
         </ul>
+        {selected === "homepage" && apis.length > 0 && (
+          <div className="mt-4"><ApiConnections apis={apis} headingAs="h4" /></div>
+        )}
       </aside>
     </div>
   );
 }
 
-export function HomepageGraphPreview({ graph }: { graph: HomepageGraph | null }) {
+export function HomepageGraphPreview({ graph, apis }: {
+  graph: HomepageGraph | null;
+  apis: readonly ResolvedApiComponent[];
+}) {
   const reducedMotion = useReducedMotion();
 
   return (
@@ -132,10 +140,11 @@ export function HomepageGraphPreview({ graph }: { graph: HomepageGraph | null })
           <span className="graph-icon tone-environment" aria-hidden="true"><IconRelationManyToMany size={21} /></span>
           <h2 id="graph-title" className="text-base font-semibold sm:text-lg">Ogentic project graph</h2>
         </div>
-        {graph ? <GraphWorkspace graph={graph} /> : (
-          <p role="status" className="px-4 py-8 text-sm text-muted-foreground md:px-6">
-            The project graph is temporarily unavailable.
-          </p>
+        {graph ? <GraphWorkspace graph={graph} apis={apis} /> : (
+          <div className="space-y-4 px-4 py-8 md:px-6">
+            <p role="status" className="text-sm text-muted-foreground">The project graph is temporarily unavailable.</p>
+            <ApiConnections apis={apis} />
+          </div>
         )}
       </motion.section>
     </div>

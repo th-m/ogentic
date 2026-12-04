@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { cache } from "react";
+import { homepageTables } from "@/app-spec";
 
 export type HomepageCopy = {
   headline: string;
@@ -46,17 +47,17 @@ export const readDemo = cache(async (): Promise<Demo | null> => {
 
 export async function readHomepage(includeDemo: boolean) {
   const [content, metrics, testimonials, demo] = await Promise.all([
-    readTable<HomepageCopy>("homepage_content", {
+    readTable<HomepageCopy>(homepageTables.content, {
       select: "headline,product_summary,audience_summary,cta_label,cta_url",
       page_key: "eq.home",
     }),
-    readTable<Metric>("homepage_metrics", {
+    readTable<Metric>(homepageTables.metrics, {
       select: "customer_count,measured_on",
       is_demo: "eq.false",
       order: "measured_on.desc,slug.asc",
       limit: "1",
     }),
-    readTable<Testimonial>("homepage_testimonials", {
+    readTable<Testimonial>(homepageTables.testimonials, {
       select: "quote,attribution",
       is_demo: "eq.false",
       order: "display_order.asc,slug.asc",

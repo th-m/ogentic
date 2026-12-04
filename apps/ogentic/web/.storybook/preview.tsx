@@ -2,7 +2,7 @@ import { useLayoutEffect, type ReactNode } from "react";
 import type { Preview } from "@storybook/nextjs-vite";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
-import "./preview.css";
+import "../app/globals.css";
 
 function PreviewTheme({ dark, children }: { dark: boolean; children: ReactNode }) {
   useLayoutEffect(() => {
@@ -10,7 +10,7 @@ function PreviewTheme({ dark, children }: { dark: boolean; children: ReactNode }
     return () => document.documentElement.classList.remove("dark");
   }, [dark]);
 
-  return <div className="min-h-full bg-background font-inter text-foreground antialiased">{children}</div>;
+  return <div className="min-h-full bg-background font-sans text-foreground antialiased">{children}</div>;
 }
 
 const preview: Preview = {

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npm",
+      "args": ["--silent", "run", "shadcn", "--", "mcp"]
+    }
+  }
+}
