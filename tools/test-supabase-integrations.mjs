@@ -4,6 +4,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const fixtures = join(root, "supabase", "tests", "integrations");
@@ -36,25 +37,24 @@ async function port() {
 }
 
 async function configureStack(configPath, project, useVectors, useAutomation) {
-  let config = readFileSync(configPath, "utf8");
-  config = config.replace(/^project_id\s*=.*$/m, `project_id = "${project}"`);
-  const portLines = [...config.matchAll(/^([a-z_]*port\s*=\s*)[1-9]\d*/gm)];
+  const { config, error } = ts.parseConfigFileTextToJson(configPath, readFileSync(configPath, "utf8"));
+  if (error) throw new Error("Could not read the local Supabase fixture configuration");
+  config.project_id = project;
   const allocated = new Set();
-  let sequence = 0;
-  for (const _ of portLines) {
+  for (const [section, key] of [
+    [config.api, "port"], [config.db, "port"], [config.db, "shadow_port"], [config.db.pooler, "port"],
+    [config.studio, "port"], [config.inbucket, "port"], [config.analytics, "port"],
+    [config.edge_runtime, "inspector_port"],
+  ]) {
+    if (!section || !section[key]) continue;
     let candidate = await port();
     while (allocated.has(candidate)) candidate = await port();
     allocated.add(candidate);
+    section[key] = candidate;
   }
-  const ports = [...allocated];
-  config = config.replace(/^([a-z_]*port\s*=\s*)[1-9]\d*/gm, (_, key) => key + ports[sequence++]);
-  if (useVectors) {
-    config = config.includes("[storage.vector]")
-      ? config.replace(/(\[storage\.vector\][^\S\n]*\n(?:[^\n]*\n)*?)^enabled\s*=\s*false/m, "$1enabled = true")
-      : `${config}\n[storage.vector]\nenabled = true\n`;
-  }
-  if (useAutomation) config += "\n[functions.ogentic-automation]\nverify_jwt = false\n";
-  writeFileSync(configPath, config);
+  config.storage.vector = { enabled: useVectors };
+  if (useAutomation) config.functions = { "ogentic-automation": { verify_jwt: false } };
+  writeFileSync(configPath, JSON.stringify(config, null, 2));
 }
 
 function runFixture(stream, env = process.env) {
@@ -71,12 +71,12 @@ const supabaseStreams = selected.filter((stream) => stream !== "compute");
 if (supabaseStreams.length) {
   const directory = mkdtempSync(join(tmpdir(), "ogentic-supabase-test-"));
   const project = basename(directory).toLowerCase();
-  const cli = (args) => run("npm", ["exec", "--yes", "--package=supabase@3.5.0", "--", "supabase", ...args, "--workdir", directory]);
+  const configPath = join(directory, "supabase", "config.jsonc");
+  const cli = (args) => run("npm", ["exec", "--yes", "--package=supabase@3.5.0", "--", "supabase", ...args, "--workdir", directory], { cwd: directory });
   let attemptedStart = false;
   try {
     const automation = supabaseStreams.includes("automation");
     cli(["init", "--yes", "--agent", "no"]);
-    const configPath = join(directory, "supabase", "config.toml");
     await configureStack(configPath, project, supabaseStreams.includes("vectors"), automation);
     if (automation) cpSync(join(fixtures, "functions"), join(directory, "supabase", "functions"), { recursive: true });
 
@@ -106,7 +106,7 @@ if (supabaseStreams.length) {
     console.error(error.message);
     process.exitCode = 1;
   } finally {
-    if (attemptedStart && existsSync(join(directory, "supabase", "config.toml"))) {
+    if (attemptedStart && existsSync(configPath)) {
       try {
         cli(["stop", "--no-backup"]);
       } catch (error) {

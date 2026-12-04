@@ -1,9 +1,9 @@
 import type { AppSpec } from "@contracts/domains/projects/api-components";
-import { automationResources } from "./supabase-automation";
-import { computeResources } from "./supabase-compute";
-import { dataApis, dataResources } from "./supabase-data-api";
-import { s3Resources } from "./supabase-s3";
-import { vectorResources } from "./supabase-vectors";
+import { automationResources } from "./supabase-automation.ts";
+import { computeResources } from "./supabase-compute.ts";
+import { dataApis, dataResources } from "./supabase-data-api.ts";
+import { s3Resources } from "./supabase-s3.ts";
+import { vectorResources } from "./supabase-vectors.ts";
 
 export const exampleSupabaseAppSpec = {
   id: "example-supabase-app",

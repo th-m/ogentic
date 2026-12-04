@@ -21,6 +21,6 @@ Use the [composed fixture](../apps/ogentic/web/stories/fixtures/supabase-app-spe
 ## Verify the app
 
 1. Run `npm run check:app-specs` and `npm run test:app-specs` for declaration and contract checks.
-2. Run `npm run test:supabase-integrations` with Docker and a current Supabase CLI to exercise disposable provider services.
+2. Run `npm run test:supabase-integrations` with Docker to exercise disposable provider services. The runner uses a pinned Supabase CLI and allocates a fresh local project. Pass `-- data-api`, `-- automation`, `-- s3`, `-- vectors`, or `-- compute` to run one workstream.
 3. Open **Features / Supabase Components / Composed Project** in Storybook. Expand the Data API and resource cards to inspect their declared paths, targets, and capability requirements.
 4. Verify access on the target project. Check Data API exposure, table grants, RLS, and function `EXECUTE` grants. Review compute sizing, replica state, Vector Bucket availability, and AGE installation separately for that target. [Securing the Data API](https://supabase.com/docs/guides/api/securing-your-api) · [Supabase local testing](https://supabase.com/docs/guides/local-development/testing/overview)
