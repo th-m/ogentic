@@ -1,0 +1,399 @@
+{
+  "revision": "dbc7918bd3bf4597e026c807249acfebba0b79b6069ff0b8f7c6417790192970",
+  "ontologyIri": "https://ogentic.com/ontology/projects",
+  "profile": "ogentic.ontology.v1",
+  "imports": {},
+  "entities": {
+    "https://ogentic.com/ontology/projects/OntologyDraft": {
+      "name": "OntologyDraft",
+      "kind": "value",
+      "compatibilityVersion": "61398fda66b3d6df49cd05770f14bd68ec5a3d31f384be3dffd6b742a557f9f1",
+      "shapeVersion": "61398fda66b3d6df49cd05770f14bd68ec5a3d31f384be3dffd6b742a557f9f1",
+      "description": "The optimistic revision of a project's editable source bundle.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/draftVersion",
+          "name": "version",
+          "jsonName": "version",
+          "tag": 1,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 53
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/draftUpdatedAt",
+          "name": "updated_at",
+          "jsonName": "updated_at",
+          "tag": 2,
+          "kind": {
+            "kind": "timestamp"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 57
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/Project": {
+      "name": "Project",
+      "kind": "entity",
+      "compatibilityVersion": "bd3304458594d483a693d42977dd288c1402179fe4eb672587a7eb40286390df",
+      "shapeVersion": "bd3304458594d483a693d42977dd288c1402179fe4eb672587a7eb40286390df",
+      "description": "A private project with an ontology workspace in a connected Git repository.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectId",
+          "name": "id",
+          "jsonName": "id",
+          "tag": 1,
+          "kind": {
+            "kind": "uuid"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": true,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 18
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectSlug",
+          "name": "slug",
+          "jsonName": "slug",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 24
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 29
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/repository",
+          "name": "repository",
+          "jsonName": "repository",
+          "tag": 4,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 34
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/baseBranch",
+          "name": "base_branch",
+          "jsonName": "base_branch",
+          "tag": 5,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 39
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/VerifiedOntologyRevision": {
+      "name": "VerifiedOntologyRevision",
+      "kind": "entity",
+      "compatibilityVersion": "306b1dce117c1796208abd3302eb9e3e5e7e05c443056c9d43068320ef0aea75",
+      "shapeVersion": "306b1dce117c1796208abd3302eb9e3e5e7e05c443056c9d43068320ef0aea75",
+      "description": "An immutable ontology candidate verified against a particular Git base.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/revisionId",
+          "name": "id",
+          "jsonName": "id",
+          "tag": 1,
+          "kind": {
+            "kind": "uuid"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": true,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 70
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/revisionDigest",
+          "name": "digest",
+          "jsonName": "digest",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 76
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/verifiedBaseCommit",
+          "name": "base_sha",
+          "jsonName": "base_sha",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 81
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/verifiedDraftVersion",
+          "name": "draft_version",
+          "jsonName": "draft_version",
+          "tag": 4,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 86
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/verifiedAt",
+          "name": "created_at",
+          "jsonName": "created_at",
+          "tag": 5,
+          "kind": {
+            "kind": "timestamp"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 90
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    }
+  },
+  "enums": {}
+}

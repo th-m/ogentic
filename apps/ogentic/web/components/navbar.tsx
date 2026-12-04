@@ -22,6 +22,7 @@ export function Navbar() {
           <a className="hover:text-foreground" href="/#capabilities">Capabilities</a>
           <a className="hover:text-foreground" href="/#audience">Who it’s for</a>
           <a className="hover:text-foreground" href="/design-system">Design System</a>
+          <a className="hover:text-foreground" href="/projects">Projects</a>
           <a className="hover:text-foreground" href="/ide">IDE</a>
           <a className="hover:text-foreground" href="https://ogentic-app-platform.amplify.app/">App Platform</a>
         </nav>

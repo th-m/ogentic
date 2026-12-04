@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package ogentic.projects.v1;
+
+import "ogentic/ontology/v1/options.proto";
+
+option (ogentic.ontology.v1.ontology) = {
+  iri: "https://ogentic.com/ontology/projects"
+};
+
+message Project {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/Project"
+    kind: ENTITY
+    description: "A private project with an ontology workspace in a connected Git repository."
+  };
+
+  optional string id = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectId"
+    required: true
+    primary_key: true
+    format: UUID
+  }];
+  optional string slug = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectSlug"
+    required: true
+    nonblank: true
+  }];
+  optional string name = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectName"
+    required: true
+    nonblank: true
+  }];
+  optional string repository = 4 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/repository"
+    required: true
+    nonblank: true
+  }];
+  optional string base_branch = 5 [json_name = "base_branch", (ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/baseBranch"
+    required: true
+    nonblank: true
+  }];
+}
+
+message OntologyDraft {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/OntologyDraft"
+    kind: VALUE
+    description: "The optimistic revision of a project's editable source bundle."
+  };
+
+  optional int32 version = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/draftVersion"
+    required: true
+  }];
+  optional string updated_at = 2 [json_name = "updated_at", (ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/draftUpdatedAt"
+    format: TIMESTAMP
+  }];
+}
+
+message VerifiedOntologyRevision {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/VerifiedOntologyRevision"
+    kind: ENTITY
+    description: "An immutable ontology candidate verified against a particular Git base."
+  };
+
+  optional string id = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/revisionId"
+    required: true
+    primary_key: true
+    format: UUID
+  }];
+  optional string digest = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/revisionDigest"
+    required: true
+    nonblank: true
+  }];
+  optional string base_sha = 3 [json_name = "base_sha", (ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/verifiedBaseCommit"
+    required: true
+    nonblank: true
+  }];
+  optional int32 draft_version = 4 [json_name = "draft_version", (ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/verifiedDraftVersion"
+    required: true
+  }];
+  optional string created_at = 5 [json_name = "created_at", (ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/verifiedAt"
+    required: true
+    format: TIMESTAMP
+  }];
+}

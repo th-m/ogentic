@@ -1,0 +1,30 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ogentic.com/ontology/projects> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:dbc7918bd3bf4597e026c807249acfebba0b79b6069ff0b8f7c6417790192970> .
+
+<https://ogentic.com/ontology/projects/OntologyDraft> a owl:Class ; rdfs:label "OntologyDraft" .
+<https://ogentic.com/ontology/projects/OntologyDraft> rdfs:comment "The optimistic revision of a project's editable source bundle." .
+<https://ogentic.com/ontology/projects/draftVersion> a owl:DatatypeProperty ; rdfs:label "version" ; rdfs:range xsd:int .
+<https://ogentic.com/ontology/projects/draftUpdatedAt> a owl:DatatypeProperty ; rdfs:label "updated_at" ; rdfs:range xsd:dateTime .
+
+<https://ogentic.com/ontology/projects/Project> a owl:Class ; rdfs:label "Project" .
+<https://ogentic.com/ontology/projects/Project> rdfs:comment "A private project with an ontology workspace in a connected Git repository." .
+<https://ogentic.com/ontology/projects/projectId> a owl:DatatypeProperty ; rdfs:label "id" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectSlug> a owl:DatatypeProperty ; rdfs:label "slug" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectName> a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/repository> a owl:DatatypeProperty ; rdfs:label "repository" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/baseBranch> a owl:DatatypeProperty ; rdfs:label "base_branch" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/projects/VerifiedOntologyRevision> a owl:Class ; rdfs:label "VerifiedOntologyRevision" .
+<https://ogentic.com/ontology/projects/VerifiedOntologyRevision> rdfs:comment "An immutable ontology candidate verified against a particular Git base." .
+<https://ogentic.com/ontology/projects/revisionId> a owl:DatatypeProperty ; rdfs:label "id" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/revisionDigest> a owl:DatatypeProperty ; rdfs:label "digest" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/verifiedBaseCommit> a owl:DatatypeProperty ; rdfs:label "base_sha" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/verifiedDraftVersion> a owl:DatatypeProperty ; rdfs:label "draft_version" ; rdfs:range xsd:int .
+<https://ogentic.com/ontology/projects/verifiedAt> a owl:DatatypeProperty ; rdfs:label "created_at" ; rdfs:range xsd:dateTime .

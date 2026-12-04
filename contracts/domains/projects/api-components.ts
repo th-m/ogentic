@@ -45,10 +45,19 @@ export type ApiComponent = PostgrestApi | (ComponentIdentity & {
   routes: readonly GatewayRoute[];
 } & AwsLocation);
 
+export type AppOntologyBinding = {
+  entityIri: string;
+  layer: "database" | "api" | "ui" | "rust";
+  module: string;
+};
+
+export type VerifiedEntity<Entity, CurrentVersion extends string, AcceptedVersion extends CurrentVersion> = Entity;
+
 export type AppSpec = {
   id: string;
   resources: readonly AppResource[];
   apis: readonly ApiComponent[];
+  ontologyBindings?: readonly AppOntologyBinding[];
 };
 
 export type ResolvedApiComponent = ResolvedPostgrestApi | (ComponentIdentity & {
@@ -102,6 +111,20 @@ export function resolveAppSpec(spec: AppSpec): {
   apis: ResolvedApiComponent[];
   supabaseResources: ResolvedSupabaseResource[];
 } {
+  const bindings = new Set<string>();
+  for (const { entityIri, layer, module } of spec.ontologyBindings ?? []) {
+    if (!/^[a-z][a-z\d+.-]*:\S+$/i.test(entityIri)) {
+      throw new Error(`Ontology binding in "${module}" requires an absolute entity IRI`);
+    }
+    if (!/\.(?:tsx?|rs)$/.test(module) || module.includes("\\") ||
+        module.split("/").some((part) => !part || part === "." || part === "..")) {
+      throw new Error(`Ontology binding module "${module}" must be a repository-relative Rust or TypeScript file`);
+    }
+    const binding = `${layer}/${module}/${entityIri}`;
+    if (bindings.has(binding)) throw new Error(`Duplicate ontology binding for "${entityIri}" in "${module}"`);
+    bindings.add(binding);
+  }
+
   const ids = new Set<string>();
   const resources = new Map<string, AppResource>();
   for (const resource of spec.resources) {

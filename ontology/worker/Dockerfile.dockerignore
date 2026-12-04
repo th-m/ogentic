@@ -1,0 +1,5 @@
+**
+!ontology/
+!ontology/**
+ontology/target/
+ontology/**/node_modules/

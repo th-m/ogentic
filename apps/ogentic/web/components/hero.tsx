@@ -1,9 +1,12 @@
 import { IconArrowDown, IconArrowUpRight } from "@tabler/icons-react";
-import { resolveAppSpec } from "@contracts/domains/projects/api-components";
+import { resolveAppSpec, type VerifiedEntity } from "@contracts/domains/projects/api-components";
 import type { HomepageGraph } from "@contracts/domains/projects/graph";
 import { HomepageGraphPreview } from "@features/projects/inspect-graph/homepage-graph";
 import { appSpec } from "@/app-spec";
-import type { HomepageCopy } from "@/lib/homepage";
+import type {
+  HomepageContent,
+  HomepageContentCompatibilityVersion,
+} from "../../../../ontology/projects/ogentic-homepage/generated/types.ts";
 import { Container } from "./container";
 import { GradientDivider } from "./gradient-divider";
 import { Heading } from "./heading";
@@ -11,15 +14,17 @@ import { Subheading } from "./subheading";
 import { Button } from "./ui/button";
 
 const homepageSpec = resolveAppSpec(appSpec);
+type HeroContent = VerifiedEntity<HomepageContent, HomepageContentCompatibilityVersion,
+  "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5">;
 
 export function Hero({ content, unavailable, graph }: {
-  content: HomepageCopy | null;
+  content: HeroContent | null;
   unavailable: boolean;
   graph: HomepageGraph | null;
 }) {
-  const url = content?.cta_url ? URL.parse(content.cta_url, "https://ogentic.invalid") : null;
+  const url = content?.ctaUrl ? URL.parse(content.ctaUrl, "https://ogentic.invalid") : null;
   const safeCta = url && (url.protocol === "https:" || url.protocol === "http:");
-  const cta = content?.cta_label && content.cta_url && safeCta ? { href: content.cta_url, label: content.cta_label } : {
+  const cta = content?.ctaLabel && content.ctaUrl && safeCta ? { href: content.ctaUrl, label: content.ctaLabel } : {
     href: "#graph",
     label: "Explore the graph",
   };
@@ -36,7 +41,7 @@ export function Hero({ content, unavailable, graph }: {
               <Heading as="h1" className="hero-headline max-w-[16ch] text-5xl leading-[1.02] text-balance md:text-6xl lg:text-7xl">
                 {content.headline}
               </Heading>
-              <Subheading className="mt-5 max-w-xl leading-relaxed">{content.product_summary}</Subheading>
+              <Subheading className="mt-5 max-w-xl leading-relaxed">{content.productSummary}</Subheading>
             </>
           ) : (
             <Heading as="h1" className="max-w-xl">

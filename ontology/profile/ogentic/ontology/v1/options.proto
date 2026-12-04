@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package ogentic.ontology.v1;
+
+import "google/protobuf/descriptor.proto";
+
+message OntologyOptions {
+  string iri = 1;
+}
+
+enum EntityKind {
+  ENTITY_KIND_UNSPECIFIED = 0;
+  ENTITY = 1;
+  VALUE = 2;
+  INTERFACE = 3;
+  ASSOCIATION = 4;
+}
+
+message FieldPair {
+  string left = 1;
+  string right = 2;
+}
+
+message Metadata {
+  string label = 1;
+  repeated string aliases = 2;
+  repeated string provenance = 3;
+}
+
+message EntityOptions {
+  string iri = 1;
+  EntityKind kind = 2;
+  repeated string implements = 3;
+  string schema = 4;
+  string table = 5;
+  string description = 6;
+  repeated FieldPair paired_fields = 7;
+  Metadata metadata = 8;
+}
+
+enum PropertyFormat {
+  PROPERTY_FORMAT_UNSPECIFIED = 0;
+  TIMESTAMP = 1;
+  UUID = 2;
+}
+
+message PropertyOptions {
+  string iri = 1;
+  bool required = 2;
+  string column = 3;
+  bool primary_key = 4;
+  PropertyFormat format = 5;
+  string reference = 6;
+  string inverse_of = 7;
+  bool transitive = 8;
+  string sub_property_of = 9;
+  bool nonblank = 10;
+  string description = 11;
+  Metadata metadata = 12;
+}
+
+message EnumOptions {
+  string iri = 1;
+}
+
+message EnumValueOptions {
+  string iri = 1;
+}
+
+extend google.protobuf.FileOptions {
+  OntologyOptions ontology = 51001;
+}
+
+extend google.protobuf.MessageOptions {
+  EntityOptions entity = 51002;
+}
+
+extend google.protobuf.FieldOptions {
+  PropertyOptions property = 51003;
+}
+
+extend google.protobuf.EnumOptions {
+  EnumOptions enumeration = 51004;
+}
+
+extend google.protobuf.EnumValueOptions {
+  EnumValueOptions enum_value = 51005;
+}

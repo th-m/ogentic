@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@source "../../../../features/projects/inspect-graph";
+@source "../../../../features/projects";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {

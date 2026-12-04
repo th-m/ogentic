@@ -1,0 +1,225 @@
+{
+  "revision": "4b960120d355d6381e4787c48ae663e393b2f629c4766a50565513307f924530",
+  "ontologyIri": "https://ogentic.com/ontology/homepage",
+  "profile": "ogentic.ontology.v1",
+  "imports": {},
+  "entities": {
+    "https://ogentic.com/ontology/homepage/HomepageContent": {
+      "name": "HomepageContent",
+      "kind": "entity",
+      "compatibilityVersion": "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5",
+      "shapeVersion": "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageKey",
+          "name": "page_key",
+          "jsonName": "pageKey",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": true,
+          "column": "page_key",
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 20
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/headline",
+          "name": "headline",
+          "jsonName": "headline",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": "headline",
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 27
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/productSummary",
+          "name": "product_summary",
+          "jsonName": "productSummary",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": "product_summary",
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 33
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/audienceSummary",
+          "name": "audience_summary",
+          "jsonName": "audienceSummary",
+          "tag": 4,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": "audience_summary",
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 39
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/ctaLabel",
+          "name": "cta_label",
+          "jsonName": "ctaLabel",
+          "tag": 5,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": "cta_label",
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 45
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/ctaUrl",
+          "name": "cta_url",
+          "jsonName": "ctaUrl",
+          "tag": 6,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": "cta_url",
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 50
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/publishedAt",
+          "name": "published_at",
+          "jsonName": "publishedAt",
+          "tag": 7,
+          "kind": {
+            "kind": "timestamp"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": "published_at",
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 55
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [
+        {
+          "left": "cta_label",
+          "right": "cta_url"
+        }
+      ],
+      "schema": "public",
+      "table": "homepage_content",
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    }
+  },
+  "enums": {}
+}

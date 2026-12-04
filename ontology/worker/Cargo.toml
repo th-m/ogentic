@@ -1,0 +1,17 @@
+[package]
+name = "ogentic-ontology-worker"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+base64 = "0.22"
+jsonwebtoken = "9.3"
+ogentic-ontology = { path = "../compiler" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["postgres", "json", "uuid", "runtime-tokio", "tls-rustls-ring"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time"] }
+uuid = { version = "1", features = ["serde"] }

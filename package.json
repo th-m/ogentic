@@ -6,7 +6,9 @@
     "apps/ogentic/web"
   ],
   "intent": {
-    "skills": ["@tanstack/*"]
+    "skills": [
+      "@tanstack/*"
+    ]
   },
   "scripts": {
     "predev": "npm run build:storybook",
@@ -18,6 +20,8 @@
     "prebuild:storybook": "npm run check:app-specs && npm run check:harness-graph",
     "build:storybook": "storybook build --config-dir apps/ogentic/web/.storybook --output-dir apps/ogentic/web/public/design-system/catalog",
     "check:app-specs": "node --experimental-strip-types tools/check-app-specs.mjs",
+    "check:ontologies": "node --experimental-strip-types tools/check-ontology-projects.ts",
+    "ontology:deployed": "node --experimental-strip-types tools/record-ontology-deployment.ts",
     "test:app-specs": "node --experimental-strip-types --test tools/app-specs.test.mjs tools/tests/supabase/*.test.mjs",
     "generate:harness-contracts": "buf lint && buf generate && buf build --as-file-descriptor-set --exclude-source-info -o contracts/rust/graph.binpb",
     "check:harness-graph": "node --experimental-strip-types tools/check-harness-graph.mjs",
@@ -59,6 +63,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "postgres": "3.4.8",
     "prettier": "^3.9.5",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "shadcn": "4.24.0",

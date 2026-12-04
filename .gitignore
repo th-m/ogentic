@@ -10,3 +10,4 @@ apps/ogentic/web/public/design-system/catalog/
 /.amplify/
 /apps/ogentic/web/.amplify/
 /contracts/rust/target/
+/ontology/target/

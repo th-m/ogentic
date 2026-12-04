@@ -1,7 +1,8 @@
 import type { AppSpec } from "../../../contracts/domains/projects/api-components";
+import { homepageContentPostgres } from "../../../ontology/projects/ogentic-homepage/generated/types.ts";
 
 export const homepageTables = {
-  content: "homepage_content",
+  content: homepageContentPostgres.table,
   metrics: "homepage_metrics",
   testimonials: "homepage_testimonials",
   projects: "ogentic_graph_projects",
@@ -12,9 +13,31 @@ export const homepageTables = {
 
 const projectId = "homepage-supabase";
 const tables = Object.values(homepageTables);
+const homepageContentIri = "https://ogentic.com/ontology/homepage/HomepageContent";
+const projectsOntologyIri = "https://ogentic.com/ontology/projects";
+const projectsOntologyDatabase = "apps/ogentic/web/lib/ontology-server.ts";
+const projectsOntologyApi = "apps/ogentic/web/app/api/projects/[projectSlug]/ontology/route.ts";
+const projectsOntologyEditor = "features/projects/edit-ontology/ontology-editor.tsx";
 
 export const appSpec = {
   id: "ogentic-homepage",
+  ontologyBindings: [
+    { entityIri: homepageContentIri, layer: "database", module: "apps/ogentic/web/lib/homepage.ts" },
+    { entityIri: homepageContentIri, layer: "api", module: "apps/ogentic/web/app/api/homepage/route.ts" },
+    { entityIri: homepageContentIri, layer: "ui", module: "apps/ogentic/web/app/(marketing)/page.tsx" },
+    { entityIri: homepageContentIri, layer: "ui", module: "apps/ogentic/web/components/hero.tsx" },
+    { entityIri: homepageContentIri, layer: "rust", module: "ontology/pilot/src/lib.rs" },
+    { entityIri: `${projectsOntologyIri}/Project`, layer: "database", module: projectsOntologyDatabase },
+    { entityIri: `${projectsOntologyIri}/Project`, layer: "api", module: projectsOntologyApi },
+    { entityIri: `${projectsOntologyIri}/Project`, layer: "ui", module: "apps/ogentic/web/app/projects/page.tsx" },
+    { entityIri: `${projectsOntologyIri}/Project`, layer: "ui", module: projectsOntologyEditor },
+    { entityIri: `${projectsOntologyIri}/OntologyDraft`, layer: "database", module: projectsOntologyDatabase },
+    { entityIri: `${projectsOntologyIri}/OntologyDraft`, layer: "api", module: projectsOntologyApi },
+    { entityIri: `${projectsOntologyIri}/OntologyDraft`, layer: "ui", module: projectsOntologyEditor },
+    { entityIri: `${projectsOntologyIri}/VerifiedOntologyRevision`, layer: "database", module: projectsOntologyDatabase },
+    { entityIri: `${projectsOntologyIri}/VerifiedOntologyRevision`, layer: "api", module: projectsOntologyApi },
+    { entityIri: `${projectsOntologyIri}/VerifiedOntologyRevision`, layer: "ui", module: "features/projects/edit-ontology/history.tsx" },
+  ],
   resources: [
     { id: projectId, kind: "supabase-project", name: "Ogentic Homepage Supabase" },
     ...tables.map((name) => ({
@@ -22,7 +45,7 @@ export const appSpec = {
       kind: "supabase-table" as const,
       name,
       projectId,
-      schema: "public",
+      schema: name === homepageTables.content ? homepageContentPostgres.schema : "public",
     })),
   ],
   apis: [{

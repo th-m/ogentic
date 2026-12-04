@@ -1,0 +1,3 @@
+[workspace]
+members = ["compiler", "pilot", "worker"]
+resolver = "3"
