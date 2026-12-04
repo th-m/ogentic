@@ -1,3 +1,11 @@
+import type {
+  PostgrestApi,
+  ResolvedPostgrestApi,
+  SupabaseIntegrationResource,
+  SupabaseProject,
+  SupabaseTable,
+} from "./supabase/spec";
+
 type ComponentIdentity = { id: string; name: string };
 type AwsLocation = { accountId: string; region: string };
 
@@ -12,14 +20,10 @@ type ServiceIntegrationKind = keyof typeof serviceIntegrations;
 type ServiceTargetKind = (typeof serviceIntegrations)[ServiceIntegrationKind]["targetKind"];
 type PrivateTargetKind = "alb-listener" | "nlb-listener" | "cloud-map-service";
 
-export type AppResource = ComponentIdentity & (
-  | { kind: "supabase-project" }
-  | { kind: "supabase-table"; projectId: string; schema: string }
+export type AppResource = SupabaseProject | SupabaseTable | SupabaseIntegrationResource | (ComponentIdentity & (
   | { kind: ServiceTargetKind }
   | ({ kind: PrivateTargetKind | "vpc-link" } & AwsLocation)
-);
-
-type TableOperation = "select" | "insert" | "update" | "delete";
+));
 type GatewayIntegration =
   | { kind: ServiceIntegrationKind; targetId: string }
   | { kind: "private-http-proxy"; targetId: string; vpcLinkId: string };
@@ -30,14 +34,10 @@ type GatewayRoute = {
   integration: GatewayIntegration;
 };
 
-export type ApiComponent = ComponentIdentity & (
-  | {
-      kind: "postgrest";
-      projectId: string;
-      tables: readonly { tableId: string; operations: readonly TableOperation[] }[];
-    }
-  | ({ kind: "api-gateway"; routes: readonly GatewayRoute[] } & AwsLocation)
-);
+export type ApiComponent = PostgrestApi | (ComponentIdentity & {
+  kind: "api-gateway";
+  routes: readonly GatewayRoute[];
+} & AwsLocation);
 
 export type AppSpec = {
   id: string;
@@ -45,13 +45,7 @@ export type AppSpec = {
   apis: readonly ApiComponent[];
 };
 
-export type ResolvedApiComponent = ComponentIdentity & (
-  | {
-      kind: "postgrest";
-      project: string;
-      tables: { id: string; qualifiedName: string; operations: readonly TableOperation[] }[];
-    }
-  | {
+export type ResolvedApiComponent = ResolvedPostgrestApi | (ComponentIdentity & {
       kind: "api-gateway";
       routes: {
         method: GatewayRoute["method"];
@@ -60,8 +54,7 @@ export type ResolvedApiComponent = ComponentIdentity & (
         target: string;
         vpcLink?: string;
       }[];
-    }
-);
+});
 
 function addId(ids: Set<string>, id: string) {
   if (!id.trim()) throw new Error("Component ID must be nonempty");
@@ -127,7 +120,7 @@ export function resolveAppApis(spec: AppSpec): ResolvedApiComponent[] {
       if (api.kind === "postgrest") {
         const project = resourceFor(api.projectId);
         if (project.kind !== "supabase-project") throw new Error(`Resource "${project.id}" must be a Supabase project`);
-        if (!api.tables.length) throw new Error("PostgREST requires at least one table");
+        if (!api.tables?.length) throw new Error("PostgREST requires at least one table");
 
         const tables = new Set<string>();
         return {
