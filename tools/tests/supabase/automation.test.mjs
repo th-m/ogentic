@@ -39,10 +39,15 @@ test("Cron resolves database and Edge Function targets", () => {
     assert.deepEqual(details, [{ label: "Schedule", value: cron.schedule }]);
     assert.deepEqual(connections[1], { label: "Invokes", targetId: target.id, targetName: target.name });
   }
+  const lastDay = resolveAutomationResource({ ...cron, schedule: "*/05 0 $ * *" }, resourceFor);
+  assert.deepEqual(lastDay.details, [{ label: "Schedule", value: "*/05 0 $ * *" }]);
 });
 
 test("Cron rejects malformed schedules and cross-project and incompatible targets", () => {
-  for (const schedule of ["", "60 * * * *", "@daily", "*/0 * * * *", "0 20-9 * * *", "* * * nope *", "* * * * *,"]) {
+  for (const schedule of [
+    "", "60 * * * *", "@daily", "*/0 * * * *", "*/60 * * * *", "1/20 * * * *", "0 20-9 * * *",
+    "* * * nope *", "* * * * *,", "0 0 $,15 * *",
+  ]) {
     assert.throws(() => resolveAutomationResource({ ...cron, schedule }, resourceFor), /five-field Cron schedule/);
   }
   assert.throws(() => resolveAutomationResource({ ...cron, targetId: other.id }, resourceFor), /must belong/);

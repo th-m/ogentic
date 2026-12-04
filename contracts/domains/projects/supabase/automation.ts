@@ -23,11 +23,9 @@ function cronValue(value: string, field: CronField): number {
 }
 
 function isCronPart(part: string, field: CronField): boolean {
-  if (part === "$") return field.allowsLastDay === true;
-
   const [range, step, ...extraSteps] = part.split("/");
-  if (extraSteps.length || (step !== undefined && !/^[1-9]\d*$/.test(step))) return false;
-  if (step !== undefined && Number(step) > 2_147_483_647) return false;
+  if (extraSteps.length) return false;
+  if (step !== undefined && (!/^\d+$/.test(step) || Number(step) < 1 || Number(step) > field.max)) return false;
   if (range === "*") return true;
 
   const [start, end, ...extraValues] = range.split("-");
@@ -39,9 +37,12 @@ function isCronPart(part: string, field: CronField): boolean {
 
 function resolveSchedule(value: string): string {
   const fields = value.trim().split(/\s+/);
-  if (fields.length !== cronFields.length || fields.some(
-    (field, index) => !field.split(",").every((part) => isCronPart(part, cronFields[index])),
-  )) {
+  const valid = fields.length === cronFields.length && cronFields.every((field, index) => {
+    const value = fields[index];
+    if (value === "$") return field.allowsLastDay === true;
+    return value.split(",").every((part) => isCronPart(part, field));
+  });
+  if (!valid) {
     throw new Error("Expected a valid five-field Cron schedule");
   }
   return fields.join(" ");
