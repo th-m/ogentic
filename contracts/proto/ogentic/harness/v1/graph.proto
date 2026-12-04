@@ -1,0 +1,111 @@
+syntax = "proto3";
+
+package ogentic.harness.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+
+// A user-authored project definition consumed by the harness.
+message ProjectGraph {
+  repeated Node nodes = 1 [(buf.validate.field).repeated.min_items = 1];
+  repeated Relationship relationships = 2;
+  repeated DataSchema data_schemas = 3;
+}
+
+message Node {
+  string id = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,63}$"}];
+  string name = 2 [(buf.validate.field).string = {max_len: 120, pattern: "\\S"}];
+  repeated string constraints = 3 [(buf.validate.field).repeated.items.string.pattern = "\\S"];
+  repeated Port inputs = 4;
+  repeated Port outputs = 5;
+
+  oneof layer {
+    option (buf.validate.oneof).required = true;
+    Project project = 6;
+    Environment environment = 7;
+    Application application = 8;
+    Frontend frontend = 9;
+    Backend backend = 10;
+    Database database = 11;
+    Infrastructure infrastructure = 12;
+  }
+}
+
+message Project {
+  string objective = 1 [(buf.validate.field).string.pattern = "\\S"];
+  repeated string acceptance_criteria = 2 [(buf.validate.field).repeated = {
+    min_items: 1, items: {string: {pattern: "\\S"}}
+  }];
+}
+
+enum Stage {
+  STAGE_UNSPECIFIED = 0;
+  STAGE_LOCAL = 1;
+  STAGE_PREVIEW = 2;
+  STAGE_PRODUCTION = 3;
+}
+
+message Environment {
+  Stage stage = 1 [(buf.validate.field).enum = {defined_only: true, not_in: [0]}];
+}
+
+message Application {
+  string purpose = 1 [(buf.validate.field).string.pattern = "\\S"];
+}
+
+message Frontend {
+  string framework = 1 [(buf.validate.field).string.pattern = "\\S"];
+}
+
+message Backend {
+  string runtime = 1 [(buf.validate.field).string.pattern = "\\S"];
+}
+
+message Database {
+  string engine = 1 [(buf.validate.field).string.pattern = "\\S"];
+}
+
+message Infrastructure {
+  string provider = 1 [(buf.validate.field).string.pattern = "\\S"];
+  string resource_type = 2 [(buf.validate.field).string.pattern = "\\S"];
+}
+
+message Port {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string schema_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+}
+
+message DataSchema {
+  // This ID identifies a single version of a JSON Schema for port data.
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  google.protobuf.Struct json_schema = 2 [(buf.validate.field).required = true];
+}
+
+message Relationship {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string source_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string target_id = 3 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+
+  oneof kind {
+    option (buf.validate.oneof).required = true;
+    Contains contains = 4;
+    DeploysTo deploys_to = 5;
+    DataFlow data_flow = 6;
+  }
+}
+
+message Contains {}
+message DeploysTo {}
+
+message DataFlow {
+  string output_port = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string input_port = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+}
+
+// The recipient resolves the relationship against the same graph before delivery.
+message DataTransfer {
+  string relationship_id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string schema_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  google.protobuf.Value payload = 3 [(buf.validate.field).required = true];
+  string project_id = 4 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+}

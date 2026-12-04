@@ -1,0 +1,16 @@
+[package]
+name = "ogentic-harness-contracts"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+prost = "0.14"
+prost-types = "0.14"
+prost-reflect = "0.16"
+prost-protovalidate = { version = "0.6.1", default-features = false, features = ["reflect"] }
+
+[build-dependencies]
+prost = "0.14"
+prost-build = "0.14"
+prost-types = "0.14"
