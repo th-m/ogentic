@@ -1,26 +1,54 @@
 "use client";
 
-import { IconChevronDown } from "@tabler/icons-react";
-import { useId, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { useId } from "react";
 import type { ResolvedApiComponent } from "@contracts/domains/projects/api-components";
+import { ConnectionDisclosure } from "./connection-disclosure";
 
 function ApiDetails({ api }: { api: ResolvedApiComponent }) {
   if (api.kind === "postgrest") {
     return (
       <div className="space-y-2">
-        <dl>
-          <dt className="text-muted-foreground">Supabase project</dt>
-          <dd className="font-medium wrap-anywhere">{api.project}</dd>
-        </dl>
-        <dl className="divide-y divide-border border-t">
-          {api.tables.map(({ id, qualifiedName, operations }) => (
-            <div key={id} className="py-2">
-              <dt><code className="wrap-anywhere">{qualifiedName}</code></dt>
-              <dd className="text-muted-foreground">{operations.join(", ")}</dd>
+        <dl className="space-y-2">
+          <div>
+            <dt className="text-muted-foreground">Supabase project</dt>
+            <dd className="font-medium wrap-anywhere">{api.project}</dd>
+          </div>
+          {api.auth && (
+            <div>
+              <dt className="text-muted-foreground">Auth</dt>
+              <dd className="font-medium wrap-anywhere">{api.auth}</dd>
             </div>
-          ))}
+          )}
         </dl>
+        {api.tables.length > 0 && (
+          <div className="border-t pt-2">
+            <p className="font-medium text-muted-foreground">Tables</p>
+            <dl className="divide-y divide-border">
+              {api.tables.map(({ id, qualifiedName, operations, path }) => (
+                <div key={id} className="space-y-1 py-2">
+                  <dt><code className="wrap-anywhere">{qualifiedName}</code></dt>
+                  <dd className="text-muted-foreground">
+                    <code className="block wrap-anywhere">{path}</code>
+                    {operations.join(", ")}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+        {api.rpcs && api.rpcs.length > 0 && (
+          <div className="border-t pt-2">
+            <p className="font-medium text-muted-foreground">RPCs</p>
+            <dl className="divide-y divide-border">
+              {api.rpcs.map(({ id, signature, path }) => (
+                <div key={id} className="space-y-1 py-2">
+                  <dt><code className="wrap-anywhere">{signature}</code></dt>
+                  <dd><code className="text-muted-foreground wrap-anywhere">{path}</code></dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
       </div>
     );
   }
@@ -52,34 +80,6 @@ function ApiDetails({ api }: { api: ResolvedApiComponent }) {
   );
 }
 
-function ApiConnection({ api }: { api: ResolvedApiComponent }) {
-  const panelId = useId();
-  const [expanded, setExpanded] = useState(false);
-  return (
-    <li className="rounded-lg border bg-card text-card-foreground">
-      <Button
-        type="button"
-        variant="ghost"
-        className="group h-auto min-h-11 w-full justify-between rounded-lg px-3 py-2 text-left whitespace-normal"
-        aria-expanded={expanded}
-        aria-controls={panelId}
-        onClick={() => setExpanded(!expanded)}
-      >
-        <span className="min-w-0 wrap-anywhere">
-          {api.name}
-          <span className="block text-xs font-normal text-muted-foreground">
-            {api.kind === "postgrest" ? "Supabase PostgREST" : "AWS API Gateway HTTP API"}
-          </span>
-        </span>
-        <IconChevronDown aria-hidden="true" className="group-aria-expanded:rotate-180" />
-      </Button>
-      <div id={panelId} className="border-t px-3 py-2 text-xs leading-relaxed" hidden={!expanded}>
-        <ApiDetails api={api} />
-      </div>
-    </li>
-  );
-}
-
 export function ApiConnections({ apis, headingAs: Heading = "h3" }: {
   apis: readonly ResolvedApiComponent[];
   headingAs?: "h3" | "h4";
@@ -90,7 +90,15 @@ export function ApiConnections({ apis, headingAs: Heading = "h3" }: {
     <section aria-labelledby={headingId} className="min-w-0 space-y-2">
       <Heading id={headingId} className="text-xs font-semibold">APIs</Heading>
       <ul className="space-y-2">
-        {apis.map((api) => <ApiConnection key={api.id} api={api} />)}
+        {apis.map((api) => (
+          <ConnectionDisclosure
+            key={api.id}
+            name={api.name}
+            label={api.kind === "postgrest" ? "Supabase PostgREST Data API" : "AWS API Gateway HTTP API"}
+          >
+            <ApiDetails api={api} />
+          </ConnectionDisclosure>
+        ))}
       </ul>
     </section>
   );
