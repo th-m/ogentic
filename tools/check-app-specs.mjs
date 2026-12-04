@@ -1,6 +1,6 @@
 import { globSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { resolveAppApis } from "../contracts/domains/projects/api-components.ts";
+import { resolveAppSpec } from "../contracts/domains/projects/api-components.ts";
 
 const root = new URL("../", import.meta.url);
 const files = globSync("apps/*/*/app-spec.ts", { cwd: fileURLToPath(root) }).sort();
@@ -14,8 +14,8 @@ for (const file of files) {
     if (!appSpec?.id?.trim()) throw new Error("Expected an appSpec export with a nonempty app ID");
     if (appIds.has(appSpec.id)) throw new Error(`Duplicate app ID "${appSpec.id}"`);
     appIds.add(appSpec.id);
-    const apis = resolveAppApis(appSpec);
-    console.log(`${file} · ${apis.length} API component(s) validated`);
+    const { apis, supabaseResources } = resolveAppSpec(appSpec);
+    console.log(`${file} · ${apis.length} API component(s), ${supabaseResources.length} Supabase integration resource(s) validated`);
   } catch (error) {
     const messages = [];
     for (let issue = error; issue; issue = issue.cause) {

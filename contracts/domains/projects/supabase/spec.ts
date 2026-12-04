@@ -17,7 +17,7 @@ export type PostgrestApi = ProjectResource & {
 export type ResolvedPostgrestApi = Identity & {
   kind: "postgrest";
   project: string;
-  tables: { id: string; qualifiedName: string; operations: readonly TableOperation[] }[];
+  tables: { id: string; qualifiedName: string; path: string; operations: readonly TableOperation[] }[];
   rpcs?: readonly { id: string; signature: string; path: string }[];
   auth?: string;
 };
