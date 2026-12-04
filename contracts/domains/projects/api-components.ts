@@ -1,3 +1,17 @@
+import { resolveAutomationResource } from "./supabase/automation.ts";
+import { resolveComputeResource } from "./supabase/compute.ts";
+import { resolveDataApi, resolveDataResource } from "./supabase/data-api.ts";
+import { resolveS3Resource } from "./supabase/s3.ts";
+import { resolveVectorResource } from "./supabase/vectors.ts";
+import type {
+  PostgrestApi,
+  ResolvedPostgrestApi,
+  ResolvedSupabaseResource,
+  SupabaseIntegrationResource,
+  SupabaseProject,
+  SupabaseTable,
+} from "./supabase/spec";
+
 type ComponentIdentity = { id: string; name: string };
 type AwsLocation = { accountId: string; region: string };
 
@@ -12,14 +26,10 @@ type ServiceIntegrationKind = keyof typeof serviceIntegrations;
 type ServiceTargetKind = (typeof serviceIntegrations)[ServiceIntegrationKind]["targetKind"];
 type PrivateTargetKind = "alb-listener" | "nlb-listener" | "cloud-map-service";
 
-export type AppResource = ComponentIdentity & (
-  | { kind: "supabase-project" }
-  | { kind: "supabase-table"; projectId: string; schema: string }
+export type AppResource = SupabaseProject | SupabaseTable | SupabaseIntegrationResource | (ComponentIdentity & (
   | { kind: ServiceTargetKind }
   | ({ kind: PrivateTargetKind | "vpc-link" } & AwsLocation)
-);
-
-type TableOperation = "select" | "insert" | "update" | "delete";
+));
 type GatewayIntegration =
   | { kind: ServiceIntegrationKind; targetId: string }
   | { kind: "private-http-proxy"; targetId: string; vpcLinkId: string };
@@ -30,14 +40,10 @@ type GatewayRoute = {
   integration: GatewayIntegration;
 };
 
-export type ApiComponent = ComponentIdentity & (
-  | {
-      kind: "postgrest";
-      projectId: string;
-      tables: readonly { tableId: string; operations: readonly TableOperation[] }[];
-    }
-  | ({ kind: "api-gateway"; routes: readonly GatewayRoute[] } & AwsLocation)
-);
+export type ApiComponent = PostgrestApi | (ComponentIdentity & {
+  kind: "api-gateway";
+  routes: readonly GatewayRoute[];
+} & AwsLocation);
 
 export type AppSpec = {
   id: string;
@@ -45,13 +51,7 @@ export type AppSpec = {
   apis: readonly ApiComponent[];
 };
 
-export type ResolvedApiComponent = ComponentIdentity & (
-  | {
-      kind: "postgrest";
-      project: string;
-      tables: { id: string; qualifiedName: string; operations: readonly TableOperation[] }[];
-    }
-  | {
+export type ResolvedApiComponent = ResolvedPostgrestApi | (ComponentIdentity & {
       kind: "api-gateway";
       routes: {
         method: GatewayRoute["method"];
@@ -60,8 +60,7 @@ export type ResolvedApiComponent = ComponentIdentity & (
         target: string;
         vpcLink?: string;
       }[];
-    }
-);
+});
 
 function addId(ids: Set<string>, id: string) {
   if (!id.trim()) throw new Error("Component ID must be nonempty");
@@ -99,7 +98,10 @@ function resolveGatewayRoute(
   return { method, path, integration: definition.label, target: target.name };
 }
 
-export function resolveAppApis(spec: AppSpec): ResolvedApiComponent[] {
+export function resolveAppSpec(spec: AppSpec): {
+  apis: ResolvedApiComponent[];
+  supabaseResources: ResolvedSupabaseResource[];
+} {
   const ids = new Set<string>();
   const resources = new Map<string, AppResource>();
   for (const resource of spec.resources) {
@@ -113,39 +115,54 @@ export function resolveAppApis(spec: AppSpec): ResolvedApiComponent[] {
     return resource;
   }
 
+  const supabaseResources: ResolvedSupabaseResource[] = [];
+  const primaryProjects = new Set<string>();
   for (const resource of spec.resources) {
-    if (resource.kind === "supabase-table" && resources.get(resource.projectId)?.kind !== "supabase-project") {
-      throw new Error(`Table "${resource.id}" must reference a Supabase project. Found "${resource.projectId}"`);
+    if ("projectId" in resource && resources.get(resource.projectId)?.kind !== "supabase-project") {
+      const kind = resource.kind === "supabase-table" ? "Table" : "Resource";
+      throw new Error(`${kind} "${resource.id}" must reference a Supabase project. Found "${resource.projectId}"`);
+    }
+    try {
+      switch (resource.kind) {
+        case "supabase-auth":
+        case "supabase-function":
+          supabaseResources.push(resolveDataResource(resource, resourceFor));
+          break;
+        case "supabase-cron":
+        case "supabase-edge-function":
+        case "supabase-queue":
+          supabaseResources.push(resolveAutomationResource(resource, resourceFor));
+          break;
+        case "supabase-s3-wrapper":
+          supabaseResources.push(resolveS3Resource(resource, resourceFor));
+          break;
+        case "supabase-vector-bucket":
+        case "supabase-vector-column":
+          supabaseResources.push(resolveVectorResource(resource, resourceFor));
+          break;
+        case "supabase-database-compute":
+          if (primaryProjects.has(resource.projectId)) throw new Error(`Duplicate primary compute for project "${resource.projectId}"`);
+          primaryProjects.add(resource.projectId);
+          supabaseResources.push(resolveComputeResource(resource, resourceFor));
+          break;
+        case "supabase-read-replica":
+        case "postgres-database":
+        case "postgres-age-graph":
+          supabaseResources.push(resolveComputeResource(resource, resourceFor));
+          break;
+      }
+    } catch (error) {
+      throw new Error(`Resource "${resource.id}"`, { cause: error });
     }
   }
 
-  return spec.apis.map((api) => {
+  const apis = spec.apis.map((api): ResolvedApiComponent => {
     addId(ids, api.id);
     const identity = { id: api.id, name: api.name };
 
     try {
       if (api.kind === "postgrest") {
-        const project = resourceFor(api.projectId);
-        if (project.kind !== "supabase-project") throw new Error(`Resource "${project.id}" must be a Supabase project`);
-        if (!api.tables.length) throw new Error("PostgREST requires at least one table");
-
-        const tables = new Set<string>();
-        return {
-          ...identity,
-          kind: api.kind,
-          project: project.name,
-          tables: api.tables.map(({ tableId, operations }) => {
-            const table = resourceFor(tableId);
-            if (table.kind !== "supabase-table" || table.projectId !== project.id) {
-              throw new Error(`Table "${tableId}" must belong to Supabase project "${project.id}"`);
-            }
-            const qualifiedName = `${table.schema}.${table.name}`;
-            if (tables.has(qualifiedName)) throw new Error(`Duplicate table binding "${qualifiedName}"`);
-            if (!operations.length) throw new Error(`Table "${tableId}" must declare an operation`);
-            tables.add(qualifiedName);
-            return { id: tableId, qualifiedName, operations };
-          }),
-        };
+        return resolveDataApi(api, resourceFor);
       }
 
       const routeKeys = new Set<string>();
@@ -172,4 +189,9 @@ export function resolveAppApis(spec: AppSpec): ResolvedApiComponent[] {
       throw new Error(`API "${api.id}"`, { cause: error });
     }
   });
+  return { apis, supabaseResources };
+}
+
+export function resolveAppApis(spec: AppSpec): ResolvedApiComponent[] {
+  return resolveAppSpec(spec).apis;
 }
