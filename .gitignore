@@ -9,5 +9,8 @@ apps/ogentic/web/public/design-system/catalog/
 
 /.amplify/
 /apps/ogentic/web/.amplify/
+/apps/ogentic/web/.amplify-staging-*/
+/apps/ogentic/web/.tanstack/
+/apps/ogentic/web/dist/
 /contracts/rust/target/
 /ontology/target/

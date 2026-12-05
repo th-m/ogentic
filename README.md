@@ -6,7 +6,9 @@ The project graph represents those decisions as typed nodes and relationships. T
 
 ## Getting started
 
-Run `npm ci` with Node.js 22.12 or newer, then `npm run dev`. The app listens on `http://127.0.0.1:4173`. Use `npm run build` and `npm start` to serve the production build.
+Run `npm ci --include=dev` with Node.js 22.12 or newer, then `npm run dev`. TanStack Start serves the app at `http://127.0.0.1:4173`. Use `npm run build` and `npm start` to serve the production build.
+
+Run `npm run test:web` after building to verify route behavior against the SSR bundle.
 
 ## Harness contracts
 
@@ -14,7 +16,7 @@ Versioned Protobuf files define the shared node, relationship, and data-transfer
 
 ## Design System
 
-Open `/design-system` from the homepage to browse the public catalog. Use `npm run storybook` to develop stories with live reload on port 6006. Add stories under `apps/ogentic/web/stories` and configure controls in each story’s Storybook metadata. The Next.js build includes the static catalog automatically.
+Open `/design-system` from the homepage to browse the public catalog. Use `npm run storybook` to develop stories with live reload on port 6006. Add stories under `apps/ogentic/web/stories` and configure controls in each story’s Storybook metadata. The web build includes the static catalog automatically.
 
 Use shadcn/ui as the UI foundation and TanStack as the application utility layer across Ogentic projects. Use Aceternity UI for interactive and visual elements that build on the existing homepage theme. See the [feature component guide](docs/feature-components.md) for compositions and the Data Table reference. [shadcn/ui docs](https://ui.shadcn.com/docs) · [Aceternity UI components](https://ui.aceternity.com/components) · [TanStack libraries](https://tanstack.com/libraries)
 
@@ -24,11 +26,19 @@ After `npm ci`, open the checkout root in Codex, Claude Code, or Grok Build. Tru
 npm run shadcn -- docs dialog
 npm run shadcn -- search @aceternity --query bento-grid
 npm run shadcn -- add @aceternity/bento-grid --dry-run
-npm exec -- tanstack libraries --json
-npm exec -- intent list --json
+npm exec --no -- tanstack libraries --json
+npm exec --no -- intent list --json
+npm run check:tanstack-skills
 ```
 
 Use TanStack CLI for library, documentation, and add-on discovery. TanStack Intent loads skills shipped with the installed libraries. The shared agent instructions describe how to use both tools. [TanStack CLI](https://tanstack.com/cli/latest) · [TanStack Intent](https://tanstack.com/intent/latest)
+
+Use the same root install and skill check in Codex Cloud. Add both commands to the environment's Install script, then publish the environment. Rebuild and republish after lockfile changes so new tasks start with the updated packages. [Codex Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+
+```sh
+npm ci --include=dev
+npm run check:tanstack-skills
+```
 
 ## App API components
 
@@ -47,7 +57,7 @@ npm run amplify:build
 npm run amplify:deploy -- preview
 ```
 
-The build uses the checked-out Git commit and packages Next.js and Storybook for Linux ARM64. Local environment files and uncommitted edits stay outside the bundle. The deploy command defaults to preview. After verifying preview, run `npm run amplify:deploy -- production` from the same commit to publish the same artifact. Amplify provides the Supabase variables at runtime.
+The build uses the checked-out Git commit and packages TanStack Start's Node server and the Storybook catalog for Linux ARM64. Local environment files and uncommitted edits stay outside the bundle. The deploy command defaults to preview. After verifying preview, run `npm run amplify:deploy -- production` from the same commit to publish the same artifact. Amplify provides the Supabase variables at runtime.
 
 Set `OGENTIC_AWS_CLI` if the Gen 3 CLI is outside your PATH. Set `OGENTIC_AWS_PROFILE` to use another profile for AWS account `396608773802`.
 

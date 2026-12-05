@@ -57,10 +57,3 @@ export function createOntologySession(cookies: {
     cookieOptions: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" },
   });
 }
-
-export function projectReturnPath(path: unknown): string {
-  if (typeof path === "string" && /^\/projects(?:\/[a-z0-9]+(?:-[a-z0-9]+)*\/ontology)?$/.test(path)) {
-    return path;
-  }
-  return "/projects";
-}

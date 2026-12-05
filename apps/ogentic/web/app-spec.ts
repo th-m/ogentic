@@ -15,21 +15,21 @@ const projectId = "homepage-supabase";
 const tables = Object.values(homepageTables);
 const homepageContentIri = "https://ogentic.com/ontology/homepage/HomepageContent";
 const projectsOntologyIri = "https://ogentic.com/ontology/projects";
-const projectsOntologyDatabase = "apps/ogentic/web/lib/ontology-server.ts";
-const projectsOntologyApi = "apps/ogentic/web/app/api/projects/[projectSlug]/ontology/route.ts";
+const projectsOntologyDatabase = "apps/ogentic/web/src/server/project-ontology.server.ts";
+const projectsOntologyApi = "apps/ogentic/web/src/routes/api.projects.$projectSlug.ontology.ts";
 const projectsOntologyEditor = "features/projects/edit-ontology/ontology-editor.tsx";
 
 export const appSpec = {
   id: "ogentic-homepage",
   ontologyBindings: [
     { entityIri: homepageContentIri, layer: "database", module: "apps/ogentic/web/lib/homepage.ts" },
-    { entityIri: homepageContentIri, layer: "api", module: "apps/ogentic/web/app/api/homepage/route.ts" },
-    { entityIri: homepageContentIri, layer: "ui", module: "apps/ogentic/web/app/(marketing)/page.tsx" },
+    { entityIri: homepageContentIri, layer: "api", module: "apps/ogentic/web/lib/homepage-response.ts" },
+    { entityIri: homepageContentIri, layer: "ui", module: "apps/ogentic/web/components/homepage.tsx" },
     { entityIri: homepageContentIri, layer: "ui", module: "apps/ogentic/web/components/hero.tsx" },
     { entityIri: homepageContentIri, layer: "rust", module: "ontology/pilot/src/lib.rs" },
     { entityIri: `${projectsOntologyIri}/Project`, layer: "database", module: projectsOntologyDatabase },
     { entityIri: `${projectsOntologyIri}/Project`, layer: "api", module: projectsOntologyApi },
-    { entityIri: `${projectsOntologyIri}/Project`, layer: "ui", module: "apps/ogentic/web/app/projects/page.tsx" },
+    { entityIri: `${projectsOntologyIri}/Project`, layer: "ui", module: "apps/ogentic/web/src/routes/projects.index.tsx" },
     { entityIri: `${projectsOntologyIri}/Project`, layer: "ui", module: projectsOntologyEditor },
     { entityIri: `${projectsOntologyIri}/OntologyDraft`, layer: "database", module: projectsOntologyDatabase },
     { entityIri: `${projectsOntologyIri}/OntologyDraft`, layer: "api", module: projectsOntologyApi },

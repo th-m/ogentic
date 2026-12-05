@@ -12,17 +12,19 @@
   },
   "scripts": {
     "predev": "npm run build:storybook",
-    "dev": "next dev apps/ogentic/web --hostname 127.0.0.1 --port 4173",
+    "dev": "npm run dev --workspace @ogentic/web",
     "prebuild": "npm run build:storybook",
-    "build": "next build apps/ogentic/web",
-    "start": "next start apps/ogentic/web --hostname 127.0.0.1 --port 4173",
+    "build": "npm run build --workspace @ogentic/web",
+    "start": "npm run start --workspace @ogentic/web",
     "storybook": "storybook dev --config-dir apps/ogentic/web/.storybook --host 127.0.0.1 --port 6006",
     "prebuild:storybook": "npm run check:app-specs && npm run check:harness-graph",
     "build:storybook": "storybook build --config-dir apps/ogentic/web/.storybook --output-dir apps/ogentic/web/public/design-system/catalog",
+    "check:tanstack-skills": "node tools/check-tanstack-skills.mjs",
     "check:app-specs": "node --experimental-strip-types tools/check-app-specs.mjs",
     "check:ontologies": "node --experimental-strip-types tools/check-ontology-projects.ts",
     "ontology:deployed": "node --experimental-strip-types tools/record-ontology-deployment.ts",
     "test:app-specs": "node --experimental-strip-types --test tools/app-specs.test.mjs tools/tests/supabase/*.test.mjs",
+    "test:web": "node --test tools/tests/web/*.test.mjs",
     "generate:harness-contracts": "buf lint && buf generate && buf build --as-file-descriptor-set --exclude-source-info -o contracts/rust/graph.binpb",
     "check:harness-graph": "node --experimental-strip-types tools/check-harness-graph.mjs",
     "test:harness-graph": "node --experimental-strip-types --test tools/tests/harness-graph.test.mjs",
@@ -30,9 +32,10 @@
     "shadcn": "cd apps/ogentic/web && shadcn",
     "ide:up": "docker compose -f ide/compose.yml up --build --detach",
     "ide:down": "docker compose -f ide/compose.yml down --volumes",
-    "amplify:bundle": "npm run build:storybook && npx --yes @aws-amplifygen3/adapter-nextjs@1.0.2 build apps/ogentic/web",
+    "amplify:bundle": "npm run build && node tools/amplify-start.mjs",
     "amplify:build": "node tools/amplify.mjs build",
-    "amplify:deploy": "node tools/amplify.mjs deploy"
+    "amplify:deploy": "node tools/amplify.mjs deploy",
+    "typecheck": "npm run typecheck --workspace @ogentic/web"
   },
   "dependencies": {
     "@bufbuild/protobuf": "2.17.0",
@@ -44,19 +47,20 @@
     "clsx": "^2.1.1",
     "effect": "3.22.6",
     "motion": "^12.42.2",
-    "next": "16.5.0",
     "radix-ui": "^1.8.1",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@aws-amplifygen3/adapter-nodejs": "1.0.0",
+    "@aws-amplifygen3/deployment-manifest": "1.0.0",
     "@bufbuild/buf": "1.76.0",
     "@bufbuild/protoc-gen-es": "2.17.0",
     "@fontsource-variable/inter": "5.3.0",
     "@fontsource-variable/manrope": "5.3.0",
     "@storybook/addon-docs": "11.0.1",
-    "@storybook/nextjs-vite": "11.0.1",
+    "@storybook/react-vite": "11.0.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@tanstack/cli": "0.72.16",
     "@tanstack/intent": "0.5.6",
@@ -71,7 +75,7 @@
     "tailwindcss": "^4.3.3",
     "tw-animate-css": "^1.4.0",
     "typescript": "^5",
-    "vite": "7.3.8"
+    "vite": "8.4.1"
   },
   "engines": {
     "node": ">=22.12"

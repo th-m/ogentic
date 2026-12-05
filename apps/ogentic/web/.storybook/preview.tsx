@@ -1,5 +1,5 @@
 import { useLayoutEffect, type ReactNode } from "react";
-import type { Preview } from "@storybook/nextjs-vite";
+import type { Preview } from "@storybook/react-vite";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "../app/globals.css";

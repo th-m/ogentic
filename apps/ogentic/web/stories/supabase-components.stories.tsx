@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { resolveAppSpec } from "@contracts/domains/projects/api-components";
 import { ApiConnections } from "@features/projects/inspect-graph/api-connections";
 import { SupabaseResources } from "@features/projects/inspect-graph/supabase-resources";

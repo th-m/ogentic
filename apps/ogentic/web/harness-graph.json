@@ -23,13 +23,13 @@
     {
       "id": "homepage",
       "name": "Ogentic homepage",
-      "frontend": { "framework": "Next.js" },
+      "frontend": { "framework": "TanStack Start" },
       "inputs": [{ "id": "content", "schemaId": "homepage-copy-v1" }]
     },
     {
       "id": "data-reader",
       "name": "Homepage data reader",
-      "backend": { "runtime": "Next.js server" },
+      "backend": { "runtime": "TanStack Start on Node.js" },
       "constraints": ["Read only published homepage copy from the Supabase Data API."],
       "inputs": [{ "id": "published-copy", "schemaId": "homepage-copy-v1" }],
       "outputs": [{ "id": "content", "schemaId": "homepage-copy-v1" }]

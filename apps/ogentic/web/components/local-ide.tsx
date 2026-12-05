@@ -5,7 +5,7 @@ import { IconArrowUpRight, IconCircleCheck, IconCode, IconFileCode, IconLoader2,
 import { Button } from "@/components/ui/button";
 
 const workspaceOrigin = "http://ide.ogentic.localhost:4174";
-const appOrigin = "http://app.ogentic.localhost:4173";
+export const localIdeAppOrigin = "http://app.ogentic.localhost:4173";
 type Connection = "idle" | "connecting" | "unavailable" | "connected";
 
 const statusLabels: Record<Connection, string> = {
@@ -19,7 +19,7 @@ export function LocalIde({ enabled }: { enabled: boolean }) {
   const [status, setStatus] = useState<Connection>("idle");
 
   async function launch() {
-    if (!enabled || window.location.origin !== appOrigin) {
+    if (!enabled || window.location.origin !== localIdeAppOrigin) {
       setStatus("unavailable");
       return;
     }
@@ -76,7 +76,7 @@ export function LocalIde({ enabled }: { enabled: boolean }) {
               </Button>
             )}
             {status === "unavailable" && (
-              <p className="mt-3 text-sm text-muted-foreground">Check that Docker Compose is running, then retry from <code>{appOrigin}/ide</code>.</p>
+              <p className="mt-3 text-sm text-muted-foreground">Check that Docker Compose is running, then retry from <code>{localIdeAppOrigin}/ide</code>.</p>
             )}
           </div>
           <div className="rounded-lg border bg-background/55 p-5">
