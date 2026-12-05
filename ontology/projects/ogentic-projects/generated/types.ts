@@ -35,6 +35,11 @@ function ontologyNumber(value: unknown, path: string): number {
   return value;
 }
 
+function ontologyBoolean(value: unknown, path: string): boolean {
+  if (typeof value !== "boolean") return ontologyInvalid(path, "a boolean");
+  return value;
+}
+
 function ontologyInteger(value: unknown, path: string): number {
   const number = ontologyNumber(value, path);
   if (!Number.isInteger(number) || number < -2147483648 || number > 2147483647) {
@@ -74,6 +79,96 @@ function ontologyUuid(value: unknown, path: string): string {
   return content;
 }
 
+export type ComponentEditorConfig = {
+  "label": string;
+  "description"?: string;
+  "pollIntervalMs": number;
+  "allowRawGraphEditing": boolean;
+};
+
+export const componentEditorConfigCompatibilityVersion = "7069536e431d6a845eecfabcd36e8b1ec28c30d81c3a68e65a140c9bdfc1b97a" as const;
+export type ComponentEditorConfigCompatibilityVersion = typeof componentEditorConfigCompatibilityVersion;
+
+export function decodeComponentEditorConfig(input: unknown, path = "ComponentEditorConfig"): ComponentEditorConfig {
+  const record = ontologyRecord(input, path, ["label", "description", "pollIntervalMs", "allowRawGraphEditing"]);
+  const value: ComponentEditorConfig = {
+    ["label"]: ontologyNonblank(ontologyGet(record, "label"), `${path}.label`),
+    ["pollIntervalMs"]: ontologyInteger(ontologyGet(record, "pollIntervalMs"), `${path}.pollIntervalMs`),
+    ["allowRawGraphEditing"]: ontologyBoolean(ontologyGet(record, "allowRawGraphEditing"), `${path}.allowRawGraphEditing`),
+  };
+  if (ontologyHas(record, "description")) value["description"] = ontologyNonblank(record["description"], `${path}.description`);
+  return value;
+}
+
+export type ComponentGraphApiConfig = {
+  "label": string;
+  "description"?: string;
+  "database": string;
+  "auth": string;
+  "worker": string;
+  "verifier": string;
+};
+
+export const componentGraphApiConfigCompatibilityVersion = "c6d651909b94d732f00d625f2ae32c763514d737fb5838b60b1f77a9fc5999f7" as const;
+export type ComponentGraphApiConfigCompatibilityVersion = typeof componentGraphApiConfigCompatibilityVersion;
+
+export function decodeComponentGraphApiConfig(input: unknown, path = "ComponentGraphApiConfig"): ComponentGraphApiConfig {
+  const record = ontologyRecord(input, path, ["label", "description", "database", "auth", "worker", "verifier"]);
+  const value: ComponentGraphApiConfig = {
+    ["label"]: ontologyNonblank(ontologyGet(record, "label"), `${path}.label`),
+    ["database"]: ontologyNonblank(ontologyGet(record, "database"), `${path}.database`),
+    ["auth"]: ontologyNonblank(ontologyGet(record, "auth"), `${path}.auth`),
+    ["worker"]: ontologyNonblank(ontologyGet(record, "worker"), `${path}.worker`),
+    ["verifier"]: ontologyNonblank(ontologyGet(record, "verifier"), `${path}.verifier`),
+  };
+  if (ontologyHas(record, "description")) value["description"] = ontologyNonblank(record["description"], `${path}.description`);
+  return value;
+}
+
+export type OntologyApiConfig = {
+  "label": string;
+  "description"?: string;
+  "database": string;
+  "auth": string;
+  "worker": string;
+};
+
+export const ontologyApiConfigCompatibilityVersion = "7489c10f94ef32b3858b84992098d4809c85fe6b70d38f4d8131bc02c87168d0" as const;
+export type OntologyApiConfigCompatibilityVersion = typeof ontologyApiConfigCompatibilityVersion;
+
+export function decodeOntologyApiConfig(input: unknown, path = "OntologyApiConfig"): OntologyApiConfig {
+  const record = ontologyRecord(input, path, ["label", "description", "database", "auth", "worker"]);
+  const value: OntologyApiConfig = {
+    ["label"]: ontologyNonblank(ontologyGet(record, "label"), `${path}.label`),
+    ["database"]: ontologyNonblank(ontologyGet(record, "database"), `${path}.database`),
+    ["auth"]: ontologyNonblank(ontologyGet(record, "auth"), `${path}.auth`),
+    ["worker"]: ontologyNonblank(ontologyGet(record, "worker"), `${path}.worker`),
+  };
+  if (ontologyHas(record, "description")) value["description"] = ontologyNonblank(record["description"], `${path}.description`);
+  return value;
+}
+
+export type OntologyEditorConfig = {
+  "label": string;
+  "description"?: string;
+  "jobPollIntervalMs": number;
+  "pullRequestPollIntervalMs": number;
+};
+
+export const ontologyEditorConfigCompatibilityVersion = "19c030e209fa15f5092c04549043a4f00b7f5caae0946c781a948c114d842ab1" as const;
+export type OntologyEditorConfigCompatibilityVersion = typeof ontologyEditorConfigCompatibilityVersion;
+
+export function decodeOntologyEditorConfig(input: unknown, path = "OntologyEditorConfig"): OntologyEditorConfig {
+  const record = ontologyRecord(input, path, ["label", "description", "jobPollIntervalMs", "pullRequestPollIntervalMs"]);
+  const value: OntologyEditorConfig = {
+    ["label"]: ontologyNonblank(ontologyGet(record, "label"), `${path}.label`),
+    ["jobPollIntervalMs"]: ontologyInteger(ontologyGet(record, "jobPollIntervalMs"), `${path}.jobPollIntervalMs`),
+    ["pullRequestPollIntervalMs"]: ontologyInteger(ontologyGet(record, "pullRequestPollIntervalMs"), `${path}.pullRequestPollIntervalMs`),
+  };
+  if (ontologyHas(record, "description")) value["description"] = ontologyNonblank(record["description"], `${path}.description`);
+  return value;
+}
+
 export type ComponentConfiguration = {
   "label": string;
   "description"?: string;
@@ -94,6 +189,169 @@ export function decodeComponentConfiguration(input: unknown, path = "ComponentCo
   if (ontologyHas(record, "path")) value["path"] = ontologyNonblank(record["path"], `${path}.path`);
   if (ontologyHas(record, "title")) value["title"] = ontologyNonblank(record["title"], `${path}.title`);
   if (ontologyHas(record, "lang")) value["lang"] = ontologyNonblank(record["lang"], `${path}.lang`);
+  return value;
+}
+
+export type EditorDraftState = {
+  "name": string;
+  "etag": string;
+  "version": number;
+  "updated_at"?: string;
+};
+
+export const editorDraftStateCompatibilityVersion = "c07e5587ac6cd401bbb761a1336d200bd616f7beb2e08a15eaa2e81b79ce85af" as const;
+export type EditorDraftStateCompatibilityVersion = typeof editorDraftStateCompatibilityVersion;
+
+export function decodeEditorDraftState(input: unknown, path = "EditorDraftState"): EditorDraftState {
+  const record = ontologyRecord(input, path, ["name", "etag", "version", "updated_at"]);
+  const value: EditorDraftState = {
+    ["name"]: ontologyNonblank(ontologyGet(record, "name"), `${path}.name`),
+    ["etag"]: ontologyNonblank(ontologyGet(record, "etag"), `${path}.etag`),
+    ["version"]: ontologyInteger(ontologyGet(record, "version"), `${path}.version`),
+  };
+  if (ontologyHas(record, "updated_at")) value["updated_at"] = ontologyTimestamp(record["updated_at"], `${path}.updated_at`);
+  return value;
+}
+
+export type EditorOpenPullRequestRequest = {
+  "name"?: string;
+  "etag": string;
+  "revision": string;
+};
+
+export const editorOpenPullRequestRequestCompatibilityVersion = "0eed64657e3a4b0e202ea525506f9f9dc9694f8824f723f9e3553ae94215664f" as const;
+export type EditorOpenPullRequestRequestCompatibilityVersion = typeof editorOpenPullRequestRequestCompatibilityVersion;
+
+export function decodeEditorOpenPullRequestRequest(input: unknown, path = "EditorOpenPullRequestRequest"): EditorOpenPullRequestRequest {
+  const record = ontologyRecord(input, path, ["name", "etag", "revision"]);
+  const value: EditorOpenPullRequestRequest = {
+    ["etag"]: ontologyNonblank(ontologyGet(record, "etag"), `${path}.etag`),
+    ["revision"]: ontologyNonblank(ontologyGet(record, "revision"), `${path}.revision`),
+  };
+  if (ontologyHas(record, "name")) value["name"] = ontologyNonblank(record["name"], `${path}.name`);
+  return value;
+}
+
+export type EditorOperationReadRequest = {
+  "projectSlug": string;
+  "operationId": string;
+};
+
+export const editorOperationReadRequestCompatibilityVersion = "cd2ec52accf156676d0ca3f3f58c01f54cd4d9805e44e504412406d15339a3db" as const;
+export type EditorOperationReadRequestCompatibilityVersion = typeof editorOperationReadRequestCompatibilityVersion;
+
+export function decodeEditorOperationReadRequest(input: unknown, path = "EditorOperationReadRequest"): EditorOperationReadRequest {
+  const record = ontologyRecord(input, path, ["projectSlug", "operationId"]);
+  const value: EditorOperationReadRequest = {
+    ["projectSlug"]: ontologyNonblank(ontologyGet(record, "projectSlug"), `${path}.projectSlug`),
+    ["operationId"]: ontologyUuid(ontologyGet(record, "operationId"), `${path}.operationId`),
+  };
+  return value;
+}
+
+export type EditorOperationResult = {
+  "verificationPassed"?: boolean;
+  "revisionId"?: string;
+  "pullRequestUrl"?: string;
+};
+
+export const editorOperationResultCompatibilityVersion = "a7f2abedb20a1bf45e0fac20cde89a39dcdf3f0b51c6293e06538970d75c83f0" as const;
+export type EditorOperationResultCompatibilityVersion = typeof editorOperationResultCompatibilityVersion;
+
+export function decodeEditorOperationResult(input: unknown, path = "EditorOperationResult"): EditorOperationResult {
+  const record = ontologyRecord(input, path, ["verificationPassed", "revisionId", "pullRequestUrl"]);
+  const value: EditorOperationResult = {
+  };
+  if (ontologyHas(record, "verificationPassed")) value["verificationPassed"] = ontologyBoolean(record["verificationPassed"], `${path}.verificationPassed`);
+  if (ontologyHas(record, "revisionId")) value["revisionId"] = ontologyUuid(record["revisionId"], `${path}.revisionId`);
+  if (ontologyHas(record, "pullRequestUrl")) value["pullRequestUrl"] = ontologyNonblank(record["pullRequestUrl"], `${path}.pullRequestUrl`);
+  return value;
+}
+
+export type EditorOperationState = {
+  "name": string;
+  "done": boolean;
+};
+
+export const editorOperationStateCompatibilityVersion = "93090021a6908bd17e78497180f297b63f28f19d6ae5837c53d7021d9606a2a1" as const;
+export type EditorOperationStateCompatibilityVersion = typeof editorOperationStateCompatibilityVersion;
+
+export function decodeEditorOperationState(input: unknown, path = "EditorOperationState"): EditorOperationState {
+  const record = ontologyRecord(input, path, ["name", "done"]);
+  const value: EditorOperationState = {
+    ["name"]: ontologyNonblank(ontologyGet(record, "name"), `${path}.name`),
+    ["done"]: ontologyBoolean(ontologyGet(record, "done"), `${path}.done`),
+  };
+  return value;
+}
+
+export type EditorReadRequest = {
+  "projectSlug": string;
+};
+
+export const editorReadRequestCompatibilityVersion = "40242249dfedbc8ea48ba8128057bd8533356e870e185be87de74e7c6adb2f05" as const;
+export type EditorReadRequestCompatibilityVersion = typeof editorReadRequestCompatibilityVersion;
+
+export function decodeEditorReadRequest(input: unknown, path = "EditorReadRequest"): EditorReadRequest {
+  const record = ontologyRecord(input, path, ["projectSlug"]);
+  const value: EditorReadRequest = {
+    ["projectSlug"]: ontologyNonblank(ontologyGet(record, "projectSlug"), `${path}.projectSlug`),
+  };
+  return value;
+}
+
+export type EditorResourceState = {
+  "name": string;
+  "projectId": string;
+  "role": string;
+  "draft": EditorDraftState;
+};
+
+export const editorResourceStateCompatibilityVersion = "879dc47560fc8f09199f1184d975eaaae35c71e7672d5eadedde9a2ecb0a4ad8" as const;
+export type EditorResourceStateCompatibilityVersion = typeof editorResourceStateCompatibilityVersion;
+
+export function decodeEditorResourceState(input: unknown, path = "EditorResourceState"): EditorResourceState {
+  const record = ontologyRecord(input, path, ["name", "projectId", "role", "draft"]);
+  const value: EditorResourceState = {
+    ["name"]: ontologyNonblank(ontologyGet(record, "name"), `${path}.name`),
+    ["projectId"]: ontologyUuid(ontologyGet(record, "projectId"), `${path}.projectId`),
+    ["role"]: ontologyNonblank(ontologyGet(record, "role"), `${path}.role`),
+    ["draft"]: decodeEditorDraftState(ontologyGet(record, "draft"), `${path}.draft`),
+  };
+  return value;
+}
+
+export type EditorSaveRequest = {
+  "name": string;
+  "etag": string;
+};
+
+export const editorSaveRequestCompatibilityVersion = "cfac8f161840fa248b98b67cd5b626d0cdaf174707759a90aa02893e69a8fbe8" as const;
+export type EditorSaveRequestCompatibilityVersion = typeof editorSaveRequestCompatibilityVersion;
+
+export function decodeEditorSaveRequest(input: unknown, path = "EditorSaveRequest"): EditorSaveRequest {
+  const record = ontologyRecord(input, path, ["name", "etag"]);
+  const value: EditorSaveRequest = {
+    ["name"]: ontologyNonblank(ontologyGet(record, "name"), `${path}.name`),
+    ["etag"]: ontologyNonblank(ontologyGet(record, "etag"), `${path}.etag`),
+  };
+  return value;
+}
+
+export type EditorVerifyRequest = {
+  "name"?: string;
+  "etag": string;
+};
+
+export const editorVerifyRequestCompatibilityVersion = "311e8181e69f44fb7d2b7f5bef27d4bc0919e9191e9cfd17156575f7eb70de4f" as const;
+export type EditorVerifyRequestCompatibilityVersion = typeof editorVerifyRequestCompatibilityVersion;
+
+export function decodeEditorVerifyRequest(input: unknown, path = "EditorVerifyRequest"): EditorVerifyRequest {
+  const record = ontologyRecord(input, path, ["name", "etag"]);
+  const value: EditorVerifyRequest = {
+    ["etag"]: ontologyNonblank(ontologyGet(record, "etag"), `${path}.etag`),
+  };
+  if (ontologyHas(record, "name")) value["name"] = ontologyNonblank(record["name"], `${path}.name`);
   return value;
 }
 

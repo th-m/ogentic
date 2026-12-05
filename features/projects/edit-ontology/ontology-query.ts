@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createIsomorphicFn } from "@tanstack/react-start";
-import { AipError, draftEtag, isRecord, projectResourceName, projectResourcePath, readDraftEtag, runAipEffect } from "@contracts/domains/projects/aip";
+import { AipError, draftEtag, isRecord, projectResourceName, projectResourcePath, runAipEffect } from "@contracts/domains/projects/aip";
+import { decodeEditorSaveRequest, editorDraftState } from "@contracts/domains/projects/editor-operations";
 import { isOntologyFiles, type EnqueueOntologyJob, type OntologyDraft, type OntologyJob, type OntologyOverview,
   type SaveOntologyDraft } from "@contracts/domains/projects/ontology";
 import { decodeOperationJob, hasJobMetadata, hasProjectOverview, operationRequest, readServerReply, requestResource } from "@/lib/aip-client";
@@ -13,11 +14,11 @@ function isOntologyJob(value: unknown): value is OntologyJob {
 }
 
 function decodeDraft(value: unknown, name: string): OntologyDraft {
-  if (!isRecord(value) || value.name !== name || typeof value.version !== "number" || readDraftEtag(value.etag) !== value.version ||
-    !isOntologyFiles(value.files) || (value.updated_at !== null && typeof value.updated_at !== "string")) {
+  if (!isRecord(value) || value.name !== name || !isOntologyFiles(value.files)) {
     throw new TypeError("Invalid ontology draft");
   }
-  return { version: value.version, files: value.files, updated_at: value.updated_at };
+  const draft = editorDraftState({ name, etag: value.etag, version: value.version, updated_at: value.updated_at });
+  return { version: draft.version, files: value.files, updated_at: draft.updated_at ?? null };
 }
 
 const readOverview = createIsomorphicFn()
@@ -43,8 +44,9 @@ export function projectOntologyQueryOptions(projectSlug: string) {
 
 export function saveOntologyDraft(slug: string, { files }: SaveOntologyDraft, expectedVersion: number) {
   const name = `${projectResourceName(slug, "ontology")}/draft`;
+  const request = decodeEditorSaveRequest({ name, etag: draftEtag(expectedVersion) });
   return runAipEffect(requestResource(`${projectResourcePath(slug, "ontology")}/draft?updateMask=files`,
-    (value) => decodeDraft(value, name), { method: "PATCH", body: { name, etag: draftEtag(expectedVersion), files } }));
+    (value) => decodeDraft(value, name), { method: "PATCH", body: { ...request, files } }));
 }
 
 export function enqueueOntologyJob(slug: string, job: EnqueueOntologyJob) {

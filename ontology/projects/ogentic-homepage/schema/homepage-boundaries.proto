@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package ogentic.homepage.v1;
+
+import "homepage.proto";
+import "ogentic/ontology/v1/options.proto";
+
+option (ogentic.ontology.v1.ontology) = { iri: "https://ogentic.com/ontology/homepage" };
+
+message PublishedPageCopy {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/homepage/PublishedPageCopy"
+    kind: VALUE
+    description: "Public copy displayed on the homepage."
+    paired_fields: { left: "cta_label" right: "cta_url" }
+  };
+  optional string headline = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/headline" required: true nonblank: true }];
+  optional string product_summary = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/productSummary" required: true nonblank: true }];
+  optional string audience_summary = 3 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/audienceSummary" required: true nonblank: true }];
+  optional string cta_label = 4 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/ctaLabel" nonblank: true }];
+  optional string cta_url = 5 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/ctaUrl" nonblank: true }];
+}
+
+message PublishedPageMetric {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/homepage/PublishedPageMetric"
+    kind: VALUE
+    description: "Published customer count with its measurement date."
+  };
+  optional int32 customer_count = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/customerCount" required: true }];
+  optional string measured_on = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/measuredOn" required: true nonblank: true }];
+}
+
+message HomepageTestimonialEntry {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/homepage/HomepageTestimonialEntry"
+    kind: VALUE
+    description: "One testimonial occurrence with its zero-based order in a rendered homepage snapshot."
+  };
+  optional int32 position = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/testimonialPosition" required: true }];
+  HomepageTestimonial testimonial = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/testimonial" required: true }];
+}
+
+message HomepageReadResult {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/homepage/HomepageReadResult"
+    kind: VALUE
+    description: "The normalized storage snapshot. Copy and metrics may be missing independently."
+  };
+  PublishedPageCopy content = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageCopy" }];
+  PublishedPageMetric metric = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageMetric" }];
+  repeated HomepageTestimonialEntry testimonials = 3 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageTestimonials" }];
+}
+
+message PublishedPage {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/homepage/PublishedPage"
+    kind: ENTITY
+    description: "The public homepage resource. AIP serialization flattens the ordered testimonial entries."
+  };
+  optional string name = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageResourceName" required: true nonblank: true }];
+  PublishedPageCopy content = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageCopy" required: true }];
+  PublishedPageMetric metric = 3 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageMetric" }];
+  repeated HomepageTestimonialEntry testimonials = 4 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageTestimonials" }];
+}
+
+message HomepagePageConfiguration {
+  option (ogentic.ontology.v1.entity) = { iri: "https://ogentic.com/ontology/homepage/HomepagePageConfiguration" kind: VALUE };
+  optional string label = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/projects/componentLabel" required: true nonblank: true }];
+  optional string description = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/projects/componentDescription" nonblank: true }];
+  optional string page = 3 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageResourceName" required: true nonblank: true }];
+}
+
+message HomepageDataReaderConfiguration {
+  option (ogentic.ontology.v1.entity) = { iri: "https://ogentic.com/ontology/homepage/HomepageDataReaderConfiguration" kind: VALUE };
+  optional string label = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/projects/componentLabel" required: true nonblank: true }];
+  optional string description = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/projects/componentDescription" nonblank: true }];
+  optional string data_api_id = 3 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/dataApiId" required: true nonblank: true }];
+  optional string page_key = 4 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/pageKey" required: true nonblank: true }];
+  optional int32 read_timeout_ms = 5 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/readTimeoutMs" required: true }];
+}

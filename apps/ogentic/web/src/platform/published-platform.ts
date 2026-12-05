@@ -1,6 +1,6 @@
 import artifact from "../../platform-components.generated.json";
-import { decodeComponentConfiguration } from "../../../../../ontology/projects/ogentic-projects/generated/types.ts";
-import { platformRendererSlots, type PlatformRenderer, type PlatformRoute, type PublishedPlatform } from "./components.ts";
+import { platformRendererSlots, type PlatformComponentConfiguration, type PlatformRenderer, type PlatformRoute, type PublishedPlatform } from "./components.ts";
+import { decodePlatformConfiguration, platformConfigurationSchemas } from "./verified-configurations.ts";
 
 const platform = artifact as unknown as PublishedPlatform;
 
@@ -14,14 +14,22 @@ export function publishedTree(route: PlatformRoute) {
   return root && publishedRouteDefinition(route) ? { root, nodes: platform.nodes, revisionId: platform.revisionId } : null;
 }
 
-export function publishedRouteProps(route: PlatformRoute, renderer: PlatformRenderer) {
+export function publishedRouteProps(route: PlatformRoute, renderer: PlatformRenderer): PlatformComponentConfiguration | undefined {
   const definition = publishedRouteDefinition(route);
   if (definition?.renderer !== renderer || definition.props === undefined) return undefined;
   try {
-    return decodeComponentConfiguration(definition.props);
+    return decodePlatformConfiguration(definition.configurationSchemaId, definition.props);
   } catch {
     return undefined;
   }
+}
+
+export function publishedHomepagePageConfiguration() {
+  const definition = publishedRouteDefinition("/");
+  if (definition?.renderer !== "homepage-page" || definition.configurationSchemaId !== "homepage-page-config-v1") {
+    throw new TypeError("Published homepage page configuration is unavailable");
+  }
+  return platformConfigurationSchemas["homepage-page-config-v1"].decode(definition.props);
 }
 
 export function canRenderPublishedTree(route: PlatformRoute, supportsRenderer: (renderer: string) => boolean): boolean {
@@ -36,10 +44,9 @@ export function canRenderPublishedTree(route: PlatformRoute, supportsRenderer: (
       return false;
     }
     visited.add(id);
-    if (node.props !== undefined) {
-      try { decodeComponentConfiguration(node.props); }
-      catch { return false; }
-    }
+    if (!Object.hasOwn(platformConfigurationSchemas, node.configurationSchemaId)) return false;
+    try { decodePlatformConfiguration(node.configurationSchemaId, node.props); }
+    catch { return false; }
 
     const slots: Readonly<Record<string, "one" | "many">> = platformRendererSlots[node.renderer];
     return Object.keys(node.slots).length === Object.keys(slots).length && Object.entries(slots).every(([slot, cardinality]) => {

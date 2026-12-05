@@ -1,9 +1,12 @@
+import { equals } from "@bufbuild/protobuf";
 import type { JsonObject, JsonValue } from "@bufbuild/protobuf";
 import type { ValidateFunction } from "ajv";
 import {
   CapabilityDirection,
+  CapabilitySchema,
   ComponentLayer,
   HttpProfile,
+  PortSchema,
   TableOperation,
 } from "../generated/ogentic/harness/v1/graph_pb.ts";
 import type {
@@ -11,9 +14,11 @@ import type {
   ComponentType,
   ComponentTypeRef,
   Node,
+  Port,
   ProjectGraph,
   SourceFile,
 } from "../generated/ogentic/harness/v1/graph_pb.ts";
+import { componentTypeDeclaresContract } from "./component-contract.ts";
 
 export type OntologyProjectionEvidence = {
   path: string;
@@ -88,6 +93,72 @@ function requireReference<T>(entries: ReadonlyMap<string, T>, id: string, kind: 
   const value = entries.get(id);
   if (value === undefined) throw new GraphIssue("unknown-reference", `Unknown ${kind} "${id}"`, path);
   return value;
+}
+
+function validateCapabilityDeclarations(capabilities: readonly Capability[], inputs: readonly Port[], outputs: readonly Port[], path: string) {
+  const byId = index(capabilities, (entry) => entry.id, "capability", path);
+  index(capabilities.filter((entry) => entry.direction === CapabilityDirection.OFFER && entry.operationId),
+    (entry) => entry.operationId!, "offered operation", path);
+  for (const capability of capabilities) {
+    if (capability.httpProfile !== undefined &&
+        profileProtocols[capability.httpProfile as keyof typeof profileProtocols] !== capability.protocol) {
+      throw new GraphIssue("invalid-http-profile", `Capability "${capability.id}" has an HTTP profile incompatible with its protocol`, path);
+    }
+    for (const [direction, portIds, ports] of [
+      ["input", capability.inputPortIds, inputs],
+      ["output", capability.outputPortIds, outputs],
+    ] as const) {
+      if (new Set(portIds).size !== portIds.length || portIds.some((id) => !ports.some((port) => port.id === id))) {
+        throw new GraphIssue("invalid-capability-port", `Capability "${capability.id}" references a missing or duplicate ${direction} port`, path);
+      }
+    }
+  }
+  return byId;
+}
+
+function deriveDeclarations<T extends { id: string }>(declared: readonly T[], authored: readonly T[],
+  equivalent: (declared: T, authored: T) => boolean, key: string, path: string) {
+  if (authored.length) {
+    const byId = index(authored, (entry) => entry.id, "instance declaration", path);
+    if (byId.size !== declared.length || declared.some((entry) => {
+      const instanceEntry = byId.get(entry.id);
+      return !instanceEntry || !equivalent(entry, instanceEntry);
+    })) {
+      throw new GraphIssue("component-contract-mismatch", `Instance declarations differ from component type "${key}"`, path);
+    }
+  }
+  return [...declared];
+}
+
+export function resolveComponentContracts(graph: ProjectGraph, schemas: RegistryContext["schemas"]) {
+  const componentTypes = index<ComponentType>(graph.componentTypes, typeKey, "component type version", "componentTypes");
+  for (const [key, type] of componentTypes) {
+    for (const [field, ports] of [["inputPorts", type.inputPorts], ["outputPorts", type.outputPorts]] as const) {
+      const path = `componentTypes.${key}.${field}`;
+      for (const port of index(ports, (entry) => entry.id, "port", path).values()) {
+        requireReference(schemas, port.schemaId, "data schema", `${path}.${port.id}`);
+      }
+    }
+    validateCapabilityDeclarations(type.capabilities, type.inputPorts, type.outputPorts, `componentTypes.${key}.capabilities`);
+  }
+
+  const installedTypes = new Map<string, ComponentType>();
+  for (const node of graph.nodes) {
+    if (!node.componentType) continue;
+    const path = `nodes.${node.id}`;
+    const key = typeKey(node.componentType);
+    const type = requireReference(componentTypes, key, "component type version", path);
+    if (componentLayer(node) !== type.layer) {
+      throw new GraphIssue("component-layer-mismatch", `Node "${node.id}" is assigned a component type from another layer`, path);
+    }
+    installedTypes.set(node.id, type);
+    if (componentTypeDeclaresContract(type)) {
+      node.inputs = deriveDeclarations(type.inputPorts, node.inputs, (a, b) => equals(PortSchema, a, b), key, `${path}.inputs`);
+      node.outputs = deriveDeclarations(type.outputPorts, node.outputs, (a, b) => equals(PortSchema, a, b), key, `${path}.outputs`);
+      node.capabilities = deriveDeclarations(type.capabilities, node.capabilities, (a, b) => equals(CapabilitySchema, a, b), key, `${path}.capabilities`);
+    }
+  }
+  return { componentTypes, installedTypes };
 }
 
 export function isRepositorySourcePath(path: string) {
@@ -191,26 +262,10 @@ function validateCapabilities(graph: ProjectGraph, { nodes, parents, deployments
 
   for (const node of nodes.values()) {
     const path = `nodes.${node.id}.capabilities`;
-    capabilities.set(node.id, index(node.capabilities, (entry) => entry.id, "capability", path));
     if (node.capabilities.length && !componentLayer(node)) {
       throw new GraphIssue("invalid-capability-owner", `Node "${node.id}" cannot declare component capabilities`, path);
     }
-    index(node.capabilities.filter((entry) => entry.direction === CapabilityDirection.OFFER && entry.operationId),
-      (entry) => entry.operationId!, "offered operation", path);
-    for (const capability of node.capabilities) {
-      if (capability.httpProfile !== undefined &&
-          profileProtocols[capability.httpProfile as keyof typeof profileProtocols] !== capability.protocol) {
-        throw new GraphIssue("invalid-http-profile", `Capability "${capability.id}" has an HTTP profile incompatible with its protocol`, path);
-      }
-      for (const [direction, portIds, ports] of [
-        ["input", capability.inputPortIds, node.inputs],
-        ["output", capability.outputPortIds, node.outputs],
-      ] as const) {
-        if (new Set(portIds).size !== portIds.length || portIds.some((id) => !ports.some((port) => port.id === id))) {
-          throw new GraphIssue("invalid-capability-port", `Capability "${capability.id}" references a missing or duplicate ${direction} port`, path);
-        }
-      }
-    }
+    capabilities.set(node.id, validateCapabilityDeclarations(node.capabilities, node.inputs, node.outputs, path));
   }
 
   function matchesPorts(from: Node, outputIds: readonly string[], to: Node, inputIds: readonly string[]) {
@@ -270,7 +325,8 @@ function validateCapabilities(graph: ProjectGraph, { nodes, parents, deployments
   };
 }
 
-export function validateRegistry(graph: ProjectGraph, context: RegistryContext, evidence?: HarnessGraphEvidence) {
+export function validateRegistry(graph: ProjectGraph, context: RegistryContext,
+  { componentTypes, installedTypes }: ReturnType<typeof resolveComponentContracts>, evidence?: HarnessGraphEvidence) {
   const { nodes, parents, schemas } = context;
   const files = evidence && new Set(evidence.files);
   const pending = new Set(evidence?.plannedSourceFiles);
@@ -279,8 +335,6 @@ export function validateRegistry(graph: ProjectGraph, context: RegistryContext, 
     throw new GraphIssue("missing-git-revision", "A verified graph requires a pinned Git repository and commit", "gitRevision");
   }
   if (evidence) validateProjections(graph, evidence);
-  const componentTypes = index<ComponentType>(graph.componentTypes, typeKey, "component type version", "componentTypes");
-  const installedTypes = new Map<string, ComponentType>();
   const typeIds = new Set(graph.componentTypes.map((type) => type.id));
   for (const [key, type] of componentTypes) {
     const path = `componentTypes.${key}`;
@@ -306,17 +360,13 @@ export function validateRegistry(graph: ProjectGraph, context: RegistryContext, 
     const path = `nodes.${node.id}`;
     const layer = componentLayer(node);
     validateSource(node.sourceFile, layer || node.sourceFile ? files : undefined, `${path}.sourceFile`, pending, diagnostics);
-    if (!node.componentType) {
+    const type = installedTypes.get(node.id);
+    if (!type) {
       if (node.configuration || node.actionBindings.length || (evidence && layer)) {
         throw new GraphIssue("missing-component-type", `Node "${node.id}" requires a versioned component type`, path);
       }
       continue;
     }
-    const type = requireReference(componentTypes, typeKey(node.componentType), "component type version", path);
-    if (layer !== type.layer) {
-      throw new GraphIssue("component-layer-mismatch", `Node "${node.id}" is assigned a component type from another layer`, path);
-    }
-    installedTypes.set(node.id, type);
     const hasConfiguration = node.configuration && Object.keys(node.configuration).length > 0;
     if (type.configurationSchemaId) {
       const validate = requireReference(schemas, type.configurationSchemaId, "configuration schema", path);

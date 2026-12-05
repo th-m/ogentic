@@ -1,12 +1,14 @@
 import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
 import { Effect } from "effect";
 import type { JsonValue } from "@bufbuild/protobuf";
-import { AipError, isJsonValue, isRecord, operationIdPattern, runAipEffect } from "@contracts/domains/projects/aip";
+import { AipError, isJsonValue, isRecord, operationIdPattern, runAipEffect, type ProjectResourceKind } from "@contracts/domains/projects/aip";
+import { decodeEditorOperationReadRequest, decodeEditorReadRequest } from "@contracts/domains/projects/editor-operations";
 import { isOntologyFiles, ontologyProjectSlug, type EnqueueOntologyJob, type OntologyDraft, type OntologyFiles,
   type OntologyDiagnostic, type OntologyJob, type OntologyOverview, type OntologyProjectMembership, type OntologyRole } from "@contracts/domains/projects/ontology";
 import type { ComponentGraphDraft, ComponentGraphJob, ComponentGraphOverview } from "@contracts/domains/projects/component-graph";
 import { decodeOntologyDraft, decodeProject, decodeVerifiedOntologyRevision } from "../../../../../ontology/projects/ogentic-projects/generated/types.ts";
 import { privateProjectHeaders } from "../project-navigation";
+import { publishedEditorApiConfiguration } from "../platform/published-adapters.server";
 import { ontologyServerClient } from "./project-auth.server";
 
 const ontologyErrors = {
@@ -121,16 +123,28 @@ function validateProjects(projects: OntologyProjectMembership[]): OntologyProjec
   return projects.map(({ role, ...project }) => ({ ...decodeProject(project), role: validateRole(role) }));
 }
 
-function projectEffect<Data>(projectSlug: string | undefined, run: (client: Client, signal: AbortSignal) => Promise<Data>) {
+function requireEditorApi(kind: ProjectResourceKind) {
+  try {
+    publishedEditorApiConfiguration(kind);
+  } catch {
+    throw new AipError({ code: "UNAVAILABLE", reason: "EDITOR_API_NOT_CONFIGURED", message: ontologyErrors[503] });
+  }
+}
+
+function projectEffect<Data>(projectSlug: string | undefined, run: (client: Client, signal: AbortSignal) => Promise<Data>, kind?: ProjectResourceKind) {
   return Effect.tryPromise({
     try: async (signal) => {
       setResponseHeader("cache-control", privateProjectHeaders["cache-control"]);
-      if (projectSlug !== undefined && !ontologyProjectSlug.test(projectSlug)) throw providerProblem("PT404");
+      if (projectSlug !== undefined) {
+        if (!ontologyProjectSlug.test(projectSlug)) throw providerProblem("PT404");
+        decodeEditorReadRequest({ projectSlug });
+      }
       const supabase = ontologyServerClient(signal);
       if (!supabase) throw new AipError({ code: "UNAVAILABLE", reason: "PROJECTS_NOT_CONFIGURED", message: ontologyErrors[503] });
       const { data, error } = await supabase.auth.getClaims();
       if (error?.status === 0 || (error?.status ?? 0) >= 500) throw providerProblem("UNKNOWN");
       if (!data?.claims.sub) throw providerProblem("PT401");
+      if (kind) requireEditorApi(kind);
       return run(supabase, signal);
     },
     catch: (cause) => cause instanceof AipError ? cause : providerProblem("UNKNOWN"),
@@ -143,7 +157,7 @@ function projectEffect<Data>(projectSlug: string | undefined, run: (client: Clie
 export function readOntology(projectSlug: string) {
   return projectEffect(projectSlug, async (client, signal) => decodeRpc(
     await client.rpc("ontology_project", { p_slug: projectSlug }).abortSignal(signal), validateOntologyOverview,
-  ));
+  ), "ontology");
 }
 
 export function writeOntologyDraft(projectSlug: string, expectedVersion: number, files: OntologyFiles) {
@@ -151,7 +165,7 @@ export function writeOntologyDraft(projectSlug: string, expectedVersion: number,
     await client.rpc("ontology_save_draft", {
       p_slug: projectSlug, p_expected_version: expectedVersion, p_files: files,
     }).abortSignal(signal), validateOntologyDraft,
-  ));
+  ), "ontology");
 }
 
 export function startOntologyJob(projectSlug: string, job: EnqueueOntologyJob) {
@@ -159,13 +173,13 @@ export function startOntologyJob(projectSlug: string, job: EnqueueOntologyJob) {
     await client.rpc("ontology_enqueue", {
       p_slug: projectSlug, p_expected_version: job.expectedVersion, p_kind: job.kind, p_revision_id: job.revisionId ?? null,
     }).abortSignal(signal), validateJob,
-  ));
+  ), "ontology");
 }
 
 export function readComponentGraph(projectSlug: string) {
   return projectEffect(projectSlug, async (client, signal) => decodeRpc(
     await client.rpc("component_graph_project", { p_slug: projectSlug }).abortSignal(signal), validateComponentOverview,
-  ));
+  ), "componentGraph");
 }
 
 export function writeComponentDraft(projectSlug: string, expectedVersion: number, graph: JsonValue) {
@@ -173,7 +187,7 @@ export function writeComponentDraft(projectSlug: string, expectedVersion: number
     await client.rpc("component_graph_save_draft", {
       p_slug: projectSlug, p_expected_version: expectedVersion, p_graph: graph,
     }).abortSignal(signal), validateComponentDraft,
-  ));
+  ), "componentGraph");
 }
 
 export function startComponentGraphJob(projectSlug: string, job: EnqueueOntologyJob) {
@@ -181,17 +195,20 @@ export function startComponentGraphJob(projectSlug: string, job: EnqueueOntology
     await client.rpc("component_graph_enqueue", {
       p_slug: projectSlug, p_expected_version: job.expectedVersion, p_kind: job.kind, p_revision_id: job.revisionId ?? null,
     }).abortSignal(signal), validateJob,
-  ));
+  ), "componentGraph");
 }
 
 export function readProjectJob(projectSlug: string, id: string) {
   if (!operationIdPattern.test(id)) return Effect.fail(providerProblem("PT404"));
   return projectEffect(projectSlug, async (client, signal) => {
-    const params = { p_slug: projectSlug, p_id: id };
+    const request = decodeEditorOperationReadRequest({ projectSlug, operationId: id });
+    const params = { p_slug: request.projectSlug, p_id: request.operationId };
+    requireEditorApi("ontology");
     const ontology = await client.rpc("ontology_get_job", params).abortSignal(signal);
     if (ontology.error?.code !== "PT404") {
       return { resource: "ontology" as const, job: decodeRpc(ontology, validateJob) };
     }
+    requireEditorApi("componentGraph");
     const graph = await client.rpc("component_graph_get_job", params).abortSignal(signal);
     return { resource: "componentGraph" as const, job: decodeRpc(graph, validateJob) };
   });

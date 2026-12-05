@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "name": "authorized editor state and pending verification",
+      "instances": [
+        {
+          "iri": "urn:ogentic:test:ontology-editor-state",
+          "entity": "https://ogentic.com/ontology/projects/EditorResourceState",
+          "fields": {
+            "name": "projects/demo/ontology",
+            "projectId": "12345678-1234-4234-8234-123456789abc",
+            "role": "editor",
+            "draft": {
+              "name": "projects/demo/ontology/draft",
+              "etag": "\"2\"",
+              "version": 2,
+              "updated_at": "2026-12-04T00:00:00Z"
+            }
+          }
+        },
+        {
+          "iri": "urn:ogentic:test:component-editor-state",
+          "entity": "https://ogentic.com/ontology/projects/EditorResourceState",
+          "fields": {
+            "name": "projects/demo/componentGraph",
+            "projectId": "12345678-1234-4234-8234-123456789abc",
+            "role": "viewer",
+            "draft": {
+              "name": "projects/demo/componentGraph/draft",
+              "etag": "\"0\"",
+              "version": 0
+            }
+          }
+        },
+        {
+          "iri": "urn:ogentic:test:pending-verify",
+          "entity": "https://ogentic.com/ontology/projects/EditorOperationState",
+          "fields": {
+            "name": "projects/demo/operations/321cba87-4321-4321-8321-321cba987654",
+            "done": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "editor state requires project identity",
+      "conforms": false,
+      "instances": [
+        {
+          "iri": "urn:ogentic:test:missing-editor-project",
+          "entity": "https://ogentic.com/ontology/projects/EditorResourceState",
+          "fields": {
+            "name": "projects/demo/ontology",
+            "role": "editor",
+            "draft": {
+              "name": "projects/demo/ontology/draft",
+              "etag": "\"2\"",
+              "version": 2,
+              "updated_at": "2026-12-04T00:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "named draft requires etag",
+      "conforms": false,
+      "instances": [
+        {
+          "iri": "urn:ogentic:test:missing-draft-etag",
+          "entity": "https://ogentic.com/ontology/projects/EditorResourceState",
+          "fields": {
+            "name": "projects/demo/ontology",
+            "projectId": "12345678-1234-4234-8234-123456789abc",
+            "role": "editor",
+            "draft": {
+              "name": "projects/demo/ontology/draft",
+              "version": 2,
+              "updated_at": "2026-12-04T00:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "operation state requires explicit completion",
+      "conforms": false,
+      "instances": [
+        {
+          "iri": "urn:ogentic:test:missing-operation-state",
+          "entity": "https://ogentic.com/ontology/projects/EditorOperationState",
+          "fields": {
+            "name": "projects/demo/operations/321cba87-4321-4321-8321-321cba987654"
+          }
+        }
+      ]
+    }
+  ]
+}

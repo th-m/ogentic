@@ -7,7 +7,8 @@ import type { ValidateFunction } from "ajv";
 import { Data, Effect } from "effect";
 import { DataTransferSchema, ProjectGraphSchema } from "../generated/ogentic/harness/v1/graph_pb.ts";
 import type { Node, Port, ProjectGraph } from "../generated/ogentic/harness/v1/graph_pb.ts";
-import { GraphIssue, validateRegistry } from "./registry.ts";
+import { componentTypeDeclaresContract } from "./component-contract.ts";
+import { GraphIssue, resolveComponentContracts, validateRegistry } from "./registry.ts";
 import type { HarnessGraphEvidence } from "./registry.ts";
 
 export type { HarnessGraphDiagnostic, HarnessGraphEvidence, OntologyProjectionEvidence } from "./registry.ts";
@@ -109,6 +110,7 @@ function compileGraph(graph: ProjectGraph, evidence?: HarnessGraphEvidence) {
     }
   }
 
+  const componentContracts = resolveComponentContracts(graph, schemas);
   const ports = new Map<string, { inputs: Map<string, Port>; outputs: Map<string, Port> }>();
   for (const node of nodes.values()) {
     const layer = node.layer.case;
@@ -149,7 +151,7 @@ function compileGraph(graph: ProjectGraph, evidence?: HarnessGraphEvidence) {
     if (node.id !== projectId && !parents.has(node.id)) throw new Error(`Node "${node.id}" needs a parent`);
   }
 
-  const { eligibleOffers, diagnostics } = validateRegistry(graph, { nodes, parents, deployments, schemas }, evidence);
+  const { eligibleOffers, diagnostics } = validateRegistry(graph, { nodes, parents, deployments, schemas }, componentContracts, evidence);
 
   const flows = new Map<string, Flow>();
   const connectedInputs = new Set<string>();
@@ -210,6 +212,15 @@ function compileGraph(graph: ProjectGraph, evidence?: HarnessGraphEvidence) {
   return {
     diagnostics,
     toJson: () => toJson(ProjectGraphSchema, graph),
+    // The release stores reusable contracts once. Readers derive the checked node fields.
+    toExportJson: () => toJson(ProjectGraphSchema, {
+      ...graph,
+      nodes: graph.nodes.map((node) => {
+        const type = componentContracts.installedTypes.get(node.id);
+        if (!type || !componentTypeDeclaresContract(type)) return node;
+        return { ...node, inputs: [], outputs: [], capabilities: [] };
+      }),
+    }),
     toBinary: () => toBinary(ProjectGraphSchema, graph),
     eligibleOffers(nodeId: string, requirementId: string, environmentId: string) {
       return checked(() => eligibleOffers(nodeId, requirementId, environmentId));

@@ -6,32 +6,90 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://ogentic.com/ontology/projects> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:0db3b52f2a45259f71f02e10273c9b35c6fc18d669b186d438174c43fa0055aa> .
+<https://ogentic.com/ontology/projects> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:2c822c571c73f228e2bb9f2ceb1be38654445bf307091d592a037482cf785d3b> .
+
+<https://ogentic.com/ontology/components/ComponentEditorConfig> a owl:Class ; rdfs:label "ComponentEditorConfig" .
+<https://ogentic.com/ontology/components/ComponentEditorConfig> rdfs:comment "Polling and editing configuration for the component graph editor." .
+<https://ogentic.com/ontology/projects/componentLabel> a owl:DatatypeProperty ; rdfs:label "label" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/componentDescription> a owl:DatatypeProperty ; rdfs:label "description" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/componentEditorPollIntervalMs> a owl:DatatypeProperty ; rdfs:label "poll_interval_ms" ; rdfs:range xsd:int .
+<https://ogentic.com/ontology/projects/componentEditorAllowRawGraphEditing> a owl:DatatypeProperty ; rdfs:label "allow_raw_graph_editing" ; rdfs:range xsd:boolean .
+
+<https://ogentic.com/ontology/components/ComponentGraphApiConfig> a owl:Class ; rdfs:label "ComponentGraphApiConfig" .
+<https://ogentic.com/ontology/components/ComponentGraphApiConfig> rdfs:comment "Graph node bindings for the component graph API." .
+<https://ogentic.com/ontology/projects/projectEditorDatabaseNode> a owl:DatatypeProperty ; rdfs:label "database" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectEditorAuthNode> a owl:DatatypeProperty ; rdfs:label "auth" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectEditorWorkerNode> a owl:DatatypeProperty ; rdfs:label "worker" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/componentGraphVerifierNode> a owl:DatatypeProperty ; rdfs:label "verifier" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/components/OntologyApiConfig> a owl:Class ; rdfs:label "OntologyApiConfig" .
+<https://ogentic.com/ontology/components/OntologyApiConfig> rdfs:comment "Graph node bindings for the ontology API." .
+
+<https://ogentic.com/ontology/components/OntologyEditorConfig> a owl:Class ; rdfs:label "OntologyEditorConfig" .
+<https://ogentic.com/ontology/components/OntologyEditorConfig> rdfs:comment "Polling configuration for the ontology editor." .
+<https://ogentic.com/ontology/projects/ontologyEditorJobPollIntervalMs> a owl:DatatypeProperty ; rdfs:label "job_poll_interval_ms" ; rdfs:range xsd:int .
+<https://ogentic.com/ontology/projects/ontologyEditorPullRequestPollIntervalMs> a owl:DatatypeProperty ; rdfs:label "pull_request_poll_interval_ms" ; rdfs:range xsd:int .
 
 <https://ogentic.com/ontology/projects/ComponentConfiguration> a owl:Class ; rdfs:label "ComponentConfiguration" .
 <https://ogentic.com/ontology/projects/ComponentConfiguration> rdfs:comment "Required display metadata for the built-in platform component types." .
-<https://ogentic.com/ontology/projects/componentLabel> a owl:DatatypeProperty ; rdfs:label "label" ; rdfs:range xsd:string .
-<https://ogentic.com/ontology/projects/componentDescription> a owl:DatatypeProperty ; rdfs:label "description" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/componentArtifactPath> a owl:DatatypeProperty ; rdfs:label "path" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/componentTitle> a owl:DatatypeProperty ; rdfs:label "title" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/componentLanguage> a owl:DatatypeProperty ; rdfs:label "lang" ; rdfs:range xsd:string .
 
-<https://ogentic.com/ontology/projects/OntologyDraft> a owl:Class ; rdfs:label "OntologyDraft" .
-<https://ogentic.com/ontology/projects/OntologyDraft> rdfs:comment "The optimistic revision of a project's editable source bundle." .
+<https://ogentic.com/ontology/projects/EditorDraftState> a owl:Class ; rdfs:label "EditorDraftState" .
+<https://ogentic.com/ontology/projects/EditorDraftState> rdfs:comment "Metadata returned for a named draft alongside its editable payload." .
+<https://ogentic.com/ontology/projects/editorDraftName> a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/editorDraftEtag> a owl:DatatypeProperty ; rdfs:label "etag" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/draftVersion> a owl:DatatypeProperty ; rdfs:label "version" ; rdfs:range xsd:int .
 <https://ogentic.com/ontology/projects/draftUpdatedAt> a owl:DatatypeProperty ; rdfs:label "updated_at" ; rdfs:range xsd:dateTime .
 
+<https://ogentic.com/ontology/projects/EditorOpenPullRequestRequest> a owl:Class ; rdfs:label "EditorOpenPullRequestRequest" .
+<https://ogentic.com/ontology/projects/EditorOpenPullRequestRequest> rdfs:comment "Request to open a pull request from a verified revision of the saved draft." .
+<https://ogentic.com/ontology/projects/editorResourceName> a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/editorVerifiedRevisionName> a owl:DatatypeProperty ; rdfs:label "revision" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/projects/EditorOperationReadRequest> a owl:Class ; rdfs:label "EditorOperationReadRequest" .
+<https://ogentic.com/ontology/projects/EditorOperationReadRequest> rdfs:comment "Path parameters for reading one project-scoped operation." .
+<https://ogentic.com/ontology/projects/projectSlug> a owl:DatatypeProperty ; rdfs:label "project_slug" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectEditorOperationId> a owl:DatatypeProperty ; rdfs:label "operation_id" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/projects/EditorOperationResult> a owl:Class ; rdfs:label "EditorOperationResult" .
+<https://ogentic.com/ontology/projects/EditorOperationResult> rdfs:comment "Result fields for verification or pull request creation." .
+<https://ogentic.com/ontology/projects/projectEditorOperationVerificationPassed> a owl:DatatypeProperty ; rdfs:label "verification_passed" ; rdfs:range xsd:boolean .
+<https://ogentic.com/ontology/projects/revisionId> a owl:DatatypeProperty ; rdfs:label "revision_id" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectEditorOperationPullRequestUrl> a owl:DatatypeProperty ; rdfs:label "pull_request_url" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/projects/EditorOperationState> a owl:Class ; rdfs:label "EditorOperationState" .
+<https://ogentic.com/ontology/projects/EditorOperationState> rdfs:comment "Named lifecycle metadata shared by project editor operations." .
+<https://ogentic.com/ontology/projects/projectEditorOperationName> a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectEditorOperationDone> a owl:DatatypeProperty ; rdfs:label "done" ; rdfs:range xsd:boolean .
+
+<https://ogentic.com/ontology/projects/EditorReadRequest> a owl:Class ; rdfs:label "EditorReadRequest" .
+<https://ogentic.com/ontology/projects/EditorReadRequest> rdfs:comment "Path parameters for a project editor workspace or draft read." .
+
+<https://ogentic.com/ontology/projects/EditorResourceState> a owl:Class ; rdfs:label "EditorResourceState" .
+<https://ogentic.com/ontology/projects/EditorResourceState> rdfs:comment "An authorized project editor resource with its current draft metadata." .
+<https://ogentic.com/ontology/projects/projectId> a owl:DatatypeProperty ; rdfs:label "project_id" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectEditorMembershipRole> a owl:DatatypeProperty ; rdfs:label "role" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/projectEditorDraftState> a owl:ObjectProperty ; rdfs:label "draft" ; rdfs:range <https://ogentic.com/ontology/projects/EditorDraftState> .
+
+<https://ogentic.com/ontology/projects/EditorSaveRequest> a owl:Class ; rdfs:label "EditorSaveRequest" .
+<https://ogentic.com/ontology/projects/EditorSaveRequest> rdfs:comment "Named draft update fields shared by the ontology and graph payload adapters." .
+
+<https://ogentic.com/ontology/projects/EditorVerifyRequest> a owl:Class ; rdfs:label "EditorVerifyRequest" .
+<https://ogentic.com/ontology/projects/EditorVerifyRequest> rdfs:comment "Request to verify the saved draft version selected by the etag." .
+
+<https://ogentic.com/ontology/projects/OntologyDraft> a owl:Class ; rdfs:label "OntologyDraft" .
+<https://ogentic.com/ontology/projects/OntologyDraft> rdfs:comment "The optimistic revision of a project's editable source bundle." .
+
 <https://ogentic.com/ontology/projects/Project> a owl:Class ; rdfs:label "Project" .
 <https://ogentic.com/ontology/projects/Project> rdfs:comment "A private project with an ontology workspace in a connected Git repository." .
-<https://ogentic.com/ontology/projects/projectId> a owl:DatatypeProperty ; rdfs:label "id" ; rdfs:range xsd:string .
-<https://ogentic.com/ontology/projects/projectSlug> a owl:DatatypeProperty ; rdfs:label "slug" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/projectName> a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/repository> a owl:DatatypeProperty ; rdfs:label "repository" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/baseBranch> a owl:DatatypeProperty ; rdfs:label "base_branch" ; rdfs:range xsd:string .
 
 <https://ogentic.com/ontology/projects/VerifiedOntologyRevision> a owl:Class ; rdfs:label "VerifiedOntologyRevision" .
 <https://ogentic.com/ontology/projects/VerifiedOntologyRevision> rdfs:comment "An immutable ontology candidate verified against a particular Git base." .
-<https://ogentic.com/ontology/projects/revisionId> a owl:DatatypeProperty ; rdfs:label "id" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/revisionDigest> a owl:DatatypeProperty ; rdfs:label "digest" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/verifiedBaseCommit> a owl:DatatypeProperty ; rdfs:label "base_sha" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/projects/verifiedDraftVersion> a owl:DatatypeProperty ; rdfs:label "draft_version" ; rdfs:range xsd:int .

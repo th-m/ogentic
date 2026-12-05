@@ -1,9 +1,610 @@
 {
-  "revision": "0db3b52f2a45259f71f02e10273c9b35c6fc18d669b186d438174c43fa0055aa",
+  "revision": "2c822c571c73f228e2bb9f2ceb1be38654445bf307091d592a037482cf785d3b",
   "ontologyIri": "https://ogentic.com/ontology/projects",
   "profile": "ogentic.ontology.v1",
   "imports": {},
   "entities": {
+    "https://ogentic.com/ontology/components/ComponentEditorConfig": {
+      "name": "ComponentEditorConfig",
+      "kind": "value",
+      "compatibilityVersion": "7069536e431d6a845eecfabcd36e8b1ec28c30d81c3a68e65a140c9bdfc1b97a",
+      "shapeVersion": "7069536e431d6a845eecfabcd36e8b1ec28c30d81c3a68e65a140c9bdfc1b97a",
+      "description": "Polling and editing configuration for the component graph editor.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentLabel",
+          "name": "label",
+          "jsonName": "label",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 44
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentDescription",
+          "name": "description",
+          "jsonName": "description",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 49
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentEditorPollIntervalMs",
+          "name": "poll_interval_ms",
+          "jsonName": "pollIntervalMs",
+          "tag": 3,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 53
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentEditorAllowRawGraphEditing",
+          "name": "allow_raw_graph_editing",
+          "jsonName": "allowRawGraphEditing",
+          "tag": 4,
+          "kind": {
+            "kind": "boolean"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 57
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/components/ComponentGraphApiConfig": {
+      "name": "ComponentGraphApiConfig",
+      "kind": "value",
+      "compatibilityVersion": "c6d651909b94d732f00d625f2ae32c763514d737fb5838b60b1f77a9fc5999f7",
+      "shapeVersion": "c6d651909b94d732f00d625f2ae32c763514d737fb5838b60b1f77a9fc5999f7",
+      "description": "Graph node bindings for the component graph API.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentLabel",
+          "name": "label",
+          "jsonName": "label",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 103
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentDescription",
+          "name": "description",
+          "jsonName": "description",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 108
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorDatabaseNode",
+          "name": "database",
+          "jsonName": "database",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 112
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorAuthNode",
+          "name": "auth",
+          "jsonName": "auth",
+          "tag": 4,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 117
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorWorkerNode",
+          "name": "worker",
+          "jsonName": "worker",
+          "tag": 5,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 122
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentGraphVerifierNode",
+          "name": "verifier",
+          "jsonName": "verifier",
+          "tag": 6,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 127
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/components/OntologyApiConfig": {
+      "name": "OntologyApiConfig",
+      "kind": "value",
+      "compatibilityVersion": "7489c10f94ef32b3858b84992098d4809c85fe6b70d38f4d8131bc02c87168d0",
+      "shapeVersion": "7489c10f94ef32b3858b84992098d4809c85fe6b70d38f4d8131bc02c87168d0",
+      "description": "Graph node bindings for the ontology API.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentLabel",
+          "name": "label",
+          "jsonName": "label",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 70
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentDescription",
+          "name": "description",
+          "jsonName": "description",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 75
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorDatabaseNode",
+          "name": "database",
+          "jsonName": "database",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 79
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorAuthNode",
+          "name": "auth",
+          "jsonName": "auth",
+          "tag": 4,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 84
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorWorkerNode",
+          "name": "worker",
+          "jsonName": "worker",
+          "tag": 5,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 89
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/components/OntologyEditorConfig": {
+      "name": "OntologyEditorConfig",
+      "kind": "value",
+      "compatibilityVersion": "19c030e209fa15f5092c04549043a4f00b7f5caae0946c781a948c114d842ab1",
+      "shapeVersion": "19c030e209fa15f5092c04549043a4f00b7f5caae0946c781a948c114d842ab1",
+      "description": "Polling configuration for the ontology editor.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentLabel",
+          "name": "label",
+          "jsonName": "label",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 18
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentDescription",
+          "name": "description",
+          "jsonName": "description",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 23
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/ontologyEditorJobPollIntervalMs",
+          "name": "job_poll_interval_ms",
+          "jsonName": "jobPollIntervalMs",
+          "tag": 3,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 27
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/ontologyEditorPullRequestPollIntervalMs",
+          "name": "pull_request_poll_interval_ms",
+          "jsonName": "pullRequestPollIntervalMs",
+          "tag": 4,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 31
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
     "https://ogentic.com/ontology/projects/ComponentConfiguration": {
       "name": "ComponentConfiguration",
       "kind": "value",
@@ -149,6 +750,826 @@
           "source": {
             "path": "projects.proto",
             "line": 121
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorDraftState": {
+      "name": "EditorDraftState",
+      "kind": "value",
+      "compatibilityVersion": "c07e5587ac6cd401bbb761a1336d200bd616f7beb2e08a15eaa2e81b79ce85af",
+      "shapeVersion": "c07e5587ac6cd401bbb761a1336d200bd616f7beb2e08a15eaa2e81b79ce85af",
+      "description": "Metadata returned for a named draft alongside its editable payload.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorDraftName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 234
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorDraftEtag",
+          "name": "etag",
+          "jsonName": "etag",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 239
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/draftVersion",
+          "name": "version",
+          "jsonName": "version",
+          "tag": 3,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 244
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/draftUpdatedAt",
+          "name": "updated_at",
+          "jsonName": "updated_at",
+          "tag": 4,
+          "kind": {
+            "kind": "timestamp"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 248
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorOpenPullRequestRequest": {
+      "name": "EditorOpenPullRequestRequest",
+      "kind": "value",
+      "compatibilityVersion": "0eed64657e3a4b0e202ea525506f9f9dc9694f8824f723f9e3553ae94215664f",
+      "shapeVersion": "0eed64657e3a4b0e202ea525506f9f9dc9694f8824f723f9e3553ae94215664f",
+      "description": "Request to open a pull request from a verified revision of the saved draft.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorResourceName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 211
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorDraftEtag",
+          "name": "etag",
+          "jsonName": "etag",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 215
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorVerifiedRevisionName",
+          "name": "revision",
+          "jsonName": "revision",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 220
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorOperationReadRequest": {
+      "name": "EditorOperationReadRequest",
+      "kind": "value",
+      "compatibilityVersion": "cd2ec52accf156676d0ca3f3f58c01f54cd4d9805e44e504412406d15339a3db",
+      "shapeVersion": "cd2ec52accf156676d0ca3f3f58c01f54cd4d9805e44e504412406d15339a3db",
+      "description": "Path parameters for reading one project-scoped operation.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectSlug",
+          "name": "project_slug",
+          "jsonName": "projectSlug",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 155
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorOperationId",
+          "name": "operation_id",
+          "jsonName": "operationId",
+          "tag": 2,
+          "kind": {
+            "kind": "uuid"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 160
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorOperationResult": {
+      "name": "EditorOperationResult",
+      "kind": "value",
+      "compatibilityVersion": "a7f2abedb20a1bf45e0fac20cde89a39dcdf3f0b51c6293e06538970d75c83f0",
+      "shapeVersion": "a7f2abedb20a1bf45e0fac20cde89a39dcdf3f0b51c6293e06538970d75c83f0",
+      "description": "Result fields for verification or pull request creation.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorOperationVerificationPassed",
+          "name": "verification_passed",
+          "jsonName": "verificationPassed",
+          "tag": 1,
+          "kind": {
+            "kind": "boolean"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 309
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/revisionId",
+          "name": "revision_id",
+          "jsonName": "revisionId",
+          "tag": 2,
+          "kind": {
+            "kind": "uuid"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 312
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorOperationPullRequestUrl",
+          "name": "pull_request_url",
+          "jsonName": "pullRequestUrl",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 316
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorOperationState": {
+      "name": "EditorOperationState",
+      "kind": "entity",
+      "compatibilityVersion": "93090021a6908bd17e78497180f297b63f28f19d6ae5837c53d7021d9606a2a1",
+      "shapeVersion": "93090021a6908bd17e78497180f297b63f28f19d6ae5837c53d7021d9606a2a1",
+      "description": "Named lifecycle metadata shared by project editor operations.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorOperationName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": true,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 290
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorOperationDone",
+          "name": "done",
+          "jsonName": "done",
+          "tag": 2,
+          "kind": {
+            "kind": "boolean"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 296
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorReadRequest": {
+      "name": "EditorReadRequest",
+      "kind": "value",
+      "compatibilityVersion": "40242249dfedbc8ea48ba8128057bd8533356e870e185be87de74e7c6adb2f05",
+      "shapeVersion": "40242249dfedbc8ea48ba8128057bd8533356e870e185be87de74e7c6adb2f05",
+      "description": "Path parameters for a project editor workspace or draft read.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectSlug",
+          "name": "project_slug",
+          "jsonName": "projectSlug",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 141
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorResourceState": {
+      "name": "EditorResourceState",
+      "kind": "entity",
+      "compatibilityVersion": "879dc47560fc8f09199f1184d975eaaae35c71e7672d5eadedde9a2ecb0a4ad8",
+      "shapeVersion": "879dc47560fc8f09199f1184d975eaaae35c71e7672d5eadedde9a2ecb0a4ad8",
+      "description": "An authorized project editor resource with its current draft metadata.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorResourceName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": true,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 261
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectId",
+          "name": "project_id",
+          "jsonName": "projectId",
+          "tag": 2,
+          "kind": {
+            "kind": "uuid"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 267
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorMembershipRole",
+          "name": "role",
+          "jsonName": "role",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 272
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/projectEditorDraftState",
+          "name": "draft",
+          "jsonName": "draft",
+          "tag": 4,
+          "kind": {
+            "kind": "value",
+            "iri": "https://ogentic.com/ontology/projects/EditorDraftState"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 277
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorSaveRequest": {
+      "name": "EditorSaveRequest",
+      "kind": "value",
+      "compatibilityVersion": "cfac8f161840fa248b98b67cd5b626d0cdaf174707759a90aa02893e69a8fbe8",
+      "shapeVersion": "cfac8f161840fa248b98b67cd5b626d0cdaf174707759a90aa02893e69a8fbe8",
+      "description": "Named draft update fields shared by the ontology and graph payload adapters.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorDraftName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 174
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorDraftEtag",
+          "name": "etag",
+          "jsonName": "etag",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 179
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorVerifyRequest": {
+      "name": "EditorVerifyRequest",
+      "kind": "value",
+      "compatibilityVersion": "311e8181e69f44fb7d2b7f5bef27d4bc0919e9191e9cfd17156575f7eb70de4f",
+      "shapeVersion": "311e8181e69f44fb7d2b7f5bef27d4bc0919e9191e9cfd17156575f7eb70de4f",
+      "description": "Request to verify the saved draft version selected by the etag.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorResourceName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 193
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/editorDraftEtag",
+          "name": "etag",
+          "jsonName": "etag",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "editors.proto",
+            "line": 197
           }
         }
       ],

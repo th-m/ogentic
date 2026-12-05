@@ -77,6 +77,216 @@ impl TryFrom<f64> for OntologyInteger {
     }
 }
 
+pub const COMPONENT_EDITOR_CONFIG_COMPATIBILITY_VERSION: &str = "7069536e431d6a845eecfabcd36e8b1ec28c30d81c3a68e65a140c9bdfc1b97a";
+pub type ComponentEditorConfigCompatibilityVersion = OntologyCompatibilityVersion<0x7069536e431d6a84, 0x5eecfabcd36e8b1e, 0xc28c30d81c3a68e6, 0x5a140c9bdfc1b97a>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::ComponentEditorConfig")]
+pub struct ComponentEditorConfig {
+    #[serde(rename = "label")]
+    pub label: String,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "pollIntervalMs")]
+    pub poll_interval_ms: i32,
+    #[serde(rename = "allowRawGraphEditing")]
+    pub allow_raw_graph_editing: bool,
+}
+
+impl ComponentEditorConfig {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.label.trim().is_empty() {
+            return Err("ComponentEditorConfig.label: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.description {
+            if value.trim().is_empty() {
+                return Err("ComponentEditorConfig.description: expected a nonblank string".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::ComponentEditorConfig> for ComponentEditorConfig {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::ComponentEditorConfig) -> Result<Self, Self::Error> {
+        let value = Self {
+            label: raw.label,
+            description: raw.description,
+            poll_interval_ms: raw.poll_interval_ms.0,
+            allow_raw_graph_editing: raw.allow_raw_graph_editing,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const COMPONENT_GRAPH_API_CONFIG_COMPATIBILITY_VERSION: &str = "c6d651909b94d732f00d625f2ae32c763514d737fb5838b60b1f77a9fc5999f7";
+pub type ComponentGraphApiConfigCompatibilityVersion = OntologyCompatibilityVersion<0xc6d651909b94d732, 0xf00d625f2ae32c76, 0x3514d737fb5838b6, 0x0b1f77a9fc5999f7>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::ComponentGraphApiConfig")]
+pub struct ComponentGraphApiConfig {
+    #[serde(rename = "label")]
+    pub label: String,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "database")]
+    pub database: String,
+    #[serde(rename = "auth")]
+    pub auth: String,
+    #[serde(rename = "worker")]
+    pub worker: String,
+    #[serde(rename = "verifier")]
+    pub verifier: String,
+}
+
+impl ComponentGraphApiConfig {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.label.trim().is_empty() {
+            return Err("ComponentGraphApiConfig.label: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.description {
+            if value.trim().is_empty() {
+                return Err("ComponentGraphApiConfig.description: expected a nonblank string".into());
+            }
+        }
+        if self.database.trim().is_empty() {
+            return Err("ComponentGraphApiConfig.database: expected a nonblank string".into());
+        }
+        if self.auth.trim().is_empty() {
+            return Err("ComponentGraphApiConfig.auth: expected a nonblank string".into());
+        }
+        if self.worker.trim().is_empty() {
+            return Err("ComponentGraphApiConfig.worker: expected a nonblank string".into());
+        }
+        if self.verifier.trim().is_empty() {
+            return Err("ComponentGraphApiConfig.verifier: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::ComponentGraphApiConfig> for ComponentGraphApiConfig {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::ComponentGraphApiConfig) -> Result<Self, Self::Error> {
+        let value = Self {
+            label: raw.label,
+            description: raw.description,
+            database: raw.database,
+            auth: raw.auth,
+            worker: raw.worker,
+            verifier: raw.verifier,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const ONTOLOGY_API_CONFIG_COMPATIBILITY_VERSION: &str = "7489c10f94ef32b3858b84992098d4809c85fe6b70d38f4d8131bc02c87168d0";
+pub type OntologyApiConfigCompatibilityVersion = OntologyCompatibilityVersion<0x7489c10f94ef32b3, 0x858b84992098d480, 0x9c85fe6b70d38f4d, 0x8131bc02c87168d0>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::OntologyApiConfig")]
+pub struct OntologyApiConfig {
+    #[serde(rename = "label")]
+    pub label: String,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "database")]
+    pub database: String,
+    #[serde(rename = "auth")]
+    pub auth: String,
+    #[serde(rename = "worker")]
+    pub worker: String,
+}
+
+impl OntologyApiConfig {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.label.trim().is_empty() {
+            return Err("OntologyApiConfig.label: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.description {
+            if value.trim().is_empty() {
+                return Err("OntologyApiConfig.description: expected a nonblank string".into());
+            }
+        }
+        if self.database.trim().is_empty() {
+            return Err("OntologyApiConfig.database: expected a nonblank string".into());
+        }
+        if self.auth.trim().is_empty() {
+            return Err("OntologyApiConfig.auth: expected a nonblank string".into());
+        }
+        if self.worker.trim().is_empty() {
+            return Err("OntologyApiConfig.worker: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::OntologyApiConfig> for OntologyApiConfig {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::OntologyApiConfig) -> Result<Self, Self::Error> {
+        let value = Self {
+            label: raw.label,
+            description: raw.description,
+            database: raw.database,
+            auth: raw.auth,
+            worker: raw.worker,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const ONTOLOGY_EDITOR_CONFIG_COMPATIBILITY_VERSION: &str = "19c030e209fa15f5092c04549043a4f00b7f5caae0946c781a948c114d842ab1";
+pub type OntologyEditorConfigCompatibilityVersion = OntologyCompatibilityVersion<0x19c030e209fa15f5, 0x092c04549043a4f0, 0x0b7f5caae0946c78, 0x1a948c114d842ab1>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::OntologyEditorConfig")]
+pub struct OntologyEditorConfig {
+    #[serde(rename = "label")]
+    pub label: String,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "jobPollIntervalMs")]
+    pub job_poll_interval_ms: i32,
+    #[serde(rename = "pullRequestPollIntervalMs")]
+    pub pull_request_poll_interval_ms: i32,
+}
+
+impl OntologyEditorConfig {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.label.trim().is_empty() {
+            return Err("OntologyEditorConfig.label: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.description {
+            if value.trim().is_empty() {
+                return Err("OntologyEditorConfig.description: expected a nonblank string".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::OntologyEditorConfig> for OntologyEditorConfig {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::OntologyEditorConfig) -> Result<Self, Self::Error> {
+        let value = Self {
+            label: raw.label,
+            description: raw.description,
+            job_poll_interval_ms: raw.job_poll_interval_ms.0,
+            pull_request_poll_interval_ms: raw.pull_request_poll_interval_ms.0,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
 pub const COMPONENT_CONFIGURATION_COMPATIBILITY_VERSION: &str = "68ba61195e41f779a7e9ef5ed8f2cf899c53aa6b93f877d90416bcb5893f1a48";
 pub type ComponentConfigurationCompatibilityVersion = OntologyCompatibilityVersion<0x68ba61195e41f779, 0xa7e9ef5ed8f2cf89, 0x9c53aa6b93f877d9, 0x0416bcb5893f1a48>;
 
@@ -134,6 +344,368 @@ impl TryFrom<ontology_raw::ComponentConfiguration> for ComponentConfiguration {
             path: raw.path,
             title: raw.title,
             lang: raw.lang,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_DRAFT_STATE_COMPATIBILITY_VERSION: &str = "c07e5587ac6cd401bbb761a1336d200bd616f7beb2e08a15eaa2e81b79ce85af";
+pub type EditorDraftStateCompatibilityVersion = OntologyCompatibilityVersion<0xc07e5587ac6cd401, 0xbbb761a1336d200b, 0xd616f7beb2e08a15, 0xeaa2e81b79ce85af>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorDraftState")]
+pub struct EditorDraftState {
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "etag")]
+    pub etag: String,
+    #[serde(rename = "version")]
+    pub version: i32,
+    #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
+impl EditorDraftState {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.name.trim().is_empty() {
+            return Err("EditorDraftState.name: expected a nonblank string".into());
+        }
+        if self.etag.trim().is_empty() {
+            return Err("EditorDraftState.etag: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.updated_at {
+            if !ontology_timestamp(value) {
+                return Err("EditorDraftState.updated_at: expected an RFC 3339 timestamp with up to six fractional digits".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorDraftState> for EditorDraftState {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorDraftState) -> Result<Self, Self::Error> {
+        let value = Self {
+            name: raw.name,
+            etag: raw.etag,
+            version: raw.version.0,
+            updated_at: raw.updated_at,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_OPEN_PULL_REQUEST_REQUEST_COMPATIBILITY_VERSION: &str = "0eed64657e3a4b0e202ea525506f9f9dc9694f8824f723f9e3553ae94215664f";
+pub type EditorOpenPullRequestRequestCompatibilityVersion = OntologyCompatibilityVersion<0x0eed64657e3a4b0e, 0x202ea525506f9f9d, 0xc9694f8824f723f9, 0xe3553ae94215664f>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorOpenPullRequestRequest")]
+pub struct EditorOpenPullRequestRequest {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "etag")]
+    pub etag: String,
+    #[serde(rename = "revision")]
+    pub revision: String,
+}
+
+impl EditorOpenPullRequestRequest {
+    pub fn validate(&self) -> Result<(), String> {
+        if let Some(value) = &self.name {
+            if value.trim().is_empty() {
+                return Err("EditorOpenPullRequestRequest.name: expected a nonblank string".into());
+            }
+        }
+        if self.etag.trim().is_empty() {
+            return Err("EditorOpenPullRequestRequest.etag: expected a nonblank string".into());
+        }
+        if self.revision.trim().is_empty() {
+            return Err("EditorOpenPullRequestRequest.revision: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorOpenPullRequestRequest> for EditorOpenPullRequestRequest {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorOpenPullRequestRequest) -> Result<Self, Self::Error> {
+        let value = Self {
+            name: raw.name,
+            etag: raw.etag,
+            revision: raw.revision,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_OPERATION_READ_REQUEST_COMPATIBILITY_VERSION: &str = "cd2ec52accf156676d0ca3f3f58c01f54cd4d9805e44e504412406d15339a3db";
+pub type EditorOperationReadRequestCompatibilityVersion = OntologyCompatibilityVersion<0xcd2ec52accf15667, 0x6d0ca3f3f58c01f5, 0x4cd4d9805e44e504, 0x412406d15339a3db>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorOperationReadRequest")]
+pub struct EditorOperationReadRequest {
+    #[serde(rename = "projectSlug")]
+    pub project_slug: String,
+    #[serde(rename = "operationId")]
+    pub operation_id: String,
+}
+
+impl EditorOperationReadRequest {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.project_slug.trim().is_empty() {
+            return Err("EditorOperationReadRequest.projectSlug: expected a nonblank string".into());
+        }
+        if !ontology_uuid(&self.operation_id) {
+            return Err("EditorOperationReadRequest.operationId: expected a lowercase UUID".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorOperationReadRequest> for EditorOperationReadRequest {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorOperationReadRequest) -> Result<Self, Self::Error> {
+        let value = Self {
+            project_slug: raw.project_slug,
+            operation_id: raw.operation_id,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_OPERATION_RESULT_COMPATIBILITY_VERSION: &str = "a7f2abedb20a1bf45e0fac20cde89a39dcdf3f0b51c6293e06538970d75c83f0";
+pub type EditorOperationResultCompatibilityVersion = OntologyCompatibilityVersion<0xa7f2abedb20a1bf4, 0x5e0fac20cde89a39, 0xdcdf3f0b51c6293e, 0x06538970d75c83f0>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorOperationResult")]
+pub struct EditorOperationResult {
+    #[serde(rename = "verificationPassed", skip_serializing_if = "Option::is_none")]
+    pub verification_passed: Option<bool>,
+    #[serde(rename = "revisionId", skip_serializing_if = "Option::is_none")]
+    pub revision_id: Option<String>,
+    #[serde(rename = "pullRequestUrl", skip_serializing_if = "Option::is_none")]
+    pub pull_request_url: Option<String>,
+}
+
+impl EditorOperationResult {
+    pub fn validate(&self) -> Result<(), String> {
+        if let Some(value) = &self.revision_id {
+            if !ontology_uuid(value) {
+                return Err("EditorOperationResult.revisionId: expected a lowercase UUID".into());
+            }
+        }
+        if let Some(value) = &self.pull_request_url {
+            if value.trim().is_empty() {
+                return Err("EditorOperationResult.pullRequestUrl: expected a nonblank string".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorOperationResult> for EditorOperationResult {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorOperationResult) -> Result<Self, Self::Error> {
+        let value = Self {
+            verification_passed: raw.verification_passed,
+            revision_id: raw.revision_id,
+            pull_request_url: raw.pull_request_url,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_OPERATION_STATE_COMPATIBILITY_VERSION: &str = "93090021a6908bd17e78497180f297b63f28f19d6ae5837c53d7021d9606a2a1";
+pub type EditorOperationStateCompatibilityVersion = OntologyCompatibilityVersion<0x93090021a6908bd1, 0x7e78497180f297b6, 0x3f28f19d6ae5837c, 0x53d7021d9606a2a1>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorOperationState")]
+pub struct EditorOperationState {
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "done")]
+    pub done: bool,
+}
+
+impl EditorOperationState {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.name.trim().is_empty() {
+            return Err("EditorOperationState.name: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorOperationState> for EditorOperationState {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorOperationState) -> Result<Self, Self::Error> {
+        let value = Self {
+            name: raw.name,
+            done: raw.done,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_READ_REQUEST_COMPATIBILITY_VERSION: &str = "40242249dfedbc8ea48ba8128057bd8533356e870e185be87de74e7c6adb2f05";
+pub type EditorReadRequestCompatibilityVersion = OntologyCompatibilityVersion<0x40242249dfedbc8e, 0xa48ba8128057bd85, 0x33356e870e185be8, 0x7de74e7c6adb2f05>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorReadRequest")]
+pub struct EditorReadRequest {
+    #[serde(rename = "projectSlug")]
+    pub project_slug: String,
+}
+
+impl EditorReadRequest {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.project_slug.trim().is_empty() {
+            return Err("EditorReadRequest.projectSlug: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorReadRequest> for EditorReadRequest {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorReadRequest) -> Result<Self, Self::Error> {
+        let value = Self {
+            project_slug: raw.project_slug,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_RESOURCE_STATE_COMPATIBILITY_VERSION: &str = "879dc47560fc8f09199f1184d975eaaae35c71e7672d5eadedde9a2ecb0a4ad8";
+pub type EditorResourceStateCompatibilityVersion = OntologyCompatibilityVersion<0x879dc47560fc8f09, 0x199f1184d975eaaa, 0xe35c71e7672d5ead, 0xedde9a2ecb0a4ad8>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorResourceState")]
+pub struct EditorResourceState {
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "projectId")]
+    pub project_id: String,
+    #[serde(rename = "role")]
+    pub role: String,
+    #[serde(rename = "draft")]
+    pub draft: EditorDraftState,
+}
+
+impl EditorResourceState {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.name.trim().is_empty() {
+            return Err("EditorResourceState.name: expected a nonblank string".into());
+        }
+        if !ontology_uuid(&self.project_id) {
+            return Err("EditorResourceState.projectId: expected a lowercase UUID".into());
+        }
+        if self.role.trim().is_empty() {
+            return Err("EditorResourceState.role: expected a nonblank string".into());
+        }
+        self.draft.validate()?;
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorResourceState> for EditorResourceState {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorResourceState) -> Result<Self, Self::Error> {
+        let value = Self {
+            name: raw.name,
+            project_id: raw.project_id,
+            role: raw.role,
+            draft: raw.draft,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_SAVE_REQUEST_COMPATIBILITY_VERSION: &str = "cfac8f161840fa248b98b67cd5b626d0cdaf174707759a90aa02893e69a8fbe8";
+pub type EditorSaveRequestCompatibilityVersion = OntologyCompatibilityVersion<0xcfac8f161840fa24, 0x8b98b67cd5b626d0, 0xcdaf174707759a90, 0xaa02893e69a8fbe8>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorSaveRequest")]
+pub struct EditorSaveRequest {
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "etag")]
+    pub etag: String,
+}
+
+impl EditorSaveRequest {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.name.trim().is_empty() {
+            return Err("EditorSaveRequest.name: expected a nonblank string".into());
+        }
+        if self.etag.trim().is_empty() {
+            return Err("EditorSaveRequest.etag: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorSaveRequest> for EditorSaveRequest {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorSaveRequest) -> Result<Self, Self::Error> {
+        let value = Self {
+            name: raw.name,
+            etag: raw.etag,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const EDITOR_VERIFY_REQUEST_COMPATIBILITY_VERSION: &str = "311e8181e69f44fb7d2b7f5bef27d4bc0919e9191e9cfd17156575f7eb70de4f";
+pub type EditorVerifyRequestCompatibilityVersion = OntologyCompatibilityVersion<0x311e8181e69f44fb, 0x7d2b7f5bef27d4bc, 0x0919e9191e9cfd17, 0x156575f7eb70de4f>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::EditorVerifyRequest")]
+pub struct EditorVerifyRequest {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "etag")]
+    pub etag: String,
+}
+
+impl EditorVerifyRequest {
+    pub fn validate(&self) -> Result<(), String> {
+        if let Some(value) = &self.name {
+            if value.trim().is_empty() {
+                return Err("EditorVerifyRequest.name: expected a nonblank string".into());
+            }
+        }
+        if self.etag.trim().is_empty() {
+            return Err("EditorVerifyRequest.etag: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::EditorVerifyRequest> for EditorVerifyRequest {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::EditorVerifyRequest) -> Result<Self, Self::Error> {
+        let value = Self {
+            name: raw.name,
+            etag: raw.etag,
         };
         value.validate()?;
         Ok(value)
@@ -288,6 +860,64 @@ mod ontology_raw {
 
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
+    pub struct ComponentEditorConfig {
+        #[serde(rename = "label")]
+        pub(super) label: String,
+        #[serde(rename = "description", default, deserialize_with = "super::ontology_present")]
+        pub(super) description: Option<String>,
+        #[serde(rename = "pollIntervalMs")]
+        pub(super) poll_interval_ms: super::OntologyInteger,
+        #[serde(rename = "allowRawGraphEditing")]
+        pub(super) allow_raw_graph_editing: bool,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct ComponentGraphApiConfig {
+        #[serde(rename = "label")]
+        pub(super) label: String,
+        #[serde(rename = "description", default, deserialize_with = "super::ontology_present")]
+        pub(super) description: Option<String>,
+        #[serde(rename = "database")]
+        pub(super) database: String,
+        #[serde(rename = "auth")]
+        pub(super) auth: String,
+        #[serde(rename = "worker")]
+        pub(super) worker: String,
+        #[serde(rename = "verifier")]
+        pub(super) verifier: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct OntologyApiConfig {
+        #[serde(rename = "label")]
+        pub(super) label: String,
+        #[serde(rename = "description", default, deserialize_with = "super::ontology_present")]
+        pub(super) description: Option<String>,
+        #[serde(rename = "database")]
+        pub(super) database: String,
+        #[serde(rename = "auth")]
+        pub(super) auth: String,
+        #[serde(rename = "worker")]
+        pub(super) worker: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct OntologyEditorConfig {
+        #[serde(rename = "label")]
+        pub(super) label: String,
+        #[serde(rename = "description", default, deserialize_with = "super::ontology_present")]
+        pub(super) description: Option<String>,
+        #[serde(rename = "jobPollIntervalMs")]
+        pub(super) job_poll_interval_ms: super::OntologyInteger,
+        #[serde(rename = "pullRequestPollIntervalMs")]
+        pub(super) pull_request_poll_interval_ms: super::OntologyInteger,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
     pub struct ComponentConfiguration {
         #[serde(rename = "label")]
         pub(super) label: String,
@@ -299,6 +929,97 @@ mod ontology_raw {
         pub(super) title: Option<String>,
         #[serde(rename = "lang", default, deserialize_with = "super::ontology_present")]
         pub(super) lang: Option<String>,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorDraftState {
+        #[serde(rename = "name")]
+        pub(super) name: String,
+        #[serde(rename = "etag")]
+        pub(super) etag: String,
+        #[serde(rename = "version")]
+        pub(super) version: super::OntologyInteger,
+        #[serde(rename = "updated_at", default, deserialize_with = "super::ontology_present")]
+        pub(super) updated_at: Option<String>,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorOpenPullRequestRequest {
+        #[serde(rename = "name", default, deserialize_with = "super::ontology_present")]
+        pub(super) name: Option<String>,
+        #[serde(rename = "etag")]
+        pub(super) etag: String,
+        #[serde(rename = "revision")]
+        pub(super) revision: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorOperationReadRequest {
+        #[serde(rename = "projectSlug")]
+        pub(super) project_slug: String,
+        #[serde(rename = "operationId")]
+        pub(super) operation_id: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorOperationResult {
+        #[serde(rename = "verificationPassed", default, deserialize_with = "super::ontology_present")]
+        pub(super) verification_passed: Option<bool>,
+        #[serde(rename = "revisionId", default, deserialize_with = "super::ontology_present")]
+        pub(super) revision_id: Option<String>,
+        #[serde(rename = "pullRequestUrl", default, deserialize_with = "super::ontology_present")]
+        pub(super) pull_request_url: Option<String>,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorOperationState {
+        #[serde(rename = "name")]
+        pub(super) name: String,
+        #[serde(rename = "done")]
+        pub(super) done: bool,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorReadRequest {
+        #[serde(rename = "projectSlug")]
+        pub(super) project_slug: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorResourceState {
+        #[serde(rename = "name")]
+        pub(super) name: String,
+        #[serde(rename = "projectId")]
+        pub(super) project_id: String,
+        #[serde(rename = "role")]
+        pub(super) role: String,
+        #[serde(rename = "draft")]
+        pub(super) draft: super::EditorDraftState,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorSaveRequest {
+        #[serde(rename = "name")]
+        pub(super) name: String,
+        #[serde(rename = "etag")]
+        pub(super) etag: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct EditorVerifyRequest {
+        #[serde(rename = "name", default, deserialize_with = "super::ontology_present")]
+        pub(super) name: Option<String>,
+        #[serde(rename = "etag")]
+        pub(super) etag: String,
     }
 
     #[derive(Deserialize)]

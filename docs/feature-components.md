@@ -6,6 +6,8 @@ Keep data and actions in the feature that owns them. TanStack utilities manage t
 
 ## Base compositions
 
+See the [reusable component ontology](component-ontology-ui-patterns.md) for configuration, ports, actions, and validation when registering these compositions in a project graph.
+
 | Feature component | Design system composition | TanStack behavior |
 | --- | --- | --- |
 | Dashboard Overview | shadcn Card and Skeleton inside an Aceternity Bento Grid when the overview calls for a richer layout | Query handles metrics and refresh state. Use Charts for a trend that needs a visualization. |

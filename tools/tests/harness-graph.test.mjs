@@ -26,10 +26,12 @@ function rejects(effect, message) {
   assert.equal(result._tag, "Left");
   assert.equal(result.left._tag, "HarnessGraphError");
   assert.match(result.left.message, message);
+  return result.left;
 }
 
 test("an authored graph round-trips and routes protobuf payloads to the consumer port", () => {
   const authored = run(compileHarnessGraph(example));
+  assert.deepEqual(authored.toExportJson(), authored.toJson());
   const receiving = run(readHarnessGraph(authored.toBinary()));
   const transfer = run(authored.encodeTransfer("reader-to-homepage", payload));
   assert.deepEqual(run(receiving.decodeTransfer(transfer)), {
@@ -157,6 +159,100 @@ function componentGraph() {
   return { graph, evidence };
 }
 
+function typeContractGraph() {
+  const { graph, evidence } = componentGraph();
+  const page = graph.nodes.find(({ id }) => id === "homepage");
+  const host = graph.nodes.find(({ id }) => id === "hosting");
+  page.inputs.push({ id: "preview-copy", schemaId: "homepage-copy-v1" });
+  page.capabilities[0].inputPortIds = ["preview-copy"];
+  host.outputs = [{ id: "availability", schemaId: "homepage-copy-v1" }];
+  host.capabilities[0].outputPortIds = ["availability"];
+  for (const node of graph.nodes.filter((entry) => entry.componentType)) {
+    const type = graph.componentTypes.find(({ id }) => id === node.componentType.id);
+    type.inputPorts = node.inputs ?? [];
+    type.outputPorts = node.outputs ?? [];
+    type.capabilities = node.capabilities ?? [];
+    delete node.inputs;
+    delete node.outputs;
+    delete node.capabilities;
+  }
+  return { graph, evidence, page, host };
+}
+
+test("versioned type contracts supply ports and capabilities to instances and survive wire round-trips", () => {
+  const { graph, evidence, page } = typeContractGraph();
+  const type = graph.componentTypes.find(({ id }) => id === "page");
+  page.inputs = [...type.inputPorts].reverse();
+  const compiled = run(verifyPublishedHarnessGraph(graph, evidence));
+  assert.deepEqual(compiled.toJson().nodes.find(({ id }) => id === page.id).inputs, type.inputPorts);
+  assert.deepEqual(run(compiled.eligibleOffers(page.id, "host-required", "preview")), [{ nodeId: "hosting", offerId: "host-offered" }]);
+
+  const inherited = fromBinary(ProjectGraphSchema, compiled.toBinary());
+  assert.deepEqual(inherited.nodes.find(({ id }) => id === "hosting").outputs.map(({ id }) => id), ["availability"]);
+  assert.deepEqual(run(readHarnessGraph(compiled.toBinary())).toJson(), compiled.toJson());
+  const unmaterialized = toBinary(ProjectGraphSchema, fromJson(ProjectGraphSchema, graph));
+  const receiving = run(readHarnessGraph(unmaterialized));
+  const transfer = run(compiled.encodeTransfer("reader-to-homepage", payload, "preview"));
+  assert.deepEqual(run(receiving.decodeTransfer(transfer, "preview")).payload, payload);
+
+  const exported = compiled.toExportJson();
+  const exportedPage = exported.nodes.find(({ id }) => id === page.id);
+  assert.equal(Object.hasOwn(exportedPage, "inputs"), false);
+  assert.equal(Object.hasOwn(exportedPage, "capabilities"), false);
+  assert.deepEqual(exported.componentTypes.find(({ id }) => id === "page").inputPorts, type.inputPorts);
+  const recompiled = run(verifyPublishedHarnessGraph(exported, evidence));
+  assert.deepEqual(recompiled.toExportJson(), exported);
+  assert.deepEqual(recompiled.toJson(), compiled.toJson());
+});
+
+test("typed instances reject port and capability declarations that disagree with their exact type version", () => {
+  const { graph, evidence, page, host } = typeContractGraph();
+  const pageType = graph.componentTypes.find(({ id }) => id === "page");
+  graph.dataSchemas.push({ ...graph.dataSchemas[0], id: "homepage-copy-v2" });
+  page.inputs = structuredClone(pageType.inputPorts);
+  page.inputs[0].schemaId = "homepage-copy-v2";
+  const portError = rejects(verifyPublishedHarnessGraph(graph, evidence), /differ from component type "page@v1"/);
+  assert.equal(portError.code, "component-contract-mismatch");
+  assert.equal(portError.path, "nodes.homepage.inputs");
+  delete page.inputs;
+
+  const hostType = graph.componentTypes.find(({ id }) => id === "host");
+  host.capabilities = [{ ...hostType.capabilities[0], contractVersion: "v2" }];
+  const capabilityError = rejects(verifyPublishedHarnessGraph(graph, evidence), /differ from component type "host@v1"/);
+  assert.equal(capabilityError.path, "nodes.hosting.capabilities");
+});
+
+test("registry validation checks ports and capabilities on unused component type versions", () => {
+  const { graph, evidence } = typeContractGraph();
+  const type = structuredClone(graph.componentTypes.find(({ id }) => id === "host"));
+  type.version = "v2";
+  graph.componentTypes.push(type);
+  type.outputPorts[0].schemaId = "missing-schema";
+  const schemaError = rejects(verifyPublishedHarnessGraph(graph, evidence), /Unknown data schema "missing-schema"/);
+  assert.equal(schemaError.path, "componentTypes.host@v2.outputPorts.availability");
+  type.outputPorts[0].schemaId = "homepage-copy-v1";
+  type.outputPorts.push(type.outputPorts[0]);
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /Duplicate port "availability"/);
+  type.outputPorts.pop();
+  type.capabilities[0].inputPortIds = ["availability"];
+  const directionError = rejects(verifyPublishedHarnessGraph(graph, evidence), /missing or duplicate input port/);
+  assert.equal(directionError.path, "componentTypes.host@v2.capabilities");
+});
+
+test("an explicitly empty type contract rejects overrides while legacy types retain instance declarations", () => {
+  const { graph, evidence } = componentGraph();
+  const host = graph.nodes.find(({ id }) => id === "hosting");
+  const type = graph.componentTypes.find(({ id }) => id === "host");
+  type.version = host.componentType.version = "v2";
+  assert.equal(run(verifyPublishedHarnessGraph(graph, evidence)).toJson().nodes.find(({ id }) => id === host.id).capabilities[0].id, "host-offered");
+
+  type.contractDeclared = true;
+  const error = rejects(verifyPublishedHarnessGraph(graph, evidence), /differ from component type "host@v2"/);
+  assert.equal(error.path, "nodes.hosting.capabilities");
+  type.contractDeclared = false;
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /contract_declared/);
+});
+
 test("the published compiler verifies repository files and scopes transfers to the exact graph revision", () => {
   const { graph, evidence } = componentGraph();
   graph.nodes.push({ id: "production", name: "Production", environment: { stage: "STAGE_PRODUCTION" } });
@@ -276,7 +372,7 @@ test("UI placement, routes, and actions resolve versioned renderer and operation
 });
 
 test("the worker verification entry point emits the normalized graph with structured evidence diagnostics", () => {
-  const { graph, evidence } = componentGraph();
+  const { graph, evidence } = typeContractGraph();
   const verifier = fileURLToPath(new URL("../../contracts/harness/verify.ts", import.meta.url));
   const verify = () => spawnSync(process.execPath, [verifier], {
     input: JSON.stringify({ graph, evidence }), encoding: "utf8",
@@ -284,6 +380,7 @@ test("the worker verification entry point emits the normalized graph with struct
   const approved = verify();
   assert.equal(approved.status, 0, approved.stderr);
   assert.deepEqual(JSON.parse(approved.stdout).graph.gitRevision, graph.gitRevision);
+  assert.deepEqual(JSON.parse(approved.stdout).graph, run(verifyPublishedHarnessGraph(graph, evidence)).toExportJson());
 
   evidence.files = [];
   const rejected = verify();

@@ -4,8 +4,10 @@ import { useState } from "react";
 import { fromJson, type JsonObject, type JsonValue } from "@bufbuild/protobuf";
 import { isJsonValue, isRecord } from "@contracts/domains/projects/aip";
 import type { ComponentGraphDeployment, ComponentGraphJob, ComponentGraphOverview } from "@contracts/domains/projects/component-graph";
+import type { ComponentEditorConfig } from "@contracts/domains/projects/editor-operations";
 import type { EnqueueOntologyJob } from "@contracts/domains/projects/ontology";
 import { CapabilityDirection, ProjectGraphSchema, TableOperation } from "@contracts/generated/ogentic/harness/v1/graph_pb";
+import { componentTypeDeclaresContract } from "@contracts/harness/component-contract";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -82,6 +84,11 @@ function GraphContents({ graph, source, canEdit, onChange }: {
         {nodes.map((node, index) => {
           const rawNode = rawNodes[index];
           const writableNode = canEdit && isRecord(rawNode) ? rawNode : undefined;
+          const type = componentTypes.find(({ id, version }) => id === node.componentType?.id && version === node.componentType?.version);
+          const inherited = type && componentTypeDeclaresContract(type) ? type : undefined;
+          const inputs = inherited?.inputPorts ?? node.inputs;
+          const outputs = inherited?.outputPorts ?? node.outputs;
+          const capabilities = inherited?.capabilities ?? node.capabilities;
           const update = (updated: JsonObject) => onChange({ ...graph, nodes: rawNodes.map((current, offset) => offset === index ? updated : current) });
           return <li key={`${node.id}/${index}`} className="py-2">
             <details>
@@ -104,7 +111,7 @@ function GraphContents({ graph, source, canEdit, onChange }: {
                   </label>
                 </div> : node.sourceFile?.path && <p>Source <code className="break-all">{node.sourceFile.path}</code></p>}
                 {node.componentType && <p>Type <code>{node.componentType.id}@{node.componentType.version}</code></p>}
-                {[...node.inputs.map((port) => ({ port, direction: "Input" })), ...node.outputs.map((port) => ({ port, direction: "Output" }))]
+                {[...inputs.map((port) => ({ port, direction: "Input" })), ...outputs.map((port) => ({ port, direction: "Output" }))]
                   .map(({ port, direction }, index) => (
                     <p key={`${direction}/${port.id}/${index}`}>{direction} <code>{port.id}</code> · <code>{port.schemaId}</code></p>
                   ))}
@@ -114,7 +121,7 @@ function GraphContents({ graph, source, canEdit, onChange }: {
                   const operations = use.operations.flatMap((operation) => operationLabels[operation] ?? []);
                   return <p key={`${use.tableId}/${index}`}>Table <code>{name}</code>{operations.length > 0 && ` · ${operations.join(", ")}`}</p>;
                 })}
-                {node.capabilities.map((capability, index) => <p key={`${capability.id}/${index}`}>
+                {capabilities.map((capability, index) => <p key={`${capability.id}/${index}`}>
                   {capability.direction === CapabilityDirection.REQUIRE ? "Requires" : "Offers"} <code>{capability.id}</code>
                   {capability.contractId && <> · <code>{capability.contractId}@{capability.contractVersion}</code></>}
                   {capability.protocol && ` · ${capability.protocol}`}
@@ -137,7 +144,7 @@ function GraphContents({ graph, source, canEdit, onChange }: {
           ))}
         </ul>
       </details>}
-      <GraphBindingChooser graph={graph} source={source} canEdit={canEdit} onChange={onChange} />
+      <GraphBindingChooser graph={graph} definition={definition} source={source} canEdit={canEdit} onChange={onChange} />
     </div>
   );
 }
@@ -219,12 +226,16 @@ function DeploymentState({ deployments }: { deployments: ComponentGraphDeploymen
   );
 }
 
-export function ComponentEditor({ projectSlug, actions }: { projectSlug: string; actions: EditorActions }) {
+export function ComponentEditor({ projectSlug, actions, configuration }: {
+  projectSlug: string;
+  actions: EditorActions;
+  configuration: ComponentEditorConfig;
+}) {
   const client = useQueryClient();
   const options = componentGraphQueryOptions(projectSlug);
   const query = useQuery({
     ...options,
-    refetchInterval: (entry) => entry.state.data?.jobs.some((job) => isPending(job) || hasOpenPr(job)) ? 2000 : false,
+    refetchInterval: (entry) => entry.state.data?.jobs.some((job) => isPending(job) || hasOpenPr(job)) ? configuration.pollIntervalMs : false,
   });
   const [localEdit, setLocalEdit] = useState<LocalEdit | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -275,21 +286,22 @@ export function ComponentEditor({ projectSlug, actions }: { projectSlug: string;
   }
 
   return (
-    <div className="space-y-5">
+    <section aria-label={configuration.label} className="space-y-5">
       <header>
         <h1 className="font-display text-3xl font-semibold">{data.project.name} components</h1>
         <p className="mt-1 text-sm text-muted-foreground">{data.project.repository} · {data.project.base_branch} · {data.role}</p>
+        {configuration.description && <p className="mt-1 text-sm text-muted-foreground">{configuration.description}</p>}
       </header>
       <section aria-labelledby="component-graph-draft" className="space-y-4 rounded-xl border bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 id="component-graph-draft" className="text-lg font-semibold">Component graph draft</h2>
           {data.draft.graph !== null && <p className="text-sm text-muted-foreground">Version {data.draft.version}</p>}
         </div>
-        {data.draft.graph === null && !localEdit && <p className="text-sm text-muted-foreground">Add components in the graph JSON to start a draft.</p>}
+        {data.draft.graph === null && !localEdit && configuration.allowRawGraphEditing && <p className="text-sm text-muted-foreground">Add components in the graph JSON to start a draft.</p>}
         <details>
           <summary className="cursor-pointer text-sm font-medium">Graph JSON</summary>
           <Textarea id="component-graph-source" aria-label="Graph JSON" className="mt-2 min-h-72 resize-y font-mono text-sm" value={text} spellCheck={false}
-            readOnly={!canEdit} aria-invalid={!graph ? true : undefined}
+            readOnly={!canEdit || !configuration.allowRawGraphEditing} aria-invalid={!graph ? true : undefined}
             onChange={(event) => setLocalEdit({ version: localEdit?.version ?? data.draft.version, text: event.target.value })} />
         </details>
         {!graph && <p role="alert" className="text-sm text-destructive">Enter a JSON object.</p>}
@@ -311,6 +323,6 @@ export function ComponentEditor({ projectSlug, actions }: { projectSlug: string;
         onChange={(updated) => setLocalEdit({ version: localEdit?.version ?? data.draft.version, text: draftText(updated) })} />
       <DeploymentState deployments={data.deployments ?? []} />
       <GraphHistory data={data} />
-    </div>
+    </section>
   );
 }

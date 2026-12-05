@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ComponentEditor } from "@features/projects/edit-components/component-editor";
 import { ComponentGraphRequestError, componentGraphQueryOptions } from "@features/projects/edit-components/component-graph-query";
 import { ProjectWorkspace } from "../platform/project-workspace";
+import { platformConfigurationSchemas } from "../platform/verified-configurations";
 import { redirectToProjectSignIn } from "../project-navigation";
 
 export const Route = createFileRoute("/projects/$projectSlug/components")({
@@ -27,5 +28,6 @@ function ProjectComponentsPage() {
   const result = Route.useLoaderData();
   const { projectSlug } = Route.useParams();
   return <ProjectWorkspace route="/projects/$projectSlug/components" projectSlug={projectSlug} result={result}
-    editor={(actions) => <ComponentEditor key={projectSlug} projectSlug={projectSlug} actions={actions} />} />;
+    editor={(actions, props) => <ComponentEditor key={projectSlug} projectSlug={projectSlug} actions={actions}
+      configuration={platformConfigurationSchemas["component-editor-config-v1"].decode(props)} />} />;
 }

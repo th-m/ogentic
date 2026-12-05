@@ -64,6 +64,57 @@
           }
         }
       ]
+    },
+    {
+      "name": "public page preserves separate occurrences of identical testimonials",
+      "instances": [
+        {
+          "iri": "urn:ogentic:fixture:homepage:public-page",
+          "entity": "https://ogentic.com/ontology/homepage/PublishedPage",
+          "fields": {
+            "name": "pages/home",
+            "content": {
+              "headline": "See how your app fits together",
+              "productSummary": "Inspect your application graph.",
+              "audienceSummary": "For platform engineers."
+            },
+            "metric": {
+              "customerCount": 2,
+              "measuredOn": "2026-12-04"
+            },
+            "testimonials": [
+              {
+                "position": 0,
+                "testimonial": {
+                  "quote": "Worked well.",
+                  "attribution": "Example team"
+                }
+              },
+              {
+                "position": 1,
+                "testimonial": {
+                  "quote": "Worked well.",
+                  "attribution": "Example team"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "public page requires published copy",
+      "conforms": false,
+      "instances": [
+        {
+          "iri": "urn:ogentic:fixture:homepage:missing-public-copy",
+          "entity": "https://ogentic.com/ontology/homepage/PublishedPage",
+          "fields": {
+            "name": "pages/home",
+            "testimonials": []
+          }
+        }
+      ]
     }
   ]
 }

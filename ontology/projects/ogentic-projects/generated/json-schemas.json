@@ -1,6 +1,155 @@
 {
-  "ontologyDigest": "0db3b52f2a45259f71f02e10273c9b35c6fc18d669b186d438174c43fa0055aa",
+  "ontologyDigest": "2c822c571c73f228e2bb9f2ceb1be38654445bf307091d592a037482cf785d3b",
   "projections": {
+    "https://ogentic.com/ontology/components/ComponentEditorConfig": {
+      "compatibilityVersion": "7069536e431d6a845eecfabcd36e8b1ec28c30d81c3a68e65a140c9bdfc1b97a",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "allowRawGraphEditing": {
+            "type": "boolean"
+          },
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "label": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "pollIntervalMs": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "pollIntervalMs",
+          "allowRawGraphEditing"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/components/ComponentGraphApiConfig": {
+      "compatibilityVersion": "c6d651909b94d732f00d625f2ae32c763514d737fb5838b60b1f77a9fc5999f7",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "auth": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "database": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "label": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "verifier": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "worker": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "database",
+          "auth",
+          "worker",
+          "verifier"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/components/OntologyApiConfig": {
+      "compatibilityVersion": "7489c10f94ef32b3858b84992098d4809c85fe6b70d38f4d8131bc02c87168d0",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "auth": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "database": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "label": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "worker": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "database",
+          "auth",
+          "worker"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/components/OntologyEditorConfig": {
+      "compatibilityVersion": "19c030e209fa15f5092c04549043a4f00b7f5caae0946c781a948c114d842ab1",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "jobPollIntervalMs": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "label": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "pullRequestPollIntervalMs": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "jobPollIntervalMs",
+          "pullRequestPollIntervalMs"
+        ],
+        "type": "object"
+      }
+    },
     "https://ogentic.com/ontology/projects/ComponentConfiguration": {
       "compatibilityVersion": "68ba61195e41f779a7e9ef5ed8f2cf899c53aa6b93f877d90416bcb5893f1a48",
       "projectionId": "domain-json-v1",
@@ -32,6 +181,269 @@
         },
         "required": [
           "label"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorDraftState": {
+      "compatibilityVersion": "c07e5587ac6cd401bbb761a1336d200bd616f7beb2e08a15eaa2e81b79ce85af",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "etag": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "etag",
+          "version"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorOpenPullRequestRequest": {
+      "compatibilityVersion": "0eed64657e3a4b0e202ea525506f9f9dc9694f8824f723f9e3553ae94215664f",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "etag": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "etag",
+          "revision"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorOperationReadRequest": {
+      "compatibilityVersion": "cd2ec52accf156676d0ca3f3f58c01f54cd4d9805e44e504412406d15339a3db",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "operationId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "projectSlug": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectSlug",
+          "operationId"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorOperationResult": {
+      "compatibilityVersion": "a7f2abedb20a1bf45e0fac20cde89a39dcdf3f0b51c6293e06538970d75c83f0",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "pullRequestUrl": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "revisionId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "verificationPassed": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorOperationState": {
+      "compatibilityVersion": "93090021a6908bd17e78497180f297b63f28f19d6ae5837c53d7021d9606a2a1",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "done": {
+            "type": "boolean"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "done"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorReadRequest": {
+      "compatibilityVersion": "40242249dfedbc8ea48ba8128057bd8533356e870e185be87de74e7c6adb2f05",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "projectSlug": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectSlug"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorResourceState": {
+      "compatibilityVersion": "879dc47560fc8f09199f1184d975eaaae35c71e7672d5eadedde9a2ecb0a4ad8",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$defs": {
+          "EditorDraftState": {
+            "additionalProperties": false,
+            "dependentRequired": {},
+            "properties": {
+              "etag": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "name": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "updated_at": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "version": {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "etag",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "draft": {
+            "$ref": "#/$defs/EditorDraftState"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "role": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "projectId",
+          "role",
+          "draft"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorSaveRequest": {
+      "compatibilityVersion": "cfac8f161840fa248b98b67cd5b626d0cdaf174707759a90aa02893e69a8fbe8",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "etag": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "etag"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/EditorVerifyRequest": {
+      "compatibilityVersion": "311e8181e69f44fb7d2b7f5bef27d4bc0919e9191e9cfd17156575f7eb70de4f",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "etag": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "etag"
         ],
         "type": "object"
       }

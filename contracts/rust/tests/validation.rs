@@ -1,27 +1,58 @@
 use ogentic_harness_contracts::{
-    DataTransfer, Node, Project, ProjectGraph, decode_data_transfer, decode_project_graph,
-    decode_scoped_data_transfer, node,
+    ComponentLayer, ComponentType, DataTransfer, Node, Port, Project, ProjectGraph,
+    decode_data_transfer, decode_project_graph, decode_scoped_data_transfer, node,
 };
 use prost::Message;
 use prost_types::{Value, value::Kind};
 
+fn project_node() -> Node {
+    Node {
+        id: "example-project".into(),
+        name: "Example project".into(),
+        layer: Some(node::Layer::Project(Project {
+            objective: "Build the application".into(),
+            acceptance_criteria: vec!["The application returns a status".into()],
+        })),
+        ..Node::default()
+    }
+}
+
 #[test]
 fn decodes_graph_and_validates_layer_fields() {
     let mut graph = ProjectGraph {
-        nodes: vec![Node {
-            id: "example-project".into(),
-            name: "Example project".into(),
-            layer: Some(node::Layer::Project(Project {
-                objective: "Build the application".into(),
-                acceptance_criteria: vec!["The application returns a status".into()],
-            })),
-            ..Node::default()
-        }],
+        nodes: vec![project_node()],
         ..ProjectGraph::default()
     };
     assert_eq!(decode_project_graph(&graph.encode_to_vec()).unwrap(), graph);
 
     graph.nodes[0].name = " ".into();
+    assert!(decode_project_graph(&graph.encode_to_vec()).is_err());
+}
+
+#[test]
+fn validates_component_type_contract_fields() {
+    let mut graph = ProjectGraph {
+        nodes: vec![project_node()],
+        component_types: vec![ComponentType {
+            id: "page".into(),
+            version: "v1".into(),
+            name: "Page".into(),
+            layer: ComponentLayer::Frontend as i32,
+            input_ports: vec![Port {
+                id: "content".into(),
+                schema_id: "copy-v1".into(),
+            }],
+            ..ComponentType::default()
+        }],
+        ..ProjectGraph::default()
+    };
+    assert_eq!(decode_project_graph(&graph.encode_to_vec()).unwrap(), graph);
+
+    graph.component_types[0].input_ports.clear();
+    graph.component_types[0].contract_declared = Some(true);
+    assert_eq!(decode_project_graph(&graph.encode_to_vec()).unwrap(), graph);
+
+    graph.component_types[0].contract_declared = Some(false);
     assert!(decode_project_graph(&graph.encode_to_vec()).is_err());
 }
 

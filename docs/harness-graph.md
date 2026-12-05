@@ -43,15 +43,19 @@ The Storybook and TanStack Start build workflow checks the authored graph. Decla
 
 ## Author and publish components
 
+The [component ontology specification](component-ontology.md) lists the concrete application, storage, and provider types and their proposed dedicated contracts.
+
 Open **Projects → Components** for a linked project. A saved draft can hold unfinished Protobuf JSON. A verification job checks a specific draft version against the protected Git base and reports unresolved files, incompatible schema bindings, missing providers, and slot or action errors. Start another verification after changing the draft or its Git base.
 
 Define a reusable type with a stable ID and version, a configuration schema, and the applicable ports, slots, and actions. Bind each graph instance to an exact type version. Declare its repository-relative source path and any direct table operations. Attach a port or table schema to the generated JSON Schema projection of a verified ontology entity. Plan a file path before it exists and add its implementation or deployment declaration before merging the graph PR. React renderers and action handlers must be registered in the application code.
+
+Declare new ports and capability offers or requirements on the reusable type. Instances inherit that contract and choose connections and providers per environment. `contractDeclared: true` marks a deliberately empty type contract. The verifier rejects an instance declaration that conflicts with the selected type version. The editor shows inherited ports and eligible providers for the selected environment.
 
 Supabase stores editable drafts, immutable verified graph and component revisions, jobs, and environment activation events. Each verified component instance has its own row with a foreign key to its exact type version and the source and table references from the verified graph. The worker exports the selected revision to `harness/projects/<project>/graph.json` and writes a digest and evidence to the sibling `manifest.json`. The author can keep editing after opening the PR. The worker checks the selected graph and source files at the reviewed head and actual merge commit. A checked merge becomes a published revision. The deployed release appears after activation.
 
 Use `readPublishedHarnessRelease` with the checked digest and evidence from the merged Git tree when initializing a transfer runtime. It verifies the exported bytes and supplies the digest as the transfer revision. Both endpoints must provide the deployment environment.
 
-The checked-in Ogentic seed drives the homepage, Projects, editors, sign-in, IDE and design-system surfaces. Builds derive the renderer projection from the graph and validate renderers, slots, ontology pins, and file paths. The first rollout requires provisioning the linked project and submitting the seed through the same checked publication workflow.
+The checked-in Ogentic seed drives the homepage, Projects, editors, sign-in, IDE and design-system surfaces. Builds derive the renderer and server adapter configurations from the same graph digest. They check renderers, slots, ontology pins, file paths, and the active homepage and editor HTTP bindings. The first rollout requires provisioning the linked project and submitting the seed through the same checked publication workflow.
 
 ```sh
 node --experimental-strip-types tools/seed-platform-component-graph.ts \

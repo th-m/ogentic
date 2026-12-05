@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use sqlx::types::Json;
 use tokio::{
-    io::AsyncWriteExt,
+    io::{AsyncReadExt, AsyncWriteExt},
     process::Command,
     task::JoinSet,
     time::{sleep, timeout},
@@ -453,11 +453,12 @@ async fn checked_export(
         })).collect::<Vec<_>>(),
     });
     let manifest_json = canonical_document(&manifest)?;
-    let report = json!({"verified": true, "diagnostics": diagnostics, "graph": verified, "manifest": manifest});
     let artifacts = BTreeMap::from([
         (GRAPH_PATH.to_owned(), graph_json),
         (MANIFEST_PATH.to_owned(), manifest_json),
     ]);
+    export_files(&artifacts)?;
+    let report = json!({"verified": true, "diagnostics": diagnostics, "graph": verified, "manifest": manifest});
     Ok(CheckedExport::Verified(Export {
         digest,
         report,
@@ -868,18 +869,28 @@ async fn run_verifier(graph: &Value, evidence: &GitEvidence) -> Result<VerifierR
         Failure::transient("Component graph verifier stopped before reading its input")
     })?;
     drop(stdin);
-    let output = verifier
-        .wait_with_output()
+    let stdout = verifier
+        .stdout
+        .take()
+        .ok_or_else(|| Failure::transient("Component graph verifier output is unavailable"))?;
+    let mut output = Vec::new();
+    stdout
+        .take((MAX_GRAPH_BYTES + 1) as u64)
+        .read_to_end(&mut output)
         .await
-        .map_err(|_| Failure::transient("Component graph verifier stopped unexpectedly"))?;
-    if output.stdout.len() > MAX_GRAPH_BYTES {
+        .map_err(|_| Failure::transient("Could not read the component graph verifier output"))?;
+    if output.len() > MAX_GRAPH_BYTES {
         return Err(Failure::terminal(
             "Component graph verifier exceeded the result size limit",
         ));
     }
-    let response: VerifierOutput = serde_json::from_slice(&output.stdout)
+    let status = verifier
+        .wait()
+        .await
+        .map_err(|_| Failure::transient("Component graph verifier stopped unexpectedly"))?;
+    let response: VerifierOutput = serde_json::from_slice(&output)
         .map_err(|_| Failure::transient("Component graph verifier returned an invalid result"))?;
-    match (output.status.success(), response.graph, response.errors) {
+    match (status.success(), response.graph, response.errors) {
         (true, Some(graph), errors) if errors.is_empty() => Ok(VerifierResult::Valid {
             graph,
             diagnostics: response.diagnostics,
@@ -961,6 +972,22 @@ mod tests {
         assert_ne!(graph_digest(left.trim_end()), graph_digest(&right));
     }
 
+    #[test]
+    fn component_graph_checks_the_size_of_canonical_export_bytes() {
+        let mut value = json!({"nodes":[{"example":""}]});
+        let overhead = serde_json::to_string(&value).unwrap().len();
+        value["nodes"][0]["example"] = json!("x".repeat(MAX_GRAPH_BYTES - overhead));
+        assert_eq!(
+            serde_json::to_string(&value).unwrap().len(),
+            MAX_GRAPH_BYTES
+        );
+        let artifacts = BTreeMap::from([
+            (GRAPH_PATH.to_owned(), canonical_document(&value).unwrap()),
+            (MANIFEST_PATH.to_owned(), "{}\n".into()),
+        ]);
+        assert!(export_files(&artifacts).is_err());
+    }
+
     #[tokio::test]
     #[ignore = "requires Node.js and the repository's npm dependencies"]
     async fn component_graph_verifier_accepts_planned_sources_only_in_the_draft() {
@@ -977,8 +1004,10 @@ mod tests {
                 {"id":"app-worker", "sourceId":"app", "targetId":"worker", "contains":{}}
             ],
             "componentTypes": [
-                {"id":"worker", "version":"1", "name":"Worker", "layer":"COMPONENT_LAYER_BACKEND", "sourceFile":{"path":path, "lineStart":1, "lineEnd":5}}
-            ]
+                {"id":"worker", "version":"1", "name":"Worker", "layer":"COMPONENT_LAYER_BACKEND", "sourceFile":{"path":path, "lineStart":1, "lineEnd":5},
+                    "outputPorts": [{"id":"status", "schemaId":"status-v1"}]}
+            ],
+            "dataSchemas": [{"id":"status-v1", "jsonSchema":{"type":"string"}}]
         });
         let mut evidence = GitEvidence {
             source_files: Vec::new(),
@@ -998,6 +1027,11 @@ mod tests {
                 .any(|entry| entry["code"] == "planned-source")
         );
         assert_eq!(source_anchors(&checked), BTreeMap::from([(path, 5)]));
+        assert!(checked["nodes"][2].get("outputs").is_none());
+        assert_eq!(
+            checked["componentTypes"][0]["outputPorts"][0]["id"],
+            "status"
+        );
 
         evidence.planned_source_files.clear();
         let VerifierResult::Invalid(errors) = run_verifier(&checked, &evidence).await.unwrap()

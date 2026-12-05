@@ -66,6 +66,20 @@ function ontologyTimestamp(value: unknown, path: string): string {
   return content;
 }
 
+function ontologySet<T>(input: unknown, path: string, decode: (value: unknown, path: string) => T, nonempty: boolean): T[] {
+  if (!Array.isArray(input) || (nonempty && input.length === 0)) {
+    return ontologyInvalid(path, nonempty ? "a nonempty array" : "an array");
+  }
+  const seen = new Set<string>();
+  return Array.from(input, (item, index) => {
+    const value = decode(item, `${path}[${index}]`);
+    const key = JSON.stringify(value);
+    if (seen.has(key)) return ontologyInvalid(path, "distinct values");
+    seen.add(key);
+    return value;
+  });
+}
+
 export type HomepageContent = {
   "pageKey": string;
   "headline": string;
@@ -119,6 +133,29 @@ export function decodeHomepageContent(input: unknown, path = "HomepageContent"):
   return value;
 }
 
+export type HomepageDataReaderConfiguration = {
+  "label": string;
+  "description"?: string;
+  "dataApiId": string;
+  "pageKey": string;
+  "readTimeoutMs": number;
+};
+
+export const homepageDataReaderConfigurationCompatibilityVersion = "061ef52123ff07d845074bc465c98bf8525451739851edb201859d98f77b40c1" as const;
+export type HomepageDataReaderConfigurationCompatibilityVersion = typeof homepageDataReaderConfigurationCompatibilityVersion;
+
+export function decodeHomepageDataReaderConfiguration(input: unknown, path = "HomepageDataReaderConfiguration"): HomepageDataReaderConfiguration {
+  const record = ontologyRecord(input, path, ["label", "description", "dataApiId", "pageKey", "readTimeoutMs"]);
+  const value: HomepageDataReaderConfiguration = {
+    ["label"]: ontologyNonblank(ontologyGet(record, "label"), `${path}.label`),
+    ["dataApiId"]: ontologyNonblank(ontologyGet(record, "dataApiId"), `${path}.dataApiId`),
+    ["pageKey"]: ontologyNonblank(ontologyGet(record, "pageKey"), `${path}.pageKey`),
+    ["readTimeoutMs"]: ontologyInteger(ontologyGet(record, "readTimeoutMs"), `${path}.readTimeoutMs`),
+  };
+  if (ontologyHas(record, "description")) value["description"] = ontologyNonblank(record["description"], `${path}.description`);
+  return value;
+}
+
 export type HomepageMetric = {
   "customer_count": number;
   "measured_on"?: string;
@@ -136,6 +173,44 @@ export function decodeHomepageMetric(input: unknown, path = "HomepageMetric"): H
   return value;
 }
 
+export type HomepagePageConfiguration = {
+  "label": string;
+  "description"?: string;
+  "page": string;
+};
+
+export const homepagePageConfigurationCompatibilityVersion = "94083c54161e966425f3a3d573d116d36e45004d0e7b2fbf3926c97ee1d30976" as const;
+export type HomepagePageConfigurationCompatibilityVersion = typeof homepagePageConfigurationCompatibilityVersion;
+
+export function decodeHomepagePageConfiguration(input: unknown, path = "HomepagePageConfiguration"): HomepagePageConfiguration {
+  const record = ontologyRecord(input, path, ["label", "description", "page"]);
+  const value: HomepagePageConfiguration = {
+    ["label"]: ontologyNonblank(ontologyGet(record, "label"), `${path}.label`),
+    ["page"]: ontologyNonblank(ontologyGet(record, "page"), `${path}.page`),
+  };
+  if (ontologyHas(record, "description")) value["description"] = ontologyNonblank(record["description"], `${path}.description`);
+  return value;
+}
+
+export type HomepageReadResult = {
+  "content"?: PublishedPageCopy;
+  "metric"?: PublishedPageMetric;
+  "testimonials": HomepageTestimonialEntry[];
+};
+
+export const homepageReadResultCompatibilityVersion = "d0bddf2342342b2a69796737aff70aa3a459ba09481e35ff30c1217818cd9f8b" as const;
+export type HomepageReadResultCompatibilityVersion = typeof homepageReadResultCompatibilityVersion;
+
+export function decodeHomepageReadResult(input: unknown, path = "HomepageReadResult"): HomepageReadResult {
+  const record = ontologyRecord(input, path, ["content", "metric", "testimonials"]);
+  const value: HomepageReadResult = {
+    ["testimonials"]: !ontologyHas(record, "testimonials") ? [] : ontologySet(ontologyGet(record, "testimonials"), `${path}.testimonials`, decodeHomepageTestimonialEntry, false),
+  };
+  if (ontologyHas(record, "content")) value["content"] = decodePublishedPageCopy(record["content"], `${path}.content`);
+  if (ontologyHas(record, "metric")) value["metric"] = decodePublishedPageMetric(record["metric"], `${path}.metric`);
+  return value;
+}
+
 export type HomepageTestimonial = {
   "quote": string;
   "attribution": string;
@@ -149,6 +224,23 @@ export function decodeHomepageTestimonial(input: unknown, path = "HomepageTestim
   const value: HomepageTestimonial = {
     ["quote"]: ontologyNonblank(ontologyGet(record, "quote"), `${path}.quote`),
     ["attribution"]: ontologyNonblank(ontologyGet(record, "attribution"), `${path}.attribution`),
+  };
+  return value;
+}
+
+export type HomepageTestimonialEntry = {
+  "position": number;
+  "testimonial": HomepageTestimonial;
+};
+
+export const homepageTestimonialEntryCompatibilityVersion = "e25e046aed43b08becab3e4d57cfce852307cba398c71e0d082c4a67d2083e96" as const;
+export type HomepageTestimonialEntryCompatibilityVersion = typeof homepageTestimonialEntryCompatibilityVersion;
+
+export function decodeHomepageTestimonialEntry(input: unknown, path = "HomepageTestimonialEntry"): HomepageTestimonialEntry {
+  const record = ontologyRecord(input, path, ["position", "testimonial"]);
+  const value: HomepageTestimonialEntry = {
+    ["position"]: ontologyInteger(ontologyGet(record, "position"), `${path}.position`),
+    ["testimonial"]: decodeHomepageTestimonial(ontologyGet(record, "testimonial"), `${path}.testimonial`),
   };
   return value;
 }
@@ -221,6 +313,70 @@ export function decodePublishedGraphSource(input: unknown, path = "PublishedGrap
     ["source_key"]: ontologyNonblank(ontologyGet(record, "source_key"), `${path}.source_key`),
     ["path"]: ontologyNonblank(ontologyGet(record, "path"), `${path}.path`),
     ["commit_sha"]: ontologyNonblank(ontologyGet(record, "commit_sha"), `${path}.commit_sha`),
+  };
+  return value;
+}
+
+export type PublishedPage = {
+  "name": string;
+  "content": PublishedPageCopy;
+  "metric"?: PublishedPageMetric;
+  "testimonials": HomepageTestimonialEntry[];
+};
+
+export const publishedPageCompatibilityVersion = "a7eeb2cca9b55a740e2affd31bd5cb15251e5915c5d1c3990e149f4ee6ca4941" as const;
+export type PublishedPageCompatibilityVersion = typeof publishedPageCompatibilityVersion;
+
+export function decodePublishedPage(input: unknown, path = "PublishedPage"): PublishedPage {
+  const record = ontologyRecord(input, path, ["name", "content", "metric", "testimonials"]);
+  const value: PublishedPage = {
+    ["name"]: ontologyNonblank(ontologyGet(record, "name"), `${path}.name`),
+    ["content"]: decodePublishedPageCopy(ontologyGet(record, "content"), `${path}.content`),
+    ["testimonials"]: !ontologyHas(record, "testimonials") ? [] : ontologySet(ontologyGet(record, "testimonials"), `${path}.testimonials`, decodeHomepageTestimonialEntry, false),
+  };
+  if (ontologyHas(record, "metric")) value["metric"] = decodePublishedPageMetric(record["metric"], `${path}.metric`);
+  return value;
+}
+
+export type PublishedPageCopy = {
+  "headline": string;
+  "productSummary": string;
+  "audienceSummary": string;
+  "ctaLabel"?: string;
+  "ctaUrl"?: string;
+};
+
+export const publishedPageCopyCompatibilityVersion = "6e266d857649046303099d613d6aadc90e6b19d261f3f47f6d73e53c6b31a749" as const;
+export type PublishedPageCopyCompatibilityVersion = typeof publishedPageCopyCompatibilityVersion;
+
+export function decodePublishedPageCopy(input: unknown, path = "PublishedPageCopy"): PublishedPageCopy {
+  const record = ontologyRecord(input, path, ["headline", "productSummary", "audienceSummary", "ctaLabel", "ctaUrl"]);
+  const value: PublishedPageCopy = {
+    ["headline"]: ontologyNonblank(ontologyGet(record, "headline"), `${path}.headline`),
+    ["productSummary"]: ontologyNonblank(ontologyGet(record, "productSummary"), `${path}.productSummary`),
+    ["audienceSummary"]: ontologyNonblank(ontologyGet(record, "audienceSummary"), `${path}.audienceSummary`),
+  };
+  if (ontologyHas(record, "ctaLabel")) value["ctaLabel"] = ontologyNonblank(record["ctaLabel"], `${path}.ctaLabel`);
+  if (ontologyHas(record, "ctaUrl")) value["ctaUrl"] = ontologyNonblank(record["ctaUrl"], `${path}.ctaUrl`);
+  if ((value["ctaLabel"] === undefined) !== (value["ctaUrl"] === undefined)) {
+    return ontologyInvalid(path, "ctaLabel and ctaUrl together");
+  }
+  return value;
+}
+
+export type PublishedPageMetric = {
+  "customerCount": number;
+  "measuredOn": string;
+};
+
+export const publishedPageMetricCompatibilityVersion = "1f3bbd8bef1906de6d8307842997a0038a151faee2e0fa138458f0fd2df4b641" as const;
+export type PublishedPageMetricCompatibilityVersion = typeof publishedPageMetricCompatibilityVersion;
+
+export function decodePublishedPageMetric(input: unknown, path = "PublishedPageMetric"): PublishedPageMetric {
+  const record = ontologyRecord(input, path, ["customerCount", "measuredOn"]);
+  const value: PublishedPageMetric = {
+    ["customerCount"]: ontologyInteger(ontologyGet(record, "customerCount"), `${path}.customerCount`),
+    ["measuredOn"]: ontologyNonblank(ontologyGet(record, "measuredOn"), `${path}.measuredOn`),
   };
   return value;
 }

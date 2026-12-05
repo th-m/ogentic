@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { Homepage } from "@/components/homepage";
-import { readDemo, readHomepage } from "@/lib/homepage";
+import { readDemo } from "@/lib/homepage";
+import { readHomepage } from "@/lib/homepage-response";
 import { readHomepageGraph } from "@/lib/homepage-graph";
 
 type HomepageSearch = { demo?: 1 };

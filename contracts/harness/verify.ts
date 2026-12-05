@@ -13,9 +13,12 @@ function isTextList(value: JsonValue | undefined): value is string[] {
 }
 
 function readEvidence(value: JsonValue | undefined): HarnessGraphEvidence {
-  if (!isObject(value) || !isTextList(value.files) || !Array.isArray(value.ontologyProjections) ||
-      (value.plannedSourceFiles !== undefined && !isTextList(value.plannedSourceFiles))) {
-    throw new Error("Expected checked Git files, optional planned files, and ontology projection evidence");
+  if (!isObject(value) || !isTextList(value.files) || !Array.isArray(value.ontologyProjections)) {
+    throw new Error("Expected checked Git files and ontology projection evidence");
+  }
+  const plannedSourceFiles = isTextList(value.plannedSourceFiles) ? value.plannedSourceFiles : undefined;
+  if (value.plannedSourceFiles !== undefined && plannedSourceFiles === undefined) {
+    throw new Error("Expected planned Git files to be an array of paths");
   }
   const ontologyProjections = value.ontologyProjections.map((artifact): OntologyProjectionEvidence => {
     if (!isObject(artifact) || typeof artifact.path !== "string" || typeof artifact.ontologyDigest !== "string" ||
@@ -35,7 +38,7 @@ function readEvidence(value: JsonValue | undefined): HarnessGraphEvidence {
     }));
     return { path: artifact.path, ontologyDigest: artifact.ontologyDigest, projections };
   });
-  return { files: value.files, plannedSourceFiles: value.plannedSourceFiles, ontologyProjections };
+  return { files: value.files, plannedSourceFiles, ontologyProjections };
 }
 
 function reject(code: string, message: string, path?: string) {
@@ -50,7 +53,7 @@ try {
   if (result._tag === "Left") {
     reject(result.left.code, result.left.message, result.left.path);
   } else {
-    console.log(JSON.stringify({ graph: result.right.toJson(), diagnostics: result.right.diagnostics }));
+    console.log(JSON.stringify({ graph: result.right.toExportJson(), diagnostics: result.right.diagnostics }));
   }
 } catch (error) {
   reject("invalid-verification-input", error instanceof Error ? error.message : "Invalid graph verification input");

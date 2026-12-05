@@ -2,8 +2,9 @@ import { IconArrowDown, IconArrowUpRight } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import type { VerifiedEntity } from "@contracts/domains/projects/api-components";
 import type {
-  HomepageContent,
   HomepageContentCompatibilityVersion,
+  PublishedPageCopy,
+  PublishedPageCopyCompatibilityVersion,
 } from "../../../../ontology/projects/ogentic-homepage/generated/types.ts";
 import { Container } from "./container";
 import { GradientDivider } from "./gradient-divider";
@@ -11,7 +12,9 @@ import { Heading } from "./heading";
 import { Subheading } from "./subheading";
 import { Button } from "./ui/button";
 
-type HeroContent = VerifiedEntity<HomepageContent, HomepageContentCompatibilityVersion,
+type PublishedHeroContent = VerifiedEntity<PublishedPageCopy, PublishedPageCopyCompatibilityVersion,
+  "6e266d857649046303099d613d6aadc90e6b19d261f3f47f6d73e53c6b31a749">;
+type HeroContent = VerifiedEntity<PublishedHeroContent, HomepageContentCompatibilityVersion,
   "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5">;
 
 export function Hero({ content, unavailable, graph }: {

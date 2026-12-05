@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { after, mock, test } from "node:test";
 import { pathToFileURL } from "node:url";
+import { decodePlatformConfiguration } from "../../../apps/ogentic/web/src/platform/verified-configurations.ts";
 
 const appOrigin = "https://ogentic.test";
 const supabaseOrigin = "https://supabase.test";
@@ -13,6 +14,9 @@ const draftName = "projects/test-project/ontology/draft";
 const graphApi = "/v1/projects/test-project/componentGraph";
 const graphName = "projects/test-project/componentGraph";
 const operationId = "10000000-0000-4000-8000-000000000002";
+const ontologyOperationId = "10000000-0000-4000-8000-000000000005";
+const revisionId = "10000000-0000-4000-8000-000000000006";
+const pullRequestUrl = "https://github.com/test/project/pull/5";
 const activeCommit = "d".repeat(40);
 const platformRevision = createHash("sha256").update(readFileSync(
   new URL("../../../harness/projects/ogentic-homepage/graph.json", import.meta.url),
@@ -24,6 +28,8 @@ const content = {
   cta_label: null,
   cta_url: null,
 };
+const defaultHomepageRows = { content: [{ page_key: "home", ...content }], metrics: [], testimonials: [] };
+let homepageRows = defaultHomepageRows;
 const user = {
   id: "10000000-0000-4000-8000-000000000001",
   aud: "authenticated",
@@ -81,10 +87,16 @@ const fixtureFetch = mock.method(globalThis, "fetch", async (input, init) => {
       assert.equal(request.headers.get("accept-profile"), "public");
       assert.equal(url.searchParams.get("page_key"), "eq.home");
       assert.equal(url.searchParams.get("select"), "page_key,headline,product_summary,audience_summary,cta_label,cta_url,published_at");
-      return Response.json([{ page_key: "home", ...content }]);
+      return Response.json(homepageRows.content);
     }
     case "/rest/v1/homepage_metrics":
+      assert.equal(url.searchParams.get("order"), "measured_on.desc,slug.asc");
+      assert.equal(url.searchParams.get("is_demo"), "eq.false");
+      return Response.json(homepageRows.metrics);
     case "/rest/v1/homepage_testimonials":
+      assert.equal(url.searchParams.get("order"), "display_order.asc,slug.asc");
+      assert.equal(url.searchParams.get("is_demo"), "eq.false");
+      return Response.json(homepageRows.testimonials);
     case "/rest/v1/ogentic_graph_projects":
       return Response.json([]);
     case "/auth/v1/verify": {
@@ -106,6 +118,12 @@ const fixtureFetch = mock.method(globalThis, "fetch", async (input, init) => {
     case "/rest/v1/rpc/ontology_save_draft":
       assert.deepEqual(await request.json(), { p_slug: "test-project", p_files: {}, p_expected_version: 1 });
       return Response.json({ code: "PT409", message: "Fixture stale draft" }, { status: 409 });
+    case "/rest/v1/rpc/ontology_project":
+      assert.deepEqual(await request.json(), { p_slug: "test-project" });
+      return Response.json({ project, role: "editor", draft: { files: {}, version: 2, updated_at: updatedAt }, jobs: [], revisions: [], releases: [] });
+    case "/rest/v1/rpc/ontology_enqueue":
+      assert.deepEqual(await request.json(), { p_slug: "test-project", p_kind: "open_pr", p_expected_version: 2, p_revision_id: revisionId });
+      return Response.json({ ...graphJob, id: ontologyOperationId, kind: "open_pr", revision_id: revisionId });
     case "/rest/v1/rpc/component_graph_project": {
       const { p_slug } = await request.json();
       if (p_slug !== "test-project") return Response.json({ code: "PT404" }, { status: 404 });
@@ -122,8 +140,15 @@ const fixtureFetch = mock.method(globalThis, "fetch", async (input, init) => {
     case "/rest/v1/rpc/component_graph_enqueue":
       assert.deepEqual(await request.json(), { p_slug: "test-project", p_kind: "verify", p_expected_version: 2, p_revision_id: null });
       return Response.json(graphJob);
-    case "/rest/v1/rpc/ontology_get_job":
+    case "/rest/v1/rpc/ontology_get_job": {
+      const { p_slug, p_id } = await request.json();
+      assert.equal(p_slug, "test-project");
+      if (p_id === ontologyOperationId) {
+        return Response.json({ ...graphJob, id: ontologyOperationId, kind: "open_pr", status: "succeeded",
+          revision_id: revisionId, pr_number: 5, pr_url: pullRequestUrl, pr_state: "open" });
+      }
       return Response.json({ code: "PT404" }, { status: 404 });
+    }
     case "/rest/v1/rpc/component_graph_get_job":
       assert.deepEqual(await request.json(), { p_slug: "test-project", p_id: operationId });
       return Response.json({ ...graphJob, status: "failed", report: {
@@ -144,6 +169,24 @@ const { default: app } = await import(serverEntry
 function call(path, init) {
   return app.fetch(new Request(new URL(path, appOrigin), init));
 }
+
+test("rejects platform configurations the active runtime cannot serve", () => {
+  assert.throws(() => decodePlatformConfiguration("homepage-page-config-v1", {
+    label: "Homepage", page: "pages/other",
+  }), /requires resource pages\/home/);
+  assert.throws(() => decodePlatformConfiguration("homepage-reader-config-v1", {
+    label: "Reader", pageKey: "other", dataApiId: "homepage-data-api", readTimeoutMs: 1000,
+  }), /requires page key home/);
+
+  const editorApi = { label: "Editor", database: "platform-postgres", auth: "project-auth", worker: "ontology-worker" };
+  assert.deepEqual(decodePlatformConfiguration("ontology-api-config-v1", editorApi), editorApi);
+  assert.throws(() => decodePlatformConfiguration("ontology-api-config-v1", {
+    ...editorApi, database: "homepage-data-api",
+  }), /requires database platform-postgres/);
+  assert.throws(() => decodePlatformConfiguration("component-graph-api-config-v1", {
+    ...editorApi, verifier: "ontology-worker",
+  }), /requires component-graph-verifier/);
+});
 
 test("renders the published homepage and returns a named Page resource", async () => {
   const page = await call("/");
@@ -172,6 +215,63 @@ test("returns AIP UNAVAILABLE when the homepage provider is unavailable", async 
   assert.equal(error.status, "UNAVAILABLE");
   assert.equal(error.message, "Homepage data is temporarily unavailable.");
   assert.equal(error.details[0].reason, "HOMEPAGE_PROVIDER_UNAVAILABLE");
+});
+
+test("keeps homepage storage fields off the Page wire and preserves testimonial order and duplicates", async () => {
+  const repeated = { quote: "A repeated story", attribution: "Fixture team" };
+  const testimonials = [repeated, { quote: "A second story", attribution: "Another fixture team" }, repeated];
+  homepageRows = {
+    content: [{ ...defaultHomepageRows.content[0], published_at: "2026-12-04T00:00:00Z", cta_label: "Read more", cta_url: "#customers" }],
+    metrics: [{ customer_count: 12, measured_on: "2026-12-04" }],
+    testimonials,
+  };
+  try {
+    const response = await call("/v1/pages/home");
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      name: "pages/home",
+      content: {
+        headline: content.headline, productSummary: content.product_summary, audienceSummary: content.audience_summary,
+        ctaLabel: "Read more", ctaUrl: "#customers",
+      },
+      metric: { customerCount: 12, measuredOn: "2026-12-04" },
+      testimonials,
+    });
+  } finally {
+    homepageRows = defaultHomepageRows;
+  }
+});
+
+test("renders published stories while homepage copy is awaiting publication", async () => {
+  homepageRows = {
+    content: [], metrics: [{ customer_count: 12, measured_on: "2026-12-04" }],
+    testimonials: [{ quote: "A published story", attribution: "Fixture team" }],
+  };
+  try {
+    assert.equal((await call("/v1/pages/home")).status, 404);
+    const response = await call("/");
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /The homepage is awaiting publication/);
+    assert.match(html, /A published story/);
+    assert.match(html, /dateTime="2026-12-04"/i);
+  } finally {
+    homepageRows = defaultHomepageRows;
+  }
+});
+
+test("reports invalid PostgREST homepage rows as a controlled AIP error", async () => {
+  homepageRows = {
+    ...defaultHomepageRows,
+    content: [{ ...defaultHomepageRows.content[0], cta_label: "Read more" }],
+  };
+  try {
+    const response = await call("/v1/pages/home");
+    assert.equal(response.status, 500);
+    assert.equal((await response.json()).error.details[0].reason, "INVALID_HOMEPAGE_RESPONSE");
+  } finally {
+    homepageRows = defaultHomepageRows;
+  }
 });
 
 test("retired HTTP routes are absent after the cutover", async () => {
@@ -251,6 +351,35 @@ test("sets a private session cookie and enforces AIP ontology draft write contra
   assert.equal(conflict.status, 409);
   assert.equal(conflict.headers.get("cache-control"), "private, no-store");
   assert.equal((await conflict.json()).error.status, "ABORTED");
+});
+
+test("reads the ontology editor draft and opens a pull request for a project-scoped revision", async () => {
+  const headers = await signedInHeaders();
+  const read = await call(ontologyApi, { headers });
+  assert.equal(read.status, 200);
+  const { name, draft } = await read.json();
+  assert.equal(name, "projects/test-project/ontology");
+  assert.deepEqual(draft, { name: draftName, etag: '"2"', version: 2, updated_at: updatedAt, files: {} });
+
+  const open = (revision) => call(`${ontologyApi}:openPullRequest`, {
+    method: "POST", headers, body: JSON.stringify({ etag: '"2"', revision }),
+  });
+  const foreignRevision = await open(`projects/other/ontology/revisions/${revisionId}`);
+  assert.equal(foreignRevision.status, 400);
+  assert.equal((await foreignRevision.json()).error.details[0].reason, "VERIFIED_REVISION_REQUIRED");
+
+  const queued = await open(`${name}/revisions/${revisionId}`);
+  assert.equal(queued.status, 200);
+  const operation = await queued.json();
+  assert.equal(operation.name, `projects/test-project/operations/${ontologyOperationId}`);
+  assert.equal(operation.done, false);
+  const result = await call(`/v1/${operation.name}`, { headers });
+  assert.equal(result.status, 200);
+  const completed = await result.json();
+  assert.equal(completed.done, true);
+  assert.deepEqual(completed.response, {
+    "@type": "type.googleapis.com/ogentic.api.v1.ProjectOperationResult", revisionId, pullRequestUrl,
+  });
 });
 
 test("saves a component graph draft and reads an operation after validation", async () => {

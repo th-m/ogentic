@@ -1,5 +1,5 @@
 {
-  "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+  "ontologyDigest": "9a2caf6579e0f9a0583ea2a3b7105979315841f778ab182d307076753c481d72",
   "projections": {
     "https://ogentic.com/ontology/homepage/HomepageContent": {
       "compatibilityVersion": "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5",
@@ -54,6 +54,45 @@
         "type": "object"
       }
     },
+    "https://ogentic.com/ontology/homepage/HomepageDataReaderConfiguration": {
+      "compatibilityVersion": "061ef52123ff07d845074bc465c98bf8525451739851edb201859d98f77b40c1",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "dataApiId": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "label": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "pageKey": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "readTimeoutMs": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "dataApiId",
+          "pageKey",
+          "readTimeoutMs"
+        ],
+        "type": "object"
+      }
+    },
     "https://ogentic.com/ontology/homepage/HomepageMetric": {
       "compatibilityVersion": "4e4ee914f856a3e1d5580b7bf393b8027c6d55a8ffca8d8810fa52dc57db1651",
       "projectionId": "domain-json-v1",
@@ -78,6 +117,160 @@
         "type": "object"
       }
     },
+    "https://ogentic.com/ontology/homepage/HomepagePageConfiguration": {
+      "compatibilityVersion": "94083c54161e966425f3a3d573d116d36e45004d0e7b2fbf3926c97ee1d30976",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "label": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "page": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "page"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/HomepageReadResult": {
+      "compatibilityVersion": "d0bddf2342342b2a69796737aff70aa3a459ba09481e35ff30c1217818cd9f8b",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$defs": {
+          "HomepageTestimonial": {
+            "additionalProperties": false,
+            "dependentRequired": {},
+            "properties": {
+              "attribution": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "quote": {
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote",
+              "attribution"
+            ],
+            "type": "object"
+          },
+          "HomepageTestimonialEntry": {
+            "additionalProperties": false,
+            "dependentRequired": {},
+            "properties": {
+              "position": {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              },
+              "testimonial": {
+                "$ref": "#/$defs/HomepageTestimonial"
+              }
+            },
+            "required": [
+              "position",
+              "testimonial"
+            ],
+            "type": "object"
+          },
+          "PublishedPageCopy": {
+            "additionalProperties": false,
+            "dependentRequired": {
+              "ctaLabel": [
+                "ctaUrl"
+              ],
+              "ctaUrl": [
+                "ctaLabel"
+              ]
+            },
+            "properties": {
+              "audienceSummary": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "ctaLabel": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "ctaUrl": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "headline": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "productSummary": {
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "headline",
+              "productSummary",
+              "audienceSummary"
+            ],
+            "type": "object"
+          },
+          "PublishedPageMetric": {
+            "additionalProperties": false,
+            "dependentRequired": {},
+            "properties": {
+              "customerCount": {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              },
+              "measuredOn": {
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "customerCount",
+              "measuredOn"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "content": {
+            "$ref": "#/$defs/PublishedPageCopy"
+          },
+          "metric": {
+            "$ref": "#/$defs/PublishedPageMetric"
+          },
+          "testimonials": {
+            "items": {
+              "$ref": "#/$defs/HomepageTestimonialEntry"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
     "https://ogentic.com/ontology/homepage/HomepageTestimonial": {
       "compatibilityVersion": "c7341df42906d4fd49652dba9d01cad0bb7318e4c0cf41629040bdeec4423725",
       "projectionId": "domain-json-v1",
@@ -98,6 +291,51 @@
         "required": [
           "quote",
           "attribution"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/HomepageTestimonialEntry": {
+      "compatibilityVersion": "e25e046aed43b08becab3e4d57cfce852307cba398c71e0d082c4a67d2083e96",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$defs": {
+          "HomepageTestimonial": {
+            "additionalProperties": false,
+            "dependentRequired": {},
+            "properties": {
+              "attribution": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "quote": {
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote",
+              "attribution"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "position": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "testimonial": {
+            "$ref": "#/$defs/HomepageTestimonial"
+          }
+        },
+        "required": [
+          "position",
+          "testimonial"
         ],
         "type": "object"
       }
@@ -204,6 +442,208 @@
           "source_key",
           "path",
           "commit_sha"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedPage": {
+      "compatibilityVersion": "a7eeb2cca9b55a740e2affd31bd5cb15251e5915c5d1c3990e149f4ee6ca4941",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$defs": {
+          "HomepageTestimonial": {
+            "additionalProperties": false,
+            "dependentRequired": {},
+            "properties": {
+              "attribution": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "quote": {
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "quote",
+              "attribution"
+            ],
+            "type": "object"
+          },
+          "HomepageTestimonialEntry": {
+            "additionalProperties": false,
+            "dependentRequired": {},
+            "properties": {
+              "position": {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              },
+              "testimonial": {
+                "$ref": "#/$defs/HomepageTestimonial"
+              }
+            },
+            "required": [
+              "position",
+              "testimonial"
+            ],
+            "type": "object"
+          },
+          "PublishedPageCopy": {
+            "additionalProperties": false,
+            "dependentRequired": {
+              "ctaLabel": [
+                "ctaUrl"
+              ],
+              "ctaUrl": [
+                "ctaLabel"
+              ]
+            },
+            "properties": {
+              "audienceSummary": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "ctaLabel": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "ctaUrl": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "headline": {
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "productSummary": {
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "headline",
+              "productSummary",
+              "audienceSummary"
+            ],
+            "type": "object"
+          },
+          "PublishedPageMetric": {
+            "additionalProperties": false,
+            "dependentRequired": {},
+            "properties": {
+              "customerCount": {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              },
+              "measuredOn": {
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "customerCount",
+              "measuredOn"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "content": {
+            "$ref": "#/$defs/PublishedPageCopy"
+          },
+          "metric": {
+            "$ref": "#/$defs/PublishedPageMetric"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "testimonials": {
+            "items": {
+              "$ref": "#/$defs/HomepageTestimonialEntry"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "name",
+          "content"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedPageCopy": {
+      "compatibilityVersion": "6e266d857649046303099d613d6aadc90e6b19d261f3f47f6d73e53c6b31a749",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {
+          "ctaLabel": [
+            "ctaUrl"
+          ],
+          "ctaUrl": [
+            "ctaLabel"
+          ]
+        },
+        "properties": {
+          "audienceSummary": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "ctaLabel": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "ctaUrl": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "headline": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "productSummary": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "productSummary",
+          "audienceSummary"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedPageMetric": {
+      "compatibilityVersion": "1f3bbd8bef1906de6d8307842997a0038a151faee2e0fa138458f0fd2df4b641",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "customerCount": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "measuredOn": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customerCount",
+          "measuredOn"
         ],
         "type": "object"
       }
