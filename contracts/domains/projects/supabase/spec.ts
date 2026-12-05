@@ -7,6 +7,14 @@ export type SupabaseProject = Identity & { kind: "supabase-project" };
 export type SupabaseTable = ProjectResource & { kind: "supabase-table"; schema: string };
 export type TableOperation = "select" | "insert" | "update" | "delete";
 
+export const postgrestResponseProfile = {
+  profile: "supabase-postgrest-v1",
+  rows: { statuses: [200, 206], mediaType: "application/json", schema: "array-of-bound-row-schema", responseHeaders: ["Content-Range"] },
+  singleRow: { statuses: [200], mediaType: "application/vnd.pgrst.object+json", schema: "bound-row-schema" },
+  writeWithoutRepresentation: { statuses: [201, 204], body: "none", responseHeaders: ["Location", "Preference-Applied"] },
+  failure: { mediaType: "application/json", schema: "PostgrestError" },
+} as const;
+
 export type PostgrestApi = ProjectResource & {
   kind: "postgrest";
   tables?: readonly { tableId: string; operations: readonly TableOperation[] }[];

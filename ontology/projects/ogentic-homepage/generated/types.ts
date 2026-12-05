@@ -30,6 +30,19 @@ function ontologyString(value: unknown, path: string): string {
   return value;
 }
 
+function ontologyNumber(value: unknown, path: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return ontologyInvalid(path, "a finite number");
+  return value;
+}
+
+function ontologyInteger(value: unknown, path: string): number {
+  const number = ontologyNumber(value, path);
+  if (!Number.isInteger(number) || number < -2147483648 || number > 2147483647) {
+    return ontologyInvalid(path, "a signed 32-bit integer");
+  }
+  return number;
+}
+
 function ontologyNonblank(value: unknown, path: string): string {
   const content = ontologyString(value, path);
   if (!/[^\p{White_Space}]/u.test(content)) return ontologyInvalid(path, "a nonblank string");
@@ -103,6 +116,112 @@ export function decodeHomepageContent(input: unknown, path = "HomepageContent"):
   if ((value["ctaLabel"] === undefined) !== (value["ctaUrl"] === undefined)) {
     return ontologyInvalid(path, "ctaLabel and ctaUrl together");
   }
+  return value;
+}
+
+export type HomepageMetric = {
+  "customer_count": number;
+  "measured_on"?: string;
+};
+
+export const homepageMetricCompatibilityVersion = "4e4ee914f856a3e1d5580b7bf393b8027c6d55a8ffca8d8810fa52dc57db1651" as const;
+export type HomepageMetricCompatibilityVersion = typeof homepageMetricCompatibilityVersion;
+
+export function decodeHomepageMetric(input: unknown, path = "HomepageMetric"): HomepageMetric {
+  const record = ontologyRecord(input, path, ["customer_count", "measured_on"]);
+  const value: HomepageMetric = {
+    ["customer_count"]: ontologyInteger(ontologyGet(record, "customer_count"), `${path}.customer_count`),
+  };
+  if (ontologyHas(record, "measured_on")) value["measured_on"] = ontologyNonblank(record["measured_on"], `${path}.measured_on`);
+  return value;
+}
+
+export type HomepageTestimonial = {
+  "quote": string;
+  "attribution": string;
+};
+
+export const homepageTestimonialCompatibilityVersion = "c7341df42906d4fd49652dba9d01cad0bb7318e4c0cf41629040bdeec4423725" as const;
+export type HomepageTestimonialCompatibilityVersion = typeof homepageTestimonialCompatibilityVersion;
+
+export function decodeHomepageTestimonial(input: unknown, path = "HomepageTestimonial"): HomepageTestimonial {
+  const record = ontologyRecord(input, path, ["quote", "attribution"]);
+  const value: HomepageTestimonial = {
+    ["quote"]: ontologyNonblank(ontologyGet(record, "quote"), `${path}.quote`),
+    ["attribution"]: ontologyNonblank(ontologyGet(record, "attribution"), `${path}.attribution`),
+  };
+  return value;
+}
+
+export type PublishedGraphNode = {
+  "node_key": string;
+  "kind": string;
+  "name": string;
+  "summary": string;
+};
+
+export const publishedGraphNodeCompatibilityVersion = "b8922c3cbe5c8af93178e8fe5b87c0c26d6ffb26b62587c8388d8176f1a19109" as const;
+export type PublishedGraphNodeCompatibilityVersion = typeof publishedGraphNodeCompatibilityVersion;
+
+export function decodePublishedGraphNode(input: unknown, path = "PublishedGraphNode"): PublishedGraphNode {
+  const record = ontologyRecord(input, path, ["node_key", "kind", "name", "summary"]);
+  const value: PublishedGraphNode = {
+    ["node_key"]: ontologyNonblank(ontologyGet(record, "node_key"), `${path}.node_key`),
+    ["kind"]: ontologyNonblank(ontologyGet(record, "kind"), `${path}.kind`),
+    ["name"]: ontologyNonblank(ontologyGet(record, "name"), `${path}.name`),
+    ["summary"]: ontologyNonblank(ontologyGet(record, "summary"), `${path}.summary`),
+  };
+  return value;
+}
+
+export type PublishedGraphProject = {
+  "slug": string;
+};
+
+export const publishedGraphProjectCompatibilityVersion = "8364ab957caaa2e262013eddd686c22076c73a5614615e2aa820fadb96ab7302" as const;
+export type PublishedGraphProjectCompatibilityVersion = typeof publishedGraphProjectCompatibilityVersion;
+
+export function decodePublishedGraphProject(input: unknown, path = "PublishedGraphProject"): PublishedGraphProject {
+  const record = ontologyRecord(input, path, ["slug"]);
+  const value: PublishedGraphProject = {
+    ["slug"]: ontologyNonblank(ontologyGet(record, "slug"), `${path}.slug`),
+  };
+  return value;
+}
+
+export type PublishedGraphRepository = {
+  "owner": string;
+  "name": string;
+};
+
+export const publishedGraphRepositoryCompatibilityVersion = "03bdc57c99b55f178a33f1e818122134e907c3c5e52b12947ce431d1e8c83a6b" as const;
+export type PublishedGraphRepositoryCompatibilityVersion = typeof publishedGraphRepositoryCompatibilityVersion;
+
+export function decodePublishedGraphRepository(input: unknown, path = "PublishedGraphRepository"): PublishedGraphRepository {
+  const record = ontologyRecord(input, path, ["owner", "name"]);
+  const value: PublishedGraphRepository = {
+    ["owner"]: ontologyNonblank(ontologyGet(record, "owner"), `${path}.owner`),
+    ["name"]: ontologyNonblank(ontologyGet(record, "name"), `${path}.name`),
+  };
+  return value;
+}
+
+export type PublishedGraphSource = {
+  "source_key": string;
+  "path": string;
+  "commit_sha": string;
+};
+
+export const publishedGraphSourceCompatibilityVersion = "b20ff4bd6e18bffe479d53846ddc7b966ffd0a47e0e384fdedadc1d3eb437088" as const;
+export type PublishedGraphSourceCompatibilityVersion = typeof publishedGraphSourceCompatibilityVersion;
+
+export function decodePublishedGraphSource(input: unknown, path = "PublishedGraphSource"): PublishedGraphSource {
+  const record = ontologyRecord(input, path, ["source_key", "path", "commit_sha"]);
+  const value: PublishedGraphSource = {
+    ["source_key"]: ontologyNonblank(ontologyGet(record, "source_key"), `${path}.source_key`),
+    ["path"]: ontologyNonblank(ontologyGet(record, "path"), `${path}.path`),
+    ["commit_sha"]: ontologyNonblank(ontologyGet(record, "commit_sha"), `${path}.commit_sha`),
+  };
   return value;
 }
 

@@ -47,6 +47,23 @@ fn descriptor_annotations_produce_deterministic_artifacts() {
     assert!(first.artifacts["generated/types.rs"].contains("ContactCompatibilityVersion"));
     assert!(first.artifacts["generated/ontology.ttl"].contains("urn:test:Contact"));
     assert!(first.artifacts["generated/shapes.ttl"].contains("urn:test:name"));
+    let schemas: serde_json::Value =
+        serde_json::from_str(&first.artifacts["generated/json-schemas.json"]).unwrap();
+    assert_eq!(schemas["ontologyDigest"], manifest.revision);
+    let contact = &schemas["projections"]["urn:test:Contact"];
+    assert_eq!(
+        contact["compatibilityVersion"],
+        manifest.entities["urn:test:Contact"].compatibility_version
+    );
+    assert_eq!(contact["schema"]["required"], serde_json::json!(["name"]));
+    assert_eq!(
+        contact["schema"]["properties"]["phone"]["$ref"],
+        "#/$defs/Phone"
+    );
+    assert_eq!(
+        contact["schema"]["$defs"]["Phone"]["required"],
+        serde_json::json!(["number"])
+    );
     assert!(
         first
             .artifacts

@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { create, fromBinary, fromJson, toBinary } from "@bufbuild/protobuf";
 import { ValueSchema } from "@bufbuild/protobuf/wkt";
 import { Effect } from "effect";
 import { DataTransferSchema, ProjectGraphSchema } from "../../contracts/generated/ogentic/harness/v1/graph_pb.ts";
-import { compileHarnessGraph, readHarnessGraph } from "../../contracts/harness/graph.ts";
+import { compileHarnessGraph, readHarnessGraph, verifyPublishedHarnessGraph } from "../../contracts/harness/graph.ts";
+import { readPublishedHarnessRelease } from "../../contracts/harness/release.ts";
 
 const example = JSON.parse(readFileSync(new URL("../../apps/ogentic/web/harness-graph.json", import.meta.url)));
 const payload = {
@@ -115,4 +119,176 @@ test("the sender and receiver validate payloads and bind them to a project and f
   rejects(graph.decodeTransfer(forged({ projectId: "other" })), /belongs to project/);
   rejects(graph.decodeTransfer(forged({ schemaId: "homepage-copy-v2" })), /does not match the schema/);
   rejects(graph.decodeTransfer(forged({ payload: fromJson(ValueSchema, {}) })), /Payload does not match/);
+});
+
+function componentGraph() {
+  const graph = structuredClone(example);
+  graph.gitRevision = { repositoryId: "123", commitSha: "a".repeat(40) };
+  graph.revisionId = "graph-one";
+  const types = {
+    frontend: { id: "page", layer: "COMPONENT_LAYER_FRONTEND", rendererId: "page", slots: [{ id: "main", maxChildren: 2 }] },
+    backend: { id: "reader", layer: "COMPONENT_LAYER_BACKEND" },
+    database: { id: "database", layer: "COMPONENT_LAYER_DATABASE" },
+    infrastructure: { id: "host", layer: "COMPONENT_LAYER_INFRASTRUCTURE" },
+  };
+  graph.componentTypes = Object.values(types).map((type) => ({
+    ...type, version: "v1", name: type.id, sourceFile: { path: `definitions/${type.id}.ts` },
+  }));
+  for (const node of graph.nodes) {
+    const type = Object.entries(types).find(([key]) => node[key])?.[1];
+    if (!type) continue;
+    node.componentType = { id: type.id, version: "v1" };
+    node.sourceFile = { path: `app/${node.id}.ts` };
+  }
+  graph.tables = [{ id: "homepage-table", databaseNodeId: "content-db", schema: "public", name: "homepage_content", rowSchemaId: "homepage-copy-v1" }];
+  graph.nodes.find(({ id }) => id === "data-reader").tableUses = [{ tableId: "homepage-table", operations: ["TABLE_OPERATION_SELECT"] }];
+  graph.uiRoutes = [{ id: "home", path: "/", rootNodeId: "homepage" }];
+  const contract = { contractId: "page-host", contractVersion: "v1", protocol: "placement-v1" };
+  graph.nodes.find(({ id }) => id === "homepage").capabilities = [{ ...contract, id: "host-required", direction: "CAPABILITY_DIRECTION_REQUIRE" }];
+  graph.nodes.find(({ id }) => id === "hosting").capabilities = [{ ...contract, id: "host-offered", direction: "CAPABILITY_DIRECTION_OFFER" }];
+  graph.relationships.push({
+    id: "homepage-host", sourceId: "homepage", targetId: "hosting",
+    bindsCapability: { requirementId: "host-required", offerId: "host-offered", environmentId: "preview" },
+  });
+  const evidence = {
+    files: [...graph.nodes, ...graph.componentTypes].flatMap((entry) => entry.sourceFile ? [entry.sourceFile.path] : []),
+    ontologyProjections: [],
+  };
+  return { graph, evidence };
+}
+
+test("the published compiler verifies repository files and scopes transfers to the exact graph revision", () => {
+  const { graph, evidence } = componentGraph();
+  graph.nodes.push({ id: "production", name: "Production", environment: { stage: "STAGE_PRODUCTION" } });
+  graph.relationships.push({ id: "ogentic-production", sourceId: "ogentic", targetId: "production", contains: {} });
+  const compiled = run(verifyPublishedHarnessGraph(graph, evidence));
+  assert.deepEqual(compiled.toJson().gitRevision, graph.gitRevision);
+  assert.deepEqual(run(compiled.eligibleOffers("homepage", "host-required", "preview")), [{ nodeId: "hosting", offerId: "host-offered" }]);
+  const wire = run(compiled.encodeTransfer("reader-to-homepage", payload, "preview"));
+  const transfer = fromBinary(DataTransferSchema, wire);
+  assert.equal(transfer.graphRevisionId, "graph-one");
+  assert.equal(transfer.environmentId, "preview");
+  assert.deepEqual(run(readHarnessGraph(compiled.toBinary()).pipe(Effect.flatMap((decoded) => decoded.decodeTransfer(wire, "preview")))).payload, payload);
+  rejects(compiled.decodeTransfer(toBinary(DataTransferSchema, { ...transfer, environmentId: "production" }), "preview"), /different deployment environment/);
+  rejects(compiled.encodeTransfer("reader-to-homepage", payload, "production"), /not deployed/);
+  rejects(compiled.encodeTransfer("reader-to-homepage", payload), /requires a known deployment environment/);
+
+  const newer = run(verifyPublishedHarnessGraph({ ...graph, revisionId: "graph-two" }, evidence));
+  rejects(newer.decodeTransfer(wire, "preview"), /different graph revision/);
+
+  const { revisionId: _revisionId, ...unpinnedGraph } = graph;
+  const readyToPersist = run(verifyPublishedHarnessGraph(unpinnedGraph, evidence));
+  rejects(readyToPersist.encodeTransfer("reader-to-homepage", payload), /requires a persisted graph revision ID/);
+  const exportBytes = JSON.stringify(unpinnedGraph);
+  const digest = createHash("sha256").update(exportBytes).digest("hex");
+  const released = run(readPublishedHarnessRelease(exportBytes, digest, evidence));
+  const releasedTransfer = fromBinary(DataTransferSchema, run(released.encodeTransfer("reader-to-homepage", payload, "preview")));
+  assert.equal(releasedTransfer.graphRevisionId, digest);
+  rejects(readPublishedHarnessRelease(`${exportBytes}\n`, digest, evidence), /do not match the published digest/);
+
+  const missing = "app/homepage.ts";
+  evidence.files = evidence.files.filter((file) => file !== missing);
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /was not verified at the pinned commit/);
+  const planned = run(verifyPublishedHarnessGraph(graph, { ...evidence, plannedSourceFiles: [missing] }));
+  assert.equal(planned.diagnostics[0].code, "planned-source");
+  assert.equal(planned.diagnostics[0].path, "nodes.homepage.sourceFile");
+  graph.nodes.find(({ id }) => id === "homepage").sourceFile.path = "../outside.ts";
+  rejects(compileHarnessGraph(graph), /Invalid Git source path/);
+});
+
+test("capability and table bindings check scope, protocol, and ownership", () => {
+  const { graph, evidence } = componentGraph();
+  const reader = graph.nodes.find(({ id }) => id === "data-reader");
+  reader.tableUses[0].operations = ["TABLE_OPERATION_MANAGE"];
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /Only the owning database node/);
+  reader.tableUses[0].operations = ["TABLE_OPERATION_SELECT"];
+
+  const host = graph.nodes.find(({ id }) => id === "hosting");
+  host.capabilities[0].protocol = "different-v1";
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /incompatible capability, protocol, port schema, or environment/);
+  host.capabilities[0].protocol = "placement-v1";
+  host.capabilities[0].httpProfile = "HTTP_PROFILE_AIP_REST";
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /HTTP profile incompatible with its protocol/);
+  delete host.capabilities[0].httpProfile;
+
+  const binding = graph.relationships.pop();
+  run(compileHarnessGraph(graph));
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /lacks a binding/);
+  graph.relationships.push(binding);
+  graph.relationships = graph.relationships.filter(({ id }) => id !== "website-preview");
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /incompatible capability, protocol, port schema, or environment/);
+});
+
+test("verified ontology schemas check format and source digest without accepting hand-authored drift", () => {
+  const { graph, evidence } = componentGraph();
+  const schema = graph.dataSchemas.find(({ id }) => id === "homepage-copy-v1");
+  schema.jsonSchema.properties.published_at = { type: "string", format: "date-time" };
+  const entityIri = "urn:ogentic:homepage";
+  const artifactPath = "ontology/projects/ogentic-homepage/generated/json-schemas.json";
+  const projectionId = "domain-json-v1";
+  const compatibilityVersion = "2".repeat(64);
+  const ontologyDigest = "3".repeat(64);
+  schema.ontologyProjection = { entityIri, artifactPath, projectionId, compatibilityVersion, ontologyDigest };
+  evidence.ontologyProjections.push({
+    path: artifactPath, ontologyDigest,
+    projections: { [entityIri]: { projectionId, compatibilityVersion, schema: structuredClone(schema.jsonSchema) } },
+  });
+  const compiled = run(verifyPublishedHarnessGraph(graph, evidence));
+  run(compiled.encodeTransfer("reader-to-homepage", { ...payload, published_at: "2024-02-29T01:10:00.123456+14:00" }, "preview"));
+  rejects(compiled.encodeTransfer("reader-to-homepage", { ...payload, published_at: "2023-02-29T01:10:00Z" }, "preview"), /Payload does not match/);
+  rejects(compiled.encodeTransfer("reader-to-homepage", { ...payload, published_at: "2024-02-29T01:10:00+14:01" }, "preview"), /Payload does not match/);
+
+  schema.jsonSchema.properties.published_at.type = "number";
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /differs from its verified ontology projection/);
+  schema.ontologyProjection.ontologyDigest = "4".repeat(64);
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /unavailable at the pinned revision/);
+});
+
+test("UI placement, routes, and actions resolve versioned renderer and operation contracts", () => {
+  const { graph, evidence } = componentGraph();
+  const home = graph.nodes.find(({ id }) => id === "homepage");
+  const type = graph.componentTypes.find(({ id }) => id === "page");
+  graph.uiRoutes.push({ id: "layout", path: "/projects", rootNodeId: home.id });
+  graph.uiRoutes.push({ id: "index", path: "/projects/", rootNodeId: home.id });
+  graph.uiRoutes.push({ id: "root", path: "__root__", rootNodeId: home.id });
+  graph.uiRoutes.push({ id: "project-ontology", path: "/projects/$projectSlug/ontology", rootNodeId: home.id });
+  const child = { id: "ui-child", name: "UI child", frontend: home.frontend, componentType: home.componentType, sourceFile: { path: "app/projects.$projectSlug.tsx" } };
+  graph.nodes.push(child);
+  evidence.files.push(child.sourceFile.path);
+  graph.relationships.push({ id: "website-ui-child", sourceId: "website", targetId: child.id, contains: {} });
+  graph.uiPlacements = [{ parentNodeId: home.id, slotId: "main", childNodeId: child.id, position: 0 }];
+
+  type.actions = [{ id: "get-page", operationContractId: "get-page", operationContractVersion: "v1" }];
+  const binding = { actionId: "get-page", targetNodeId: "data-reader", operationId: "get-page" };
+  home.actionBindings = [binding];
+  child.actionBindings = [binding];
+  graph.nodes.find(({ id }) => id === "data-reader").capabilities = [{
+    id: "get-page", direction: "CAPABILITY_DIRECTION_OFFER", contractId: "get-page", contractVersion: "v1",
+    protocol: "aip-rest-v1", operationId: "get-page",
+  }];
+  assert.equal(run(verifyPublishedHarnessGraph(graph, evidence)).toJson().uiPlacements[0].childNodeId, child.id);
+
+  binding.operationId = "unrelated";
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /requires a compatible backend operation/);
+  binding.operationId = "get-page";
+  graph.uiPlacements.push({ parentNodeId: child.id, slotId: "main", childNodeId: home.id, position: 0 });
+  rejects(verifyPublishedHarnessGraph(graph, evidence), /UI placement cycle/);
+});
+
+test("the worker verification entry point emits the normalized graph with structured evidence diagnostics", () => {
+  const { graph, evidence } = componentGraph();
+  const verifier = fileURLToPath(new URL("../../contracts/harness/verify.ts", import.meta.url));
+  const verify = () => spawnSync(process.execPath, [verifier], {
+    input: JSON.stringify({ graph, evidence }), encoding: "utf8",
+  });
+  const approved = verify();
+  assert.equal(approved.status, 0, approved.stderr);
+  assert.deepEqual(JSON.parse(approved.stdout).graph.gitRevision, graph.gitRevision);
+
+  evidence.files = [];
+  const rejected = verify();
+  assert.equal(rejected.status, 1);
+  assert.deepEqual(JSON.parse(rejected.stdout).errors.map(({ severity, code }) => ({ severity, code })), [
+    { severity: "error", code: "unverified-source" },
+  ]);
 });

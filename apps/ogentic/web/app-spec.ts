@@ -16,7 +16,7 @@ const tables = Object.values(homepageTables);
 const homepageContentIri = "https://ogentic.com/ontology/homepage/HomepageContent";
 const projectsOntologyIri = "https://ogentic.com/ontology/projects";
 const projectsOntologyDatabase = "apps/ogentic/web/src/server/project-ontology.server.ts";
-const projectsOntologyApi = "apps/ogentic/web/src/routes/api.projects.$projectSlug.ontology.ts";
+const projectsOntologyApi = "apps/ogentic/web/src/server/project-api.server.ts";
 const projectsOntologyEditor = "features/projects/edit-ontology/ontology-editor.tsx";
 
 export const appSpec = {
@@ -37,6 +37,7 @@ export const appSpec = {
     { entityIri: `${projectsOntologyIri}/VerifiedOntologyRevision`, layer: "database", module: projectsOntologyDatabase },
     { entityIri: `${projectsOntologyIri}/VerifiedOntologyRevision`, layer: "api", module: projectsOntologyApi },
     { entityIri: `${projectsOntologyIri}/VerifiedOntologyRevision`, layer: "ui", module: "features/projects/edit-ontology/history.tsx" },
+    { entityIri: `${projectsOntologyIri}/ComponentConfiguration`, layer: "ui", module: "apps/ogentic/web/src/platform/components.ts" },
   ],
   resources: [
     { id: projectId, kind: "supabase-project", name: "Ogentic Homepage Supabase" },

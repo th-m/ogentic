@@ -58,3 +58,41 @@ message HomepageContent {
     format: TIMESTAMP
   }];
 }
+
+message HomepageMetric {
+  option (ogentic.ontology.v1.entity) = { iri: "https://ogentic.com/ontology/homepage/HomepageMetric" kind: VALUE };
+  optional int32 customer_count = 1 [json_name = "customer_count", (ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/customerCount" required: true }];
+  optional string measured_on = 2 [json_name = "measured_on", (ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/measuredOn" nonblank: true }];
+}
+
+message HomepageTestimonial {
+  option (ogentic.ontology.v1.entity) = { iri: "https://ogentic.com/ontology/homepage/HomepageTestimonial" kind: VALUE };
+  optional string quote = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/quote" required: true nonblank: true }];
+  optional string attribution = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/attribution" required: true nonblank: true }];
+}
+
+message PublishedGraphProject {
+  option (ogentic.ontology.v1.entity) = { iri: "https://ogentic.com/ontology/homepage/PublishedGraphProject" kind: VALUE };
+  optional string slug = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphSlug" required: true nonblank: true }];
+}
+
+message PublishedGraphRepository {
+  option (ogentic.ontology.v1.entity) = { iri: "https://ogentic.com/ontology/homepage/PublishedGraphRepository" kind: VALUE };
+  optional string owner = 1 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphRepositoryOwner" required: true nonblank: true }];
+  optional string name = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphRepositoryName" required: true nonblank: true }];
+}
+
+message PublishedGraphNode {
+  option (ogentic.ontology.v1.entity) = { iri: "https://ogentic.com/ontology/homepage/PublishedGraphNode" kind: VALUE };
+  optional string node_key = 1 [json_name = "node_key", (ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphNodeKey" required: true nonblank: true }];
+  optional string kind = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphNodeKind" required: true nonblank: true }];
+  optional string name = 3 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphNodeName" required: true nonblank: true }];
+  optional string summary = 4 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphNodeSummary" required: true nonblank: true }];
+}
+
+message PublishedGraphSource {
+  option (ogentic.ontology.v1.entity) = { iri: "https://ogentic.com/ontology/homepage/PublishedGraphSource" kind: VALUE };
+  optional string source_key = 1 [json_name = "source_key", (ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphSourceKey" required: true nonblank: true }];
+  optional string path = 2 [(ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphSourcePath" required: true nonblank: true }];
+  optional string commit_sha = 3 [json_name = "commit_sha", (ogentic.ontology.v1.property) = { iri: "https://ogentic.com/ontology/homepage/graphSourceCommit" required: true nonblank: true }];
+}

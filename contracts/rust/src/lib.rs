@@ -32,3 +32,25 @@ pub fn decode_data_transfer(bytes: &[u8]) -> Result<DataTransfer, Box<dyn Error 
     validate_wire("ogentic.harness.v1.DataTransfer", bytes)?;
     Ok(DataTransfer::decode(bytes)?)
 }
+
+/// Decode a field-validated transfer for an already verified graph revision.
+pub fn decode_scoped_data_transfer(
+    bytes: &[u8],
+    project_id: &str,
+    graph_revision_id: &str,
+    environment_id: &str,
+) -> Result<DataTransfer, Box<dyn Error + Send + Sync>> {
+    let transfer = decode_data_transfer(bytes)?;
+    if transfer.project_id != project_id {
+        return Err("transfer belongs to a different project".into());
+    }
+    if graph_revision_id.is_empty()
+        || transfer.graph_revision_id.as_deref() != Some(graph_revision_id)
+    {
+        return Err("transfer belongs to a different graph revision".into());
+    }
+    if environment_id.is_empty() || transfer.environment_id.as_deref() != Some(environment_id) {
+        return Err("transfer belongs to a different deployment environment".into());
+    }
+    Ok(transfer)
+}

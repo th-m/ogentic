@@ -1,5 +1,7 @@
 use std::{collections::BTreeMap, fmt::Write as _};
 
+use serde_json::{Map, Value, json};
+
 use crate::{
     VerifiedManifest,
     model::{Entity, Field, FieldType, Model},
@@ -10,7 +12,109 @@ pub(crate) fn generate(model: &Model, manifest: &VerifiedManifest) -> BTreeMap<S
         ("generated/types.ts".into(), typescript(model, manifest)),
         ("generated/types.rs".into(), rust(model, manifest)),
         ("generated/postgres.sql".into(), postgres(model)),
+        (
+            "generated/json-schemas.json".into(),
+            json_schemas(model, manifest),
+        ),
     ])
+}
+
+fn json_schemas(model: &Model, manifest: &VerifiedManifest) -> String {
+    let projections: BTreeMap<_, _> = model
+        .entities
+        .values()
+        .map(|entity| {
+            let mut definitions = Map::new();
+            let mut schema = json_entity(model, entity, &mut definitions);
+            schema["$schema"] = json!("https://json-schema.org/draft/2020-12/schema");
+            if !definitions.is_empty() {
+                schema["$defs"] = Value::Object(definitions);
+            }
+            (
+                &entity.iri,
+                json!({
+                    "compatibilityVersion": manifest.entities[&entity.iri].compatibility_version,
+                    "projectionId": "domain-json-v1",
+                    "schema": schema,
+                }),
+            )
+        })
+        .collect();
+
+    format!(
+        "{}\n",
+        serde_json::to_string_pretty(&json!({
+            "ontologyDigest": manifest.revision,
+            "projections": projections,
+        }))
+        .expect("JSON Schema projections are serializable")
+    )
+}
+
+fn json_entity(model: &Model, entity: &Entity, definitions: &mut Map<String, Value>) -> Value {
+    let mut required = Vec::new();
+    let mut properties = Map::new();
+    for field in &entity.fields {
+        if field.required {
+            required.push(&field.json_name);
+        }
+        let scalar = match resolved_type(model, &field.kind) {
+            FieldType::String if nonblank(model, field) => {
+                json!({"type": "string", "pattern": r"\S"})
+            }
+            FieldType::String => json!({"type": "string"}),
+            FieldType::Boolean => json!({"type": "boolean"}),
+            FieldType::Int32 => {
+                json!({"type": "integer", "minimum": i32::MIN, "maximum": i32::MAX})
+            }
+            FieldType::Double => json!({"type": "number"}),
+            FieldType::Timestamp => json!({"type": "string", "format": "date-time"}),
+            FieldType::Uuid => json!({"type": "string", "format": "uuid"}),
+            FieldType::Enum(iri) => json!({
+                "type": "string",
+                "enum": model.enums[iri].values.iter().map(|value| &value.name).collect::<Vec<_>>(),
+            }),
+            FieldType::Value(iri) => {
+                let value = &model.entities[iri];
+                if !definitions.contains_key(&value.name) {
+                    definitions.insert(value.name.clone(), Value::Null);
+                    let schema = json_entity(model, value, definitions);
+                    definitions.insert(value.name.clone(), schema);
+                }
+                json!({"$ref": format!("#/$defs/{}", value.name)})
+            }
+            FieldType::Reference(_) => unreachable!("references have scalar keys"),
+        };
+        let schema = if field.repeated {
+            json!({"type": "array", "items": scalar, "uniqueItems": true, "minItems": u32::from(field.required)})
+        } else {
+            scalar
+        };
+        properties.insert(field.json_name.clone(), schema);
+    }
+
+    let mut dependencies = BTreeMap::<&str, Vec<&str>>::new();
+    for pair in &entity.pairs {
+        let json_name = |name: &str| {
+            entity
+                .fields
+                .iter()
+                .find(|field| field.name == name)
+                .expect("validated pair")
+                .json_name
+                .as_str()
+        };
+        let (left, right) = (json_name(&pair.left), json_name(&pair.right));
+        dependencies.entry(left).or_default().push(right);
+        dependencies.entry(right).or_default().push(left);
+    }
+    json!({
+        "type": "object",
+        "properties": properties,
+        "required": required,
+        "dependentRequired": dependencies,
+        "additionalProperties": false,
+    })
 }
 
 fn string(value: &str) -> String {

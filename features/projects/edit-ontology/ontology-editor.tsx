@@ -1,7 +1,7 @@
 "use client";
 
 import { useForm, useStore } from "@tanstack/react-form";
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouter } from "@tanstack/react-router";
 import { IconCheck, IconFileCode, IconGitPullRequest, IconPlus } from "@tabler/icons-react";
 import { useRef, useState } from "react";
@@ -39,23 +39,36 @@ function lineOffset(source: string, line: number): number {
   return offset;
 }
 
-export function OntologyEditor({ projectSlug, bindings }: { projectSlug: string; bindings: readonly AppOntologyBinding[] }) {
-  const router = useRouter();
-  const params = { projectSlug };
-  const apiPath = router.buildLocation({ to: "/api/projects/$projectSlug/ontology", params }).pathname;
-  const options = projectOntologyQueryOptions(projectSlug);
-  const { queryKey } = options;
-  const queryClient = useQueryClient();
-  const query = useSuspenseQuery({
-    ...options,
+type OntologyEditorProps = {
+  projectSlug: string;
+  bindings: readonly AppOntologyBinding[];
+  actions: { save: boolean; verify: boolean; openPr: boolean };
+};
+
+export function OntologyEditor(props: OntologyEditorProps) {
+  const query = useQuery({
+    ...projectOntologyQueryOptions(props.projectSlug),
     refetchInterval: (queryState) => {
       const jobs = queryState.state.data?.jobs ?? [];
       if (jobs.some(isPendingJob)) return 2000;
       return jobs.some(hasOpenPullRequest) ? 15000 : false;
     },
   });
-  const overview = query.data;
-  const canEdit = overview.role !== "viewer";
+  if (!query.data) return <p role={query.error ? "alert" : "status"}>{query.error?.message ?? "Loading ontology…"}</p>;
+  return <OntologyEditorContent {...props} overview={query.data} queryError={query.error} isRefreshing={query.isFetching} />;
+}
+
+function OntologyEditorContent({ projectSlug, bindings, actions, overview, queryError, isRefreshing }: OntologyEditorProps & {
+  overview: OntologyOverview;
+  queryError: Error | null;
+  isRefreshing: boolean;
+}) {
+  const router = useRouter();
+  const params = { projectSlug };
+  const { queryKey } = projectOntologyQueryOptions(projectSlug);
+  const queryClient = useQueryClient();
+  const canWrite = overview.role !== "viewer";
+  const canEdit = canWrite && actions.save;
   const [loadedDraft, setLoadedDraft] = useState(overview.draft);
   const [selectedPath, setSelectedPath] = useState(Object.keys(overview.draft.files).sort()[0]);
   const [fileAction, setFileAction] = useState<"add" | "rename" | "definition" | null>(null);
@@ -66,7 +79,8 @@ export function OntologyEditor({ projectSlug, bindings }: { projectSlug: string;
   const invalidate = () => queryClient.invalidateQueries({ queryKey });
   const save = useMutation({
     mutationFn: ({ expectedVersion, ...body }: SaveOntologyDraft & { expectedVersion: number }) =>
-      saveOntologyDraft(apiPath, body, expectedVersion),
+      saveOntologyDraft(projectSlug, body, expectedVersion),
+    retry: false,
     onSuccess: (draft) => {
       setLoadedDraft(draft);
       form.reset({ files: draft.files });
@@ -78,7 +92,8 @@ export function OntologyEditor({ projectSlug, bindings }: { projectSlug: string;
     onError: () => void invalidate(),
   });
   const enqueue = useMutation({
-    mutationFn: (body: EnqueueOntologyJob) => enqueueOntologyJob(apiPath, body),
+    mutationFn: (body: EnqueueOntologyJob) => enqueueOntologyJob(projectSlug, body),
+    retry: false,
     onSuccess: (job) => {
       queryClient.setQueryData<OntologyOverview>(queryKey, (current) => current && ({
         ...current,
@@ -91,6 +106,7 @@ export function OntologyEditor({ projectSlug, bindings }: { projectSlug: string;
   const form = useForm({
     defaultValues: { files: loadedDraft.files },
     onSubmit: ({ value }) => {
+      if (!canEdit) return;
       setSavedNotice(undefined);
       enqueue.reset();
       save.mutate({ expectedVersion: loadedDraft.version, files: value.files });
@@ -110,8 +126,8 @@ export function OntologyEditor({ projectSlug, bindings }: { projectSlug: string;
   const report = verificationJob ? verificationJob.report : revision?.report;
   const changedEntities = new Set(report?.changes?.map((change) => change.entityIri));
   const ontologyIri = report?.manifest?.ontologyIri ?? overview.revisions[0]?.report.manifest?.ontologyIri;
-  const ready = canEdit && activeVersion > 0 && !busy && !dirty && !stale;
-  const feedback = save.error ?? enqueue.error ?? query.error;
+  const ready = canWrite && activeVersion > 0 && !busy && !dirty && !stale;
+  const feedback = save.error ?? enqueue.error ?? queryError;
 
   function updateFiles(next: OntologyFiles) {
     setSavedNotice(undefined);
@@ -168,11 +184,11 @@ export function OntologyEditor({ projectSlug, bindings }: { projectSlug: string;
     });
   }
 
-  if ([save.error, enqueue.error, query.error].some((error) => error instanceof OntologyRequestError && error.status === 401)) {
+  if ([save.error, enqueue.error, queryError].some((error) => error instanceof OntologyRequestError && error.status === 401)) {
     const next = router.buildLocation({ to: "/projects/$projectSlug/ontology", params }).pathname;
     return <p role="alert">Your session expired. <Link className="text-primary underline" to="/projects/sign-in" search={{ next }}>Sign in again</Link></p>;
   }
-  if (query.error instanceof OntologyRequestError && [403, 404].includes(query.error.status)) {
+  if (queryError instanceof OntologyRequestError && [403, 404].includes(queryError.status)) {
     return <p role="alert">This project is no longer available.</p>;
   }
 
@@ -185,18 +201,18 @@ export function OntologyEditor({ projectSlug, bindings }: { projectSlug: string;
           <p className="mt-1 text-sm text-muted-foreground">{overview.project.repository} · {overview.project.base_branch}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" onClick={() => void invalidate()} disabled={query.isFetching}>Refresh</Button>
-          {canEdit && (
-            <>
+          <Button variant="outline" onClick={() => void invalidate()} disabled={isRefreshing}>Refresh</Button>
+          {canWrite && actions.verify && (
               <Button variant="outline" disabled={!ready || !!verificationJob && isPendingJob(verificationJob)}
                 onClick={() => enqueue.mutate({ kind: "verify", expectedVersion: activeVersion })}>
                 <IconCheck aria-hidden="true" /> Verify draft
               </Button>
+          )}
+          {canWrite && actions.openPr && (
               <Button disabled={!ready || needsVerification || !!revisionPR && (isPendingJob(revisionPR) || revisionPR.status === "succeeded")}
                 onClick={() => revision && enqueue.mutate({ kind: "open_pr", expectedVersion: activeVersion, revisionId: revision.id })}>
                 <IconGitPullRequest aria-hidden="true" /> Open pull request
               </Button>
-            </>
           )}
         </div>
       </header>

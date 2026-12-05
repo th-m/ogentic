@@ -1,3 +1,4 @@
+mod component_graph;
 mod github;
 mod workspace;
 
@@ -14,7 +15,7 @@ use tokio::{
     time::{sleep, timeout},
 };
 use uuid::Uuid;
-use workspace::{Workspace, valid_branch, valid_hash};
+use workspace::{GitTreeChange, Workspace, valid_branch, valid_hash};
 
 const JOB_TIMEOUT: Duration = Duration::from_secs(180);
 const RECONCILE_TIMEOUT: Duration = Duration::from_secs(90);
@@ -114,6 +115,7 @@ struct Worker {
     database: PgPool,
     github: Github,
     required_checks: Vec<String>,
+    component_graph_checks: Vec<String>,
 }
 
 impl Worker {
@@ -162,7 +164,7 @@ impl Worker {
     async fn process_job(&self, job: &Job) -> Result<String, Failure> {
         let workspace = Workspace::new(&job.project_slug, &job.source_path)?;
         let repository = Repository::new(&job.repository, job.repository_id, job.installation_id)?;
-        if !valid_branch(&job.base_branch) || job.base_branch.starts_with("ogentic/ontology/") {
+        if !valid_protected_branch(&job.base_branch) {
             return Err(Failure::terminal(
                 "Invalid protected branch for linked repository",
             ));
@@ -270,77 +272,23 @@ impl Worker {
         }
         let previous = workspace.previous_files(&repo, base_tree).await?;
         let changes = workspace.changes(job.files.clone(), report.artifacts, previous)?;
-
-        self.ensure_current(job).await?;
-        let tree = repo.create_tree(base_tree, &changes).await?;
-        if tree.sha == *base_tree {
-            return Err(Failure::terminal(
-                "The verified ontology already matches the protected branch",
-            ));
-        }
-        if let Some(pr) = existing_pr {
-            validate_pr(&pr, repository.id, &branch, &job.base_branch)?;
-            let initial_sha =
-                find_initial_head(&repo, &pr.head.sha, base_sha, &tree.sha, true).await?;
-            return self.store_pr(job, pr, &initial_sha).await;
-        }
-
-        let head_sha = match repo.branch(&branch).await? {
-            Some(sha) => find_initial_head(&repo, &sha, base_sha, &tree.sha, false).await?,
-            None => {
-                ensure_base_current(&repo, &job.base_branch, base_sha).await?;
-                self.ensure_current(job).await?;
-                let commit = repo
-                    .create_commit(
-                        base_sha,
-                        &tree.sha,
-                        &format!(
-                            "Update {} ontology\n\nOgentic-Ontology-Digest: {digest}",
-                            job.project_slug
-                        ),
-                    )
-                    .await?;
-                self.ensure_current(job).await?;
-                match repo.create_branch(&branch, &commit.sha).await {
-                    Ok(reference) if reference.object.sha == commit.sha => commit.sha,
-                    Ok(_) => {
-                        return Err(Failure::terminal(
-                            "GitHub created an unexpected candidate reference",
-                        ));
-                    }
-                    Err(error) if error.may_have_created_resource() => {
-                        match repo.branch(&branch).await? {
-                            Some(sha) => {
-                                find_initial_head(&repo, &sha, base_sha, &tree.sha, false).await?
-                            }
-                            None => return Err(error),
-                        }
-                    }
-                    Err(error) => return Err(error),
-                }
-            }
-        };
-
-        ensure_base_current(&repo, &job.base_branch, base_sha).await?;
-        self.ensure_current(job).await?;
-        let pr = match repo
-            .create_pr(&branch, &job.base_branch, &job.project_slug, digest)
-            .await
-        {
-            Ok(pr) => pr,
-            Err(error) if error.may_have_created_resource() => repo
-                .find_pr(&branch, &job.base_branch)
-                .await?
-                .ok_or(error)?,
-            Err(error) => return Err(error),
-        };
-        validate_pr(&pr, repository.id, &branch, &job.base_branch)?;
-        let initial_sha = find_initial_head(&repo, &pr.head.sha, base_sha, &tree.sha, true).await?;
-        if initial_sha != head_sha {
-            return Err(Failure::terminal(
-                "The candidate pull request points to an unexpected commit",
-            ));
-        }
+        let (pr, initial_sha) = open_candidate(
+            &repo,
+            Candidate {
+                base_branch: &job.base_branch,
+                base_sha,
+                base_tree,
+                branch: &branch,
+                label: "ontology",
+                trailer: "Ogentic-Ontology-Digest",
+                project_slug: &job.project_slug,
+                digest,
+            },
+            &changes,
+            existing_pr,
+            async || self.ensure_current(job).await,
+        )
+        .await?;
         self.store_pr(job, pr, &initial_sha).await
     }
 
@@ -350,20 +298,7 @@ impl Worker {
         pr: PullRequest,
         initial_sha: &str,
     ) -> Result<String, Failure> {
-        let url = Url::parse(&pr.html_url)
-            .map_err(|_| Failure::terminal("Invalid GitHub pull request URL"))?;
-        let expected_path = format!("/{}/pull/{}", job.repository, pr.number);
-        if url.scheme() != "https"
-            || url.host_str() != Some("github.com")
-            || !url.path().eq_ignore_ascii_case(&expected_path)
-            || url.query().is_some()
-            || url.fragment().is_some()
-            || !url.username().is_empty()
-            || url.password().is_some()
-            || url.port().is_some()
-        {
-            return Err(Failure::terminal("Invalid GitHub pull request URL"));
-        }
+        validate_pr_url(&pr, &job.repository)?;
         sqlx::query_scalar("select ontology_private.finish_pr($1, $2, $3, $4, $5)")
             .bind(job.id)
             .bind(job.lease_token)
@@ -405,7 +340,10 @@ impl Worker {
     async fn refresh_pr(&self, row: &TrackedPr) -> Result<(), Failure> {
         let workspace = Workspace::new(&row.project_slug, &row.source_path)?;
         let branch = workspace.head(&row.project_slug, &row.base_sha, &row.digest)?;
-        if !valid_branch(&row.base_branch) || !valid_hash(&row.head_sha, 40) || row.pr_number < 1 {
+        if !valid_protected_branch(&row.base_branch)
+            || !valid_hash(&row.head_sha, 40)
+            || row.pr_number < 1
+        {
             return Err(Failure::terminal("Invalid tracked ontology pull request"));
         }
         let repository = Repository::new(&row.repository, row.repository_id, row.installation_id)?;
@@ -415,12 +353,7 @@ impl Worker {
             return Err(Failure::terminal("Unexpected GitHub pull request number"));
         }
         validate_pr(&pr, repository.id, &branch, &row.base_branch)?;
-        let (state, merged_sha) = match (pr.state.as_str(), pr.merged, pr.merge_commit_sha) {
-            ("open", Some(false), _) => ("open", None),
-            ("closed", Some(false), _) => ("closed", None),
-            ("closed", Some(true), Some(sha)) if valid_hash(&sha, 40) => ("merged", Some(sha)),
-            _ => return Err(Failure::transient("Unexpected GitHub pull request state")),
-        };
+        let (state, merged_sha) = pr_state(&pr)?;
 
         let expected_digest =
             manifest_matches(&repo, &workspace, &pr.head.sha, &row.digest).await?;
@@ -484,6 +417,131 @@ async fn ensure_base_current(
         ));
     }
     Ok(())
+}
+
+struct Candidate<'a> {
+    base_branch: &'a str,
+    base_sha: &'a str,
+    base_tree: &'a str,
+    branch: &'a str,
+    label: &'static str,
+    trailer: &'static str,
+    project_slug: &'a str,
+    digest: &'a str,
+}
+
+async fn open_candidate(
+    repo: &ScopedGithub<'_>,
+    candidate: Candidate<'_>,
+    changes: &[GitTreeChange],
+    existing_pr: Option<PullRequest>,
+    ensure_current: impl std::ops::AsyncFn() -> Result<(), Failure>,
+) -> Result<(PullRequest, String), Failure> {
+    let Candidate {
+        base_branch,
+        base_sha,
+        base_tree,
+        branch,
+        label,
+        trailer,
+        project_slug,
+        digest,
+    } = candidate;
+    ensure_current().await?;
+    let tree = repo.create_tree(base_tree, changes).await?;
+    if tree.sha == base_tree {
+        return Err(Failure::terminal(format!(
+            "The verified {label} already matches the protected branch"
+        )));
+    }
+    if let Some(pr) = existing_pr {
+        validate_pr(&pr, repo.repository.id, branch, base_branch)?;
+        let initial_sha = find_initial_head(repo, &pr.head.sha, base_sha, &tree.sha, true).await?;
+        return Ok((pr, initial_sha));
+    }
+
+    let head_sha = match repo.branch(branch).await? {
+        Some(sha) => find_initial_head(repo, &sha, base_sha, &tree.sha, false).await?,
+        None => {
+            ensure_base_current(repo, base_branch, base_sha).await?;
+            ensure_current().await?;
+            let commit = repo
+                .create_commit(
+                    base_sha,
+                    &tree.sha,
+                    &format!("Update {project_slug} {label}\n\n{trailer}: {digest}"),
+                )
+                .await?;
+            ensure_current().await?;
+            match repo.create_branch(branch, &commit.sha).await {
+                Ok(reference) if reference.object.sha == commit.sha => commit.sha,
+                Ok(_) => {
+                    return Err(Failure::terminal(
+                        "GitHub created an unexpected candidate reference",
+                    ));
+                }
+                Err(error) if error.may_have_created_resource() => match repo.branch(branch).await?
+                {
+                    Some(sha) => find_initial_head(repo, &sha, base_sha, &tree.sha, false).await?,
+                    None => return Err(error),
+                },
+                Err(error) => return Err(error),
+            }
+        }
+    };
+
+    ensure_base_current(repo, base_branch, base_sha).await?;
+    ensure_current().await?;
+    let title = format!("Update {project_slug} {label}");
+    let body = format!("Verified Ogentic {label} revision `{digest}`.");
+    let pr = match repo.create_pr(branch, base_branch, &title, &body).await {
+        Ok(pr) => pr,
+        Err(error) if error.may_have_created_resource() => {
+            repo.find_pr(branch, base_branch).await?.ok_or(error)?
+        }
+        Err(error) => return Err(error),
+    };
+    validate_pr(&pr, repo.repository.id, branch, base_branch)?;
+    let initial_sha = find_initial_head(repo, &pr.head.sha, base_sha, &tree.sha, true).await?;
+    if initial_sha != head_sha {
+        return Err(Failure::terminal(
+            "The candidate pull request points to an unexpected commit",
+        ));
+    }
+    Ok((pr, initial_sha))
+}
+
+fn valid_protected_branch(branch: &str) -> bool {
+    valid_branch(branch)
+        && !branch.starts_with("ogentic/ontology/")
+        && !branch.starts_with("ogentic/components/")
+}
+
+fn validate_pr_url(pr: &PullRequest, repository: &str) -> Result<(), Failure> {
+    let url = Url::parse(&pr.html_url)
+        .map_err(|_| Failure::terminal("Invalid GitHub pull request URL"))?;
+    let expected_path = format!("/{repository}/pull/{}", pr.number);
+    if url.scheme() != "https"
+        || url.host_str() != Some("github.com")
+        || !url.path().eq_ignore_ascii_case(&expected_path)
+        || url.query().is_some()
+        || url.fragment().is_some()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.port().is_some()
+    {
+        return Err(Failure::terminal("Invalid GitHub pull request URL"));
+    }
+    Ok(())
+}
+
+fn pr_state(pr: &PullRequest) -> Result<(&'static str, Option<&str>), Failure> {
+    match (pr.state.as_str(), pr.merged, pr.merge_commit_sha.as_deref()) {
+        ("open", Some(false), _) => Ok(("open", None)),
+        ("closed", Some(false), _) => Ok(("closed", None)),
+        ("closed", Some(true), Some(sha)) if valid_hash(sha, 40) => Ok(("merged", Some(sha))),
+        _ => Err(Failure::transient("Unexpected GitHub pull request state")),
+    }
 }
 
 async fn find_initial_head(
@@ -571,18 +629,12 @@ async fn main() -> Result<(), Failure> {
     let key = fs::read(key_file)
         .map_err(|_| Failure::terminal("Could not read the GitHub App private key file"))?;
     let github = Github::new(app_id, &key)?;
-    let required_checks: Vec<_> = env::var("OGENTIC_ONTOLOGY_REQUIRED_CHECKS")
-        .unwrap_or_else(|_| "ontology-contracts".to_string())
-        .split(',')
-        .map(str::trim)
-        .filter(|name| !name.is_empty())
-        .map(str::to_owned)
-        .collect();
-    if required_checks.is_empty() {
-        return Err(Failure::terminal(
-            "Configure at least one required ontology GitHub Actions check",
-        ));
-    }
+    let required_checks =
+        configured_checks("OGENTIC_ONTOLOGY_REQUIRED_CHECKS", "ontology-contracts")?;
+    let component_graph_checks = configured_checks(
+        "OGENTIC_COMPONENT_GRAPH_REQUIRED_CHECKS",
+        "ontology-contracts",
+    )?;
     let database = PgPoolOptions::new()
         .max_connections(4)
         .acquire_timeout(Duration::from_secs(10))
@@ -602,13 +654,32 @@ async fn main() -> Result<(), Failure> {
         database,
         github,
         required_checks,
+        component_graph_checks,
     });
     tokio::select! {
         _ = stop_signal() => {},
         _ = worker.run_jobs() => {},
         _ = worker.reconcile() => {},
+        _ = worker.run_component_graph_jobs() => {},
+        _ = worker.reconcile_component_graph_prs() => {},
     }
     Ok(())
+}
+
+fn configured_checks(variable: &str, default: &str) -> Result<Vec<String>, Failure> {
+    let checks: Vec<_> = env::var(variable)
+        .unwrap_or_else(|_| default.to_owned())
+        .split(',')
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .map(str::to_owned)
+        .collect();
+    if checks.is_empty() {
+        return Err(Failure::terminal(format!(
+            "Configure at least one required GitHub Actions check in {variable}"
+        )));
+    }
+    Ok(checks)
 }
 
 #[cfg(test)]

@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file homepage.proto.
  */
 export const file_homepage: GenFile = /*@__PURE__*/
-  fileDesc("Cg5ob21lcGFnZS5wcm90bxITb2dlbnRpYy5ob21lcGFnZS52MSKaBwoPSG9tZXBhZ2VDb250ZW50EloKCHBhZ2Vfa2V5GAEgASgJQkPa8xg/Ci1odHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL3BhZ2VLZXkQARoIcGFnZV9rZXkgAVABSACIAQESWQoIaGVhZGxpbmUYAiABKAlCQtrzGD4KLmh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvaGVhZGxpbmUQARoIaGVhZGxpbmVQAUgBiAEBEm0KD3Byb2R1Y3Rfc3VtbWFyeRgDIAEoCUJP2vMYSwo0aHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9wcm9kdWN0U3VtbWFyeRABGg9wcm9kdWN0X3N1bW1hcnlQAUgCiAEBEnAKEGF1ZGllbmNlX3N1bW1hcnkYBCABKAlCUdrzGE0KNWh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvYXVkaWVuY2VTdW1tYXJ5EAEaEGF1ZGllbmNlX3N1bW1hcnlQAUgDiAEBElkKCWN0YV9sYWJlbBgFIAEoCUJB2vMYPQouaHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9jdGFMYWJlbBoJY3RhX2xhYmVsUAFIBIgBARJTCgdjdGFfdXJsGAYgASgJQj3a8xg5CixodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL2N0YVVybBoHY3RhX3VybFABSAWIAQESYgoMcHVibGlzaGVkX2F0GAcgASgJQkfa8xhDCjFodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL3B1Ymxpc2hlZEF0GgxwdWJsaXNoZWRfYXQoAUgGiAEBOm3S8xhpCjVodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL0hvbWVwYWdlQ29udGVudBABIgZwdWJsaWMqEGhvbWVwYWdlX2NvbnRlbnQ6FAoJY3RhX2xhYmVsEgdjdGFfdXJsQgsKCV9wYWdlX2tleUILCglfaGVhZGxpbmVCEgoQX3Byb2R1Y3Rfc3VtbWFyeUITChFfYXVkaWVuY2Vfc3VtbWFyeUIMCgpfY3RhX2xhYmVsQgoKCF9jdGFfdXJsQg8KDV9wdWJsaXNoZWRfYXRCK8rzGCcKJWh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2ViBnByb3RvMw", [file_ogentic_ontology_v1_options]);
+  fileDesc("Cg5ob21lcGFnZS5wcm90bxITb2dlbnRpYy5ob21lcGFnZS52MSKaBwoPSG9tZXBhZ2VDb250ZW50EloKCHBhZ2Vfa2V5GAEgASgJQkPa8xg/Ci1odHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL3BhZ2VLZXkQARoIcGFnZV9rZXkgAVABSACIAQESWQoIaGVhZGxpbmUYAiABKAlCQtrzGD4KLmh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvaGVhZGxpbmUQARoIaGVhZGxpbmVQAUgBiAEBEm0KD3Byb2R1Y3Rfc3VtbWFyeRgDIAEoCUJP2vMYSwo0aHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9wcm9kdWN0U3VtbWFyeRABGg9wcm9kdWN0X3N1bW1hcnlQAUgCiAEBEnAKEGF1ZGllbmNlX3N1bW1hcnkYBCABKAlCUdrzGE0KNWh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvYXVkaWVuY2VTdW1tYXJ5EAEaEGF1ZGllbmNlX3N1bW1hcnlQAUgDiAEBElkKCWN0YV9sYWJlbBgFIAEoCUJB2vMYPQouaHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9jdGFMYWJlbBoJY3RhX2xhYmVsUAFIBIgBARJTCgdjdGFfdXJsGAYgASgJQj3a8xg5CixodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL2N0YVVybBoHY3RhX3VybFABSAWIAQESYgoMcHVibGlzaGVkX2F0GAcgASgJQkfa8xhDCjFodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL3B1Ymxpc2hlZEF0GgxwdWJsaXNoZWRfYXQoAUgGiAEBOm3S8xhpCjVodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL0hvbWVwYWdlQ29udGVudBABIgZwdWJsaWMqEGhvbWVwYWdlX2NvbnRlbnQ6FAoJY3RhX2xhYmVsEgdjdGFfdXJsQgsKCV9wYWdlX2tleUILCglfaGVhZGxpbmVCEgoQX3Byb2R1Y3Rfc3VtbWFyeUITChFfYXVkaWVuY2Vfc3VtbWFyeUIMCgpfY3RhX2xhYmVsQgoKCF9jdGFfdXJsQg8KDV9wdWJsaXNoZWRfYXQivAIKDkhvbWVwYWdlTWV0cmljEmgKDmN1c3RvbWVyX2NvdW50GAEgASgFQjva8xg3CjNodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL2N1c3RvbWVyQ291bnQQAUgAUg5jdXN0b21lcl9jb3VudIgBARJfCgttZWFzdXJlZF9vbhgCIAEoCUI42vMYNAowaHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9tZWFzdXJlZE9uUAFIAVILbWVhc3VyZWRfb26IAQE6PNLzGDgKNGh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvSG9tZXBhZ2VNZXRyaWMQAkIRCg9fY3VzdG9tZXJfY291bnRCDgoMX21lYXN1cmVkX29uIpQCChNIb21lcGFnZVRlc3RpbW9uaWFsEkkKBXF1b3RlGAEgASgJQjXa8xgxCitodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL3F1b3RlEAFQAUgAiAEBElUKC2F0dHJpYnV0aW9uGAIgASgJQjva8xg3CjFodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL2F0dHJpYnV0aW9uEAFQAUgBiAEBOkHS8xg9CjlodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL0hvbWVwYWdlVGVzdGltb25pYWwQAkIICgZfcXVvdGVCDgoMX2F0dHJpYnV0aW9uIrMBChVQdWJsaXNoZWRHcmFwaFByb2plY3QSTAoEc2x1ZxgBIAEoCUI52vMYNQovaHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9ncmFwaFNsdWcQAVABSACIAQE6Q9LzGD8KO2h0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvUHVibGlzaGVkR3JhcGhQcm9qZWN0EAJCBwoFX3NsdWcipwIKGFB1Ymxpc2hlZEdyYXBoUmVwb3NpdG9yeRJYCgVvd25lchgBIAEoCUJE2vMYQAo6aHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9ncmFwaFJlcG9zaXRvcnlPd25lchABUAFIAIgBARJWCgRuYW1lGAIgASgJQkPa8xg/CjlodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL2dyYXBoUmVwb3NpdG9yeU5hbWUQAVABSAGIAQE6RtLzGEIKPmh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvUHVibGlzaGVkR3JhcGhSZXBvc2l0b3J5EAJCCAoGX293bmVyQgcKBV9uYW1lItwDChJQdWJsaXNoZWRHcmFwaE5vZGUSXQoIbm9kZV9rZXkYASABKAlCPNrzGDgKMmh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvZ3JhcGhOb2RlS2V5EAFQAUgAUghub2RlX2tleYgBARJQCgRraW5kGAIgASgJQj3a8xg5CjNodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlL2dyYXBoTm9kZUtpbmQQAVABSAGIAQESUAoEbmFtZRgDIAEoCUI92vMYOQozaHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9ncmFwaE5vZGVOYW1lEAFQAUgCiAEBElYKB3N1bW1hcnkYBCABKAlCQNrzGDwKNmh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvZ3JhcGhOb2RlU3VtbWFyeRABUAFIA4gBATpA0vMYPAo4aHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9QdWJsaXNoZWRHcmFwaE5vZGUQAkILCglfbm9kZV9rZXlCBwoFX2tpbmRCBwoFX25hbWVCCgoIX3N1bW1hcnkiogMKFFB1Ymxpc2hlZEdyYXBoU291cmNlEmMKCnNvdXJjZV9rZXkYASABKAlCPtrzGDoKNGh0dHBzOi8vb2dlbnRpYy5jb20vb250b2xvZ3kvaG9tZXBhZ2UvZ3JhcGhTb3VyY2VLZXkQAVABSABSCnNvdXJjZV9rZXmIAQESUgoEcGF0aBgCIAEoCUI/2vMYOwo1aHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9ncmFwaFNvdXJjZVBhdGgQAVABSAGIAQESZgoKY29tbWl0X3NoYRgDIAEoCUJB2vMYPQo3aHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9ncmFwaFNvdXJjZUNvbW1pdBABUAFIAlIKY29tbWl0X3NoYYgBATpC0vMYPgo6aHR0cHM6Ly9vZ2VudGljLmNvbS9vbnRvbG9neS9ob21lcGFnZS9QdWJsaXNoZWRHcmFwaFNvdXJjZRACQg0KC19zb3VyY2Vfa2V5QgcKBV9wYXRoQg0KC19jb21taXRfc2hhQivK8xgnCiVodHRwczovL29nZW50aWMuY29tL29udG9sb2d5L2hvbWVwYWdlYgZwcm90bzM", [file_ogentic_ontology_v1_options]);
 
 /**
  * @generated from message ogentic.homepage.v1.HomepageContent
@@ -59,4 +59,146 @@ export type HomepageContent = Message<"ogentic.homepage.v1.HomepageContent"> & {
  */
 export const HomepageContentSchema: GenMessage<HomepageContent> = /*@__PURE__*/
   messageDesc(file_homepage, 0);
+
+/**
+ * @generated from message ogentic.homepage.v1.HomepageMetric
+ */
+export type HomepageMetric = Message<"ogentic.homepage.v1.HomepageMetric"> & {
+  /**
+   * @generated from field: optional int32 customer_count = 1 [json_name = "customer_count"];
+   */
+  customerCount?: number | undefined;
+
+  /**
+   * @generated from field: optional string measured_on = 2 [json_name = "measured_on"];
+   */
+  measuredOn?: string | undefined;
+};
+
+/**
+ * Describes the message ogentic.homepage.v1.HomepageMetric.
+ * Use `create(HomepageMetricSchema)` to create a new message.
+ */
+export const HomepageMetricSchema: GenMessage<HomepageMetric> = /*@__PURE__*/
+  messageDesc(file_homepage, 1);
+
+/**
+ * @generated from message ogentic.homepage.v1.HomepageTestimonial
+ */
+export type HomepageTestimonial = Message<"ogentic.homepage.v1.HomepageTestimonial"> & {
+  /**
+   * @generated from field: optional string quote = 1;
+   */
+  quote?: string | undefined;
+
+  /**
+   * @generated from field: optional string attribution = 2;
+   */
+  attribution?: string | undefined;
+};
+
+/**
+ * Describes the message ogentic.homepage.v1.HomepageTestimonial.
+ * Use `create(HomepageTestimonialSchema)` to create a new message.
+ */
+export const HomepageTestimonialSchema: GenMessage<HomepageTestimonial> = /*@__PURE__*/
+  messageDesc(file_homepage, 2);
+
+/**
+ * @generated from message ogentic.homepage.v1.PublishedGraphProject
+ */
+export type PublishedGraphProject = Message<"ogentic.homepage.v1.PublishedGraphProject"> & {
+  /**
+   * @generated from field: optional string slug = 1;
+   */
+  slug?: string | undefined;
+};
+
+/**
+ * Describes the message ogentic.homepage.v1.PublishedGraphProject.
+ * Use `create(PublishedGraphProjectSchema)` to create a new message.
+ */
+export const PublishedGraphProjectSchema: GenMessage<PublishedGraphProject> = /*@__PURE__*/
+  messageDesc(file_homepage, 3);
+
+/**
+ * @generated from message ogentic.homepage.v1.PublishedGraphRepository
+ */
+export type PublishedGraphRepository = Message<"ogentic.homepage.v1.PublishedGraphRepository"> & {
+  /**
+   * @generated from field: optional string owner = 1;
+   */
+  owner?: string | undefined;
+
+  /**
+   * @generated from field: optional string name = 2;
+   */
+  name?: string | undefined;
+};
+
+/**
+ * Describes the message ogentic.homepage.v1.PublishedGraphRepository.
+ * Use `create(PublishedGraphRepositorySchema)` to create a new message.
+ */
+export const PublishedGraphRepositorySchema: GenMessage<PublishedGraphRepository> = /*@__PURE__*/
+  messageDesc(file_homepage, 4);
+
+/**
+ * @generated from message ogentic.homepage.v1.PublishedGraphNode
+ */
+export type PublishedGraphNode = Message<"ogentic.homepage.v1.PublishedGraphNode"> & {
+  /**
+   * @generated from field: optional string node_key = 1 [json_name = "node_key"];
+   */
+  nodeKey?: string | undefined;
+
+  /**
+   * @generated from field: optional string kind = 2;
+   */
+  kind?: string | undefined;
+
+  /**
+   * @generated from field: optional string name = 3;
+   */
+  name?: string | undefined;
+
+  /**
+   * @generated from field: optional string summary = 4;
+   */
+  summary?: string | undefined;
+};
+
+/**
+ * Describes the message ogentic.homepage.v1.PublishedGraphNode.
+ * Use `create(PublishedGraphNodeSchema)` to create a new message.
+ */
+export const PublishedGraphNodeSchema: GenMessage<PublishedGraphNode> = /*@__PURE__*/
+  messageDesc(file_homepage, 5);
+
+/**
+ * @generated from message ogentic.homepage.v1.PublishedGraphSource
+ */
+export type PublishedGraphSource = Message<"ogentic.homepage.v1.PublishedGraphSource"> & {
+  /**
+   * @generated from field: optional string source_key = 1 [json_name = "source_key"];
+   */
+  sourceKey?: string | undefined;
+
+  /**
+   * @generated from field: optional string path = 2;
+   */
+  path?: string | undefined;
+
+  /**
+   * @generated from field: optional string commit_sha = 3 [json_name = "commit_sha"];
+   */
+  commitSha?: string | undefined;
+};
+
+/**
+ * Describes the message ogentic.homepage.v1.PublishedGraphSource.
+ * Use `create(PublishedGraphSourceSchema)` to create a new message.
+ */
+export const PublishedGraphSourceSchema: GenMessage<PublishedGraphSource> = /*@__PURE__*/
+  messageDesc(file_homepage, 6);
 

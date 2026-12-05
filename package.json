@@ -17,7 +17,7 @@
     "build": "npm run build --workspace @ogentic/web",
     "start": "npm run start --workspace @ogentic/web",
     "storybook": "storybook dev --config-dir apps/ogentic/web/.storybook --host 127.0.0.1 --port 6006",
-    "prebuild:storybook": "npm run check:app-specs && npm run check:harness-graph",
+    "prebuild:storybook": "npm run check:app-specs && npm run check:harness-graph && npm run generate:platform-components",
     "build:storybook": "storybook build --config-dir apps/ogentic/web/.storybook --output-dir apps/ogentic/web/public/design-system/catalog",
     "check:tanstack-skills": "node tools/check-tanstack-skills.mjs",
     "check:app-specs": "node --experimental-strip-types tools/check-app-specs.mjs",
@@ -25,7 +25,10 @@
     "ontology:deployed": "node --experimental-strip-types tools/record-ontology-deployment.ts",
     "test:app-specs": "node --experimental-strip-types --test tools/app-specs.test.mjs tools/tests/supabase/*.test.mjs",
     "test:web": "node --test tools/tests/web/*.test.mjs",
+    "test:packaged-auth": "node tools/tests/web/packaged-auth.smoke.mjs",
     "generate:harness-contracts": "buf lint && buf generate && buf build --as-file-descriptor-set --exclude-source-info -o contracts/rust/graph.binpb",
+    "generate:platform-components": "node --experimental-strip-types tools/platform-components.ts --generate",
+    "check:platform-components": "node --experimental-strip-types tools/platform-components.ts",
     "check:harness-graph": "node --experimental-strip-types tools/check-harness-graph.mjs",
     "test:harness-graph": "node --experimental-strip-types --test tools/tests/harness-graph.test.mjs",
     "test:supabase-integrations": "node tools/test-supabase-integrations.mjs",
@@ -35,6 +38,7 @@
     "amplify:bundle": "npm run build && node tools/amplify-start.mjs",
     "amplify:build": "node tools/amplify.mjs build",
     "amplify:deploy": "node tools/amplify.mjs deploy",
+    "amplify:rollback": "node tools/amplify.mjs rollback",
     "typecheck": "npm run typecheck --workspace @ogentic/web"
   },
   "dependencies": {

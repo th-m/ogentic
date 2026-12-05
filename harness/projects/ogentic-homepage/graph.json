@@ -1,0 +1,3402 @@
+{
+  "nodes": [
+    {
+      "id": "ogentic-homepage",
+      "name": "Ogentic",
+      "project": {
+        "objective": "Design and operate Ogentic using published project components.",
+        "acceptanceCriteria": [
+          "Render existing application surfaces from the same verified component graph and preserve access boundaries."
+        ]
+      }
+    },
+    {
+      "id": "ogentic-web",
+      "name": "Ogentic web",
+      "application": {
+        "purpose": "Render the public website and authorized Projects tools."
+      }
+    },
+    {
+      "id": "local",
+      "name": "local",
+      "environment": {
+        "stage": "STAGE_LOCAL"
+      }
+    },
+    {
+      "id": "preview",
+      "name": "preview",
+      "environment": {
+        "stage": "STAGE_PREVIEW"
+      }
+    },
+    {
+      "id": "production",
+      "name": "production",
+      "environment": {
+        "stage": "STAGE_PRODUCTION"
+      }
+    },
+    {
+      "id": "root-document",
+      "name": "Ogentic document",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/__root.tsx"
+      },
+      "componentType": {
+        "id": "root-document",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Ogentic document",
+        "lang": "en",
+        "title": "Ogentic | Application platform",
+        "description": "Explore how your apps, environments, and infrastructure connect with Ogentic."
+      }
+    },
+    {
+      "id": "root-outlet",
+      "name": "Route outlet",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/__root.tsx"
+      },
+      "componentType": {
+        "id": "route-outlet",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Route outlet"
+      }
+    },
+    {
+      "id": "homepage-page",
+      "name": "Homepage",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/index.tsx"
+      },
+      "componentType": {
+        "id": "homepage-page",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Homepage"
+      },
+      "inputs": [
+        {
+          "id": "content",
+          "schemaId": "homepage-content-v1"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "read-homepage-aip",
+          "direction": "CAPABILITY_DIRECTION_REQUIRE",
+          "contractId": "read-homepage-aip",
+          "contractVersion": "1",
+          "protocol": "aip-rest-v1",
+          "httpProfile": "HTTP_PROFILE_AIP_REST",
+          "inputPortIds": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navbar",
+      "name": "Main navigation",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/navbar.tsx"
+      },
+      "componentType": {
+        "id": "navbar",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Main navigation"
+      }
+    },
+    {
+      "id": "footer",
+      "name": "Footer",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/footer.tsx"
+      },
+      "componentType": {
+        "id": "footer",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Footer"
+      }
+    },
+    {
+      "id": "homepage-hero",
+      "name": "Homepage introduction",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/hero.tsx"
+      },
+      "componentType": {
+        "id": "homepage-hero",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Homepage introduction"
+      }
+    },
+    {
+      "id": "homepage-graph",
+      "name": "Project graph inspector",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "features/projects/inspect-graph/homepage-graph.tsx"
+      },
+      "componentType": {
+        "id": "homepage-graph",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project graph inspector"
+      }
+    },
+    {
+      "id": "api-connections",
+      "name": "API connections",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "features/projects/inspect-graph/api-connections.tsx"
+      },
+      "componentType": {
+        "id": "api-connections",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "API connections"
+      }
+    },
+    {
+      "id": "supabase-resources",
+      "name": "Supabase resources",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "features/projects/inspect-graph/supabase-resources.tsx"
+      },
+      "componentType": {
+        "id": "supabase-resources",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Supabase resources"
+      }
+    },
+    {
+      "id": "homepage-features",
+      "name": "Features",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/features/index.tsx"
+      },
+      "componentType": {
+        "id": "homepage-features",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Features"
+      }
+    },
+    {
+      "id": "homepage-stories",
+      "name": "Homepage metrics and stories",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/homepage.tsx"
+      },
+      "componentType": {
+        "id": "homepage-stories",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Homepage metrics and stories"
+      }
+    },
+    {
+      "id": "homepage-demo",
+      "name": "Local demo data",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/homepage.tsx"
+      },
+      "componentType": {
+        "id": "homepage-demo",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Local demo data"
+      }
+    },
+    {
+      "id": "projects-layout",
+      "name": "Projects layout",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.tsx"
+      },
+      "componentType": {
+        "id": "projects-layout",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Projects layout"
+      }
+    },
+    {
+      "id": "projects-outlet",
+      "name": "Projects route outlet",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.tsx"
+      },
+      "componentType": {
+        "id": "route-outlet",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Projects route outlet"
+      }
+    },
+    {
+      "id": "projects-page",
+      "name": "Projects",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.index.tsx"
+      },
+      "componentType": {
+        "id": "projects-page",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Projects"
+      },
+      "actionBindings": [
+        {
+          "actionId": "sign-out",
+          "targetNodeId": "project-auth",
+          "operationId": "sign-out"
+        }
+      ]
+    },
+    {
+      "id": "project-list",
+      "name": "Project list",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.index.tsx"
+      },
+      "componentType": {
+        "id": "project-list",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project list"
+      }
+    },
+    {
+      "id": "sign-in-page",
+      "name": "Project sign-in",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.sign-in.tsx"
+      },
+      "componentType": {
+        "id": "sign-in-page",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project sign-in"
+      }
+    },
+    {
+      "id": "sign-in-form",
+      "name": "Sign-in form",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.sign-in.tsx"
+      },
+      "componentType": {
+        "id": "sign-in-form",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Sign-in form"
+      },
+      "actionBindings": [
+        {
+          "actionId": "request-sign-in",
+          "targetNodeId": "project-auth",
+          "operationId": "request-sign-in"
+        }
+      ]
+    },
+    {
+      "id": "ontology-workspace",
+      "name": "Project ontology",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.$projectSlug.ontology.tsx"
+      },
+      "componentType": {
+        "id": "project-workspace",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project ontology"
+      }
+    },
+    {
+      "id": "ontology-toolbar",
+      "name": "Project toolbar",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.$projectSlug.ontology.tsx"
+      },
+      "componentType": {
+        "id": "project-toolbar",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project toolbar"
+      },
+      "actionBindings": [
+        {
+          "actionId": "sign-out",
+          "targetNodeId": "project-auth",
+          "operationId": "sign-out"
+        }
+      ]
+    },
+    {
+      "id": "ontology-editor",
+      "name": "Edit ontology",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "features/projects/edit-ontology/ontology-editor.tsx"
+      },
+      "componentType": {
+        "id": "ontology-editor",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Edit ontology"
+      },
+      "actionBindings": [
+        {
+          "actionId": "save",
+          "targetNodeId": "ontology-api",
+          "operationId": "save"
+        },
+        {
+          "actionId": "verify",
+          "targetNodeId": "ontology-api",
+          "operationId": "verify"
+        },
+        {
+          "actionId": "open-pr",
+          "targetNodeId": "ontology-api",
+          "operationId": "open-pr"
+        }
+      ]
+    },
+    {
+      "id": "components-workspace",
+      "name": "Project components",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.$projectSlug.components.tsx"
+      },
+      "componentType": {
+        "id": "project-workspace",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project components"
+      }
+    },
+    {
+      "id": "components-toolbar",
+      "name": "Project toolbar",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.$projectSlug.components.tsx"
+      },
+      "componentType": {
+        "id": "project-toolbar",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project toolbar"
+      },
+      "actionBindings": [
+        {
+          "actionId": "sign-out",
+          "targetNodeId": "project-auth",
+          "operationId": "sign-out"
+        }
+      ]
+    },
+    {
+      "id": "component-editor",
+      "name": "Edit components",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.$projectSlug.components.tsx"
+      },
+      "componentType": {
+        "id": "component-editor",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Edit components"
+      },
+      "actionBindings": [
+        {
+          "actionId": "save",
+          "targetNodeId": "component-graph-api",
+          "operationId": "save"
+        },
+        {
+          "actionId": "verify",
+          "targetNodeId": "component-graph-api",
+          "operationId": "verify"
+        },
+        {
+          "actionId": "open-pr",
+          "targetNodeId": "component-graph-api",
+          "operationId": "open-pr"
+        }
+      ]
+    },
+    {
+      "id": "ide-page",
+      "name": "IDE",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/ide.tsx"
+      },
+      "componentType": {
+        "id": "ide-page",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "IDE",
+        "title": "CloudFormation IDE | Ogentic",
+        "description": "Edit and validate AWS CloudFormation templates in Ogentic's local browser workbench."
+      }
+    },
+    {
+      "id": "ide-header",
+      "name": "IDE header",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/ide.tsx"
+      },
+      "componentType": {
+        "id": "ide-header",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "IDE header"
+      }
+    },
+    {
+      "id": "ide-intro",
+      "name": "IDE introduction",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/ide.tsx"
+      },
+      "componentType": {
+        "id": "ide-intro",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "IDE introduction"
+      }
+    },
+    {
+      "id": "ide-workbench",
+      "name": "IDE launcher",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/local-ide.tsx"
+      },
+      "componentType": {
+        "id": "ide-workbench",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "IDE launcher"
+      },
+      "actionBindings": [
+        {
+          "actionId": "launch",
+          "targetNodeId": "local-ide-gateway",
+          "operationId": "launch"
+        }
+      ]
+    },
+    {
+      "id": "design-system-catalog",
+      "name": "Design system",
+      "frontend": {
+        "framework": "TanStack Start"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/design-system.ts"
+      },
+      "componentType": {
+        "id": "design-system-catalog",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Design system",
+        "path": "/design-system/catalog/index.html"
+      }
+    },
+    {
+      "id": "data-reader",
+      "name": "Homepage data reader",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/lib/homepage.ts"
+      },
+      "componentType": {
+        "id": "data-reader",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Homepage data reader"
+      },
+      "tableUses": [
+        {
+          "tableId": "homepage-content",
+          "operations": [
+            "TABLE_OPERATION_SELECT"
+          ]
+        },
+        {
+          "tableId": "homepage-metrics",
+          "operations": [
+            "TABLE_OPERATION_SELECT"
+          ]
+        },
+        {
+          "tableId": "homepage-testimonials",
+          "operations": [
+            "TABLE_OPERATION_SELECT"
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "id": "published-copy",
+          "schemaId": "homepage-content-v1"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "content",
+          "schemaId": "homepage-content-v1"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "read-homepage-postgrest",
+          "direction": "CAPABILITY_DIRECTION_REQUIRE",
+          "contractId": "read-homepage-postgrest",
+          "contractVersion": "1",
+          "protocol": "supabase-postgrest-v1",
+          "httpProfile": "HTTP_PROFILE_SUPABASE_POSTGREST",
+          "inputPortIds": [
+            "published-copy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-reader",
+      "name": "Homepage graph reader",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/lib/homepage-graph.ts"
+      },
+      "componentType": {
+        "id": "graph-reader",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Homepage graph reader"
+      },
+      "tableUses": [
+        {
+          "tableId": "ogentic-graph-projects",
+          "operations": [
+            "TABLE_OPERATION_SELECT"
+          ]
+        },
+        {
+          "tableId": "ogentic-graph-repositories",
+          "operations": [
+            "TABLE_OPERATION_SELECT"
+          ]
+        },
+        {
+          "tableId": "ogentic-graph-nodes",
+          "operations": [
+            "TABLE_OPERATION_SELECT"
+          ]
+        },
+        {
+          "tableId": "ogentic-graph-node-sources",
+          "operations": [
+            "TABLE_OPERATION_SELECT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "homepage-api",
+      "name": "Homepage REST operation",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/v1.pages.$page.ts"
+      },
+      "componentType": {
+        "id": "homepage-api",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Homepage REST operation"
+      },
+      "outputs": [
+        {
+          "id": "content",
+          "schemaId": "homepage-content-v1"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "read-homepage-aip",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "contractId": "read-homepage-aip",
+          "contractVersion": "1",
+          "protocol": "aip-rest-v1",
+          "httpProfile": "HTTP_PROFILE_AIP_REST",
+          "outputPortIds": [
+            "content"
+          ],
+          "operationId": "get-home-page"
+        }
+      ]
+    },
+    {
+      "id": "project-auth",
+      "name": "Project authentication operations",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/server/project-auth.ts"
+      },
+      "componentType": {
+        "id": "project-auth",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project authentication operations"
+      },
+      "capabilities": [
+        {
+          "id": "request-sign-in",
+          "contractId": "project-auth-request-sign-in",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "start-action",
+          "operationId": "request-sign-in"
+        },
+        {
+          "id": "sign-out",
+          "contractId": "project-auth-sign-out",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "start-action",
+          "operationId": "sign-out"
+        }
+      ]
+    },
+    {
+      "id": "auth-callback",
+      "name": "Supabase Auth callback",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/auth.confirm.ts"
+      },
+      "componentType": {
+        "id": "auth-callback",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Supabase Auth callback"
+      }
+    },
+    {
+      "id": "ontology-api",
+      "name": "Project ontology operations",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/server/project-ontology.server.ts"
+      },
+      "componentType": {
+        "id": "ontology-api",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project ontology operations"
+      },
+      "capabilities": [
+        {
+          "id": "save",
+          "contractId": "ontology-api-save",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "aip-rest-v1",
+          "operationId": "save",
+          "httpProfile": "HTTP_PROFILE_AIP_REST"
+        },
+        {
+          "id": "verify",
+          "contractId": "ontology-api-verify",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "aip-rest-v1",
+          "operationId": "verify",
+          "httpProfile": "HTTP_PROFILE_AIP_REST"
+        },
+        {
+          "id": "open-pr",
+          "contractId": "ontology-api-open-pr",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "aip-rest-v1",
+          "operationId": "open-pr",
+          "httpProfile": "HTTP_PROFILE_AIP_REST"
+        }
+      ]
+    },
+    {
+      "id": "component-graph-api",
+      "name": "Project component graph operations",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/v1.projects.$projectSlug.$.ts"
+      },
+      "componentType": {
+        "id": "component-graph-api",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project component graph operations"
+      },
+      "capabilities": [
+        {
+          "id": "save",
+          "contractId": "component-graph-api-save",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "aip-rest-v1",
+          "operationId": "save",
+          "httpProfile": "HTTP_PROFILE_AIP_REST"
+        },
+        {
+          "id": "verify",
+          "contractId": "component-graph-api-verify",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "aip-rest-v1",
+          "operationId": "verify",
+          "httpProfile": "HTTP_PROFILE_AIP_REST"
+        },
+        {
+          "id": "open-pr",
+          "contractId": "component-graph-api-open-pr",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "aip-rest-v1",
+          "operationId": "open-pr",
+          "httpProfile": "HTTP_PROFILE_AIP_REST"
+        }
+      ]
+    },
+    {
+      "id": "local-ide-gateway",
+      "name": "Local IDE health and launch adapter",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/local-ide.tsx"
+      },
+      "componentType": {
+        "id": "local-ide-gateway",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Local IDE health and launch adapter"
+      },
+      "capabilities": [
+        {
+          "id": "launch",
+          "contractId": "local-ide-gateway-launch",
+          "contractVersion": "1",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "protocol": "local-launch",
+          "operationId": "launch"
+        }
+      ]
+    },
+    {
+      "id": "homepage-data-api",
+      "name": "Supabase PostgREST data API",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/app-spec.ts"
+      },
+      "componentType": {
+        "id": "homepage-data-api",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Supabase PostgREST data API"
+      },
+      "outputs": [
+        {
+          "id": "copy",
+          "schemaId": "homepage-content-v1"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "read-homepage-postgrest",
+          "direction": "CAPABILITY_DIRECTION_OFFER",
+          "contractId": "read-homepage-postgrest",
+          "contractVersion": "1",
+          "protocol": "supabase-postgrest-v1",
+          "httpProfile": "HTTP_PROFILE_SUPABASE_POSTGREST",
+          "outputPortIds": [
+            "copy"
+          ],
+          "operationId": "select-homepage-content"
+        }
+      ]
+    },
+    {
+      "id": "ontology-worker",
+      "name": "Project verification and Git publication worker",
+      "backend": {
+        "runtime": "Rust"
+      },
+      "sourceFile": {
+        "path": "ontology/worker/src/main.rs"
+      },
+      "componentType": {
+        "id": "ontology-worker",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Project verification and Git publication worker"
+      }
+    },
+    {
+      "id": "deployment-reporter",
+      "name": "Ontology deployment reporter",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "tools/record-ontology-deployment.ts"
+      },
+      "componentType": {
+        "id": "deployment-reporter",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Ontology deployment reporter"
+      }
+    },
+    {
+      "id": "component-release-reporter",
+      "name": "Component graph activation reporter",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "tools/record-component-graph-activation.ts"
+      },
+      "componentType": {
+        "id": "component-release-reporter",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Component graph activation reporter"
+      }
+    },
+    {
+      "id": "component-graph-verifier",
+      "name": "Component graph validator",
+      "backend": {
+        "runtime": "TypeScript on Node.js"
+      },
+      "sourceFile": {
+        "path": "contracts/harness/verify.ts"
+      },
+      "componentType": {
+        "id": "component-graph-verifier",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Component graph validator"
+      }
+    },
+    {
+      "id": "platform-postgres",
+      "name": "Platform Supabase PostgreSQL",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261202225755_ogentic_homepage.sql"
+      },
+      "componentType": {
+        "id": "platform-postgres",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Platform Supabase PostgreSQL"
+      },
+      "tableUses": [
+        {
+          "tableId": "homepage-content",
+          "operations": [
+            "TABLE_OPERATION_MANAGE"
+          ]
+        },
+        {
+          "tableId": "homepage-metrics",
+          "operations": [
+            "TABLE_OPERATION_MANAGE"
+          ]
+        },
+        {
+          "tableId": "homepage-testimonials",
+          "operations": [
+            "TABLE_OPERATION_MANAGE"
+          ]
+        },
+        {
+          "tableId": "ogentic-graph-projects",
+          "operations": [
+            "TABLE_OPERATION_MANAGE"
+          ]
+        },
+        {
+          "tableId": "ogentic-graph-repositories",
+          "operations": [
+            "TABLE_OPERATION_MANAGE"
+          ]
+        },
+        {
+          "tableId": "ogentic-graph-nodes",
+          "operations": [
+            "TABLE_OPERATION_MANAGE"
+          ]
+        },
+        {
+          "tableId": "ogentic-graph-node-sources",
+          "operations": [
+            "TABLE_OPERATION_MANAGE"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "copy",
+          "schemaId": "homepage-content-v1"
+        }
+      ]
+    },
+    {
+      "id": "amplify-preview",
+      "name": "Amplify preview",
+      "infrastructure": {
+        "provider": "AWS",
+        "resourceType": "Amplify preview"
+      },
+      "sourceFile": {
+        "path": "amplify.jsonc"
+      },
+      "componentType": {
+        "id": "amplify-preview",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Amplify preview"
+      }
+    },
+    {
+      "id": "amplify-production",
+      "name": "Amplify production",
+      "infrastructure": {
+        "provider": "AWS",
+        "resourceType": "Amplify production"
+      },
+      "sourceFile": {
+        "path": "amplify.jsonc"
+      },
+      "componentType": {
+        "id": "amplify-production",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Amplify production"
+      }
+    },
+    {
+      "id": "amplify-server-artifact",
+      "name": "Amplify compute and static assets",
+      "infrastructure": {
+        "provider": "AWS",
+        "resourceType": "Amplify compute and static assets"
+      },
+      "sourceFile": {
+        "path": "tools/amplify-start.mjs"
+      },
+      "componentType": {
+        "id": "amplify-server-artifact",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Amplify compute and static assets"
+      }
+    },
+    {
+      "id": "amplify-publisher",
+      "name": "Amplify deployment and rollback",
+      "infrastructure": {
+        "provider": "AWS",
+        "resourceType": "Amplify deployment and rollback"
+      },
+      "sourceFile": {
+        "path": "tools/amplify.mjs"
+      },
+      "componentType": {
+        "id": "amplify-publisher",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Amplify deployment and rollback"
+      }
+    },
+    {
+      "id": "local-ide-gateway-service",
+      "name": "Local IDE gateway",
+      "infrastructure": {
+        "provider": "Docker",
+        "resourceType": "Local IDE gateway"
+      },
+      "sourceFile": {
+        "path": "ide/compose.yml"
+      },
+      "componentType": {
+        "id": "local-ide-gateway-service",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Local IDE gateway"
+      }
+    },
+    {
+      "id": "local-ide-workbench",
+      "name": "Local IDE workbench",
+      "infrastructure": {
+        "provider": "Docker",
+        "resourceType": "Local IDE workbench"
+      },
+      "sourceFile": {
+        "path": "ide/compose.yml"
+      },
+      "componentType": {
+        "id": "local-ide-workbench",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Local IDE workbench"
+      }
+    },
+    {
+      "id": "local-ide-socket",
+      "name": "Local IDE socket volume",
+      "infrastructure": {
+        "provider": "Docker",
+        "resourceType": "Local IDE socket volume"
+      },
+      "sourceFile": {
+        "path": "ide/compose.yml"
+      },
+      "componentType": {
+        "id": "local-ide-socket",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Local IDE socket volume"
+      }
+    },
+    {
+      "id": "homepage-supabase",
+      "name": "Supabase project",
+      "infrastructure": {
+        "provider": "Supabase",
+        "resourceType": "Supabase project"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/app-spec.ts"
+      },
+      "componentType": {
+        "id": "homepage-supabase",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Supabase project"
+      }
+    },
+    {
+      "id": "supabase-auth",
+      "name": "Supabase Auth service",
+      "infrastructure": {
+        "provider": "Supabase",
+        "resourceType": "Supabase Auth service"
+      },
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/server/project-auth.server.ts"
+      },
+      "componentType": {
+        "id": "supabase-auth",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Supabase Auth service"
+      }
+    },
+    {
+      "id": "project-github-app",
+      "name": "GitHub App repository integration",
+      "infrastructure": {
+        "provider": "GitHub",
+        "resourceType": "GitHub App repository integration"
+      },
+      "sourceFile": {
+        "path": "ontology/worker/src/github.rs"
+      },
+      "componentType": {
+        "id": "project-github-app",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "GitHub App repository integration"
+      }
+    },
+    {
+      "id": "ontology-ci",
+      "name": "Ontology verification workflow",
+      "infrastructure": {
+        "provider": "GitHub",
+        "resourceType": "Ontology verification workflow"
+      },
+      "sourceFile": {
+        "path": ".github/workflows/ontology.yml"
+      },
+      "componentType": {
+        "id": "ontology-ci",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "Ontology verification workflow"
+      }
+    },
+    {
+      "id": "ontology-projects",
+      "name": "ontology projects table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "componentType": {
+        "id": "ontology-projects",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "ontology projects table"
+      }
+    },
+    {
+      "id": "ontology-members",
+      "name": "ontology members table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "componentType": {
+        "id": "ontology-members",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "ontology members table"
+      }
+    },
+    {
+      "id": "ontology-drafts",
+      "name": "ontology drafts table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "componentType": {
+        "id": "ontology-drafts",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "ontology drafts table"
+      }
+    },
+    {
+      "id": "ontology-revisions",
+      "name": "ontology revisions table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "componentType": {
+        "id": "ontology-revisions",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "ontology revisions table"
+      }
+    },
+    {
+      "id": "ontology-jobs",
+      "name": "ontology jobs table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "componentType": {
+        "id": "ontology-jobs",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "ontology jobs table"
+      }
+    },
+    {
+      "id": "ontology-releases",
+      "name": "ontology releases table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "componentType": {
+        "id": "ontology-releases",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "ontology releases table"
+      }
+    },
+    {
+      "id": "component-drafts",
+      "name": "component drafts table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "componentType": {
+        "id": "component-drafts",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "component drafts table"
+      }
+    },
+    {
+      "id": "component-revisions",
+      "name": "component revisions table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "componentType": {
+        "id": "component-revisions",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "component revisions table"
+      }
+    },
+    {
+      "id": "component-component-revisions",
+      "name": "component component-revisions table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "componentType": {
+        "id": "component-component-revisions",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "component component-revisions table"
+      }
+    },
+    {
+      "id": "component-jobs",
+      "name": "component jobs table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "componentType": {
+        "id": "component-jobs",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "component jobs table"
+      }
+    },
+    {
+      "id": "component-releases",
+      "name": "component releases table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "componentType": {
+        "id": "component-releases",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "component releases table"
+      }
+    },
+    {
+      "id": "component-instance-revisions",
+      "name": "component instance-revisions table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200003_component_instances.sql"
+      },
+      "componentType": {
+        "id": "component-instance-revisions",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "component instance-revisions table"
+      }
+    },
+    {
+      "id": "component-activation-events",
+      "name": "component activation-events table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200001_component_graph_activation.sql"
+      },
+      "componentType": {
+        "id": "component-activation-events",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "component activation-events table"
+      }
+    },
+    {
+      "id": "component-activation-bundles",
+      "name": "component activation-bundles table",
+      "database": {
+        "engine": "PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200002_component_graph_bundle_receipt.sql"
+      },
+      "componentType": {
+        "id": "component-activation-bundles",
+        "version": "1"
+      },
+      "configuration": {
+        "label": "component activation-bundles table"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ogentic-homepage-ogentic-web",
+      "sourceId": "ogentic-homepage",
+      "targetId": "ogentic-web",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-homepage-local",
+      "sourceId": "ogentic-homepage",
+      "targetId": "local",
+      "contains": {}
+    },
+    {
+      "id": "deploys-local",
+      "sourceId": "ogentic-web",
+      "targetId": "local",
+      "deploysTo": {}
+    },
+    {
+      "id": "ogentic-homepage-preview",
+      "sourceId": "ogentic-homepage",
+      "targetId": "preview",
+      "contains": {}
+    },
+    {
+      "id": "deploys-preview",
+      "sourceId": "ogentic-web",
+      "targetId": "preview",
+      "deploysTo": {}
+    },
+    {
+      "id": "ogentic-homepage-production",
+      "sourceId": "ogentic-homepage",
+      "targetId": "production",
+      "contains": {}
+    },
+    {
+      "id": "deploys-production",
+      "sourceId": "ogentic-web",
+      "targetId": "production",
+      "deploysTo": {}
+    },
+    {
+      "id": "ogentic-web-root-document",
+      "sourceId": "ogentic-web",
+      "targetId": "root-document",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-root-outlet",
+      "sourceId": "ogentic-web",
+      "targetId": "root-outlet",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-homepage-page",
+      "sourceId": "ogentic-web",
+      "targetId": "homepage-page",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-navbar",
+      "sourceId": "ogentic-web",
+      "targetId": "navbar",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-footer",
+      "sourceId": "ogentic-web",
+      "targetId": "footer",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-homepage-hero",
+      "sourceId": "ogentic-web",
+      "targetId": "homepage-hero",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-homepage-graph",
+      "sourceId": "ogentic-web",
+      "targetId": "homepage-graph",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-api-connections",
+      "sourceId": "ogentic-web",
+      "targetId": "api-connections",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-supabase-resources",
+      "sourceId": "ogentic-web",
+      "targetId": "supabase-resources",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-homepage-features",
+      "sourceId": "ogentic-web",
+      "targetId": "homepage-features",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-homepage-stories",
+      "sourceId": "ogentic-web",
+      "targetId": "homepage-stories",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-homepage-demo",
+      "sourceId": "ogentic-web",
+      "targetId": "homepage-demo",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-projects-layout",
+      "sourceId": "ogentic-web",
+      "targetId": "projects-layout",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-projects-outlet",
+      "sourceId": "ogentic-web",
+      "targetId": "projects-outlet",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-projects-page",
+      "sourceId": "ogentic-web",
+      "targetId": "projects-page",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-project-list",
+      "sourceId": "ogentic-web",
+      "targetId": "project-list",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-sign-in-page",
+      "sourceId": "ogentic-web",
+      "targetId": "sign-in-page",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-sign-in-form",
+      "sourceId": "ogentic-web",
+      "targetId": "sign-in-form",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-workspace",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-workspace",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-toolbar",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-toolbar",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-editor",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-editor",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-components-workspace",
+      "sourceId": "ogentic-web",
+      "targetId": "components-workspace",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-components-toolbar",
+      "sourceId": "ogentic-web",
+      "targetId": "components-toolbar",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-editor",
+      "sourceId": "ogentic-web",
+      "targetId": "component-editor",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ide-page",
+      "sourceId": "ogentic-web",
+      "targetId": "ide-page",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ide-header",
+      "sourceId": "ogentic-web",
+      "targetId": "ide-header",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ide-intro",
+      "sourceId": "ogentic-web",
+      "targetId": "ide-intro",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ide-workbench",
+      "sourceId": "ogentic-web",
+      "targetId": "ide-workbench",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-design-system-catalog",
+      "sourceId": "ogentic-web",
+      "targetId": "design-system-catalog",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-data-reader",
+      "sourceId": "ogentic-web",
+      "targetId": "data-reader",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-graph-reader",
+      "sourceId": "ogentic-web",
+      "targetId": "graph-reader",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-homepage-api",
+      "sourceId": "ogentic-web",
+      "targetId": "homepage-api",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-project-auth",
+      "sourceId": "ogentic-web",
+      "targetId": "project-auth",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-auth-callback",
+      "sourceId": "ogentic-web",
+      "targetId": "auth-callback",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-api",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-api",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-graph-api",
+      "sourceId": "ogentic-web",
+      "targetId": "component-graph-api",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-local-ide-gateway",
+      "sourceId": "ogentic-web",
+      "targetId": "local-ide-gateway",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-homepage-data-api",
+      "sourceId": "ogentic-web",
+      "targetId": "homepage-data-api",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-worker",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-worker",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-deployment-reporter",
+      "sourceId": "ogentic-web",
+      "targetId": "deployment-reporter",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-release-reporter",
+      "sourceId": "ogentic-web",
+      "targetId": "component-release-reporter",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-graph-verifier",
+      "sourceId": "ogentic-web",
+      "targetId": "component-graph-verifier",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-platform-postgres",
+      "sourceId": "ogentic-web",
+      "targetId": "platform-postgres",
+      "contains": {}
+    },
+    {
+      "id": "preview-amplify-preview",
+      "sourceId": "preview",
+      "targetId": "amplify-preview",
+      "contains": {}
+    },
+    {
+      "id": "production-amplify-production",
+      "sourceId": "production",
+      "targetId": "amplify-production",
+      "contains": {}
+    },
+    {
+      "id": "production-amplify-server-artifact",
+      "sourceId": "production",
+      "targetId": "amplify-server-artifact",
+      "contains": {}
+    },
+    {
+      "id": "production-amplify-publisher",
+      "sourceId": "production",
+      "targetId": "amplify-publisher",
+      "contains": {}
+    },
+    {
+      "id": "local-local-ide-gateway-service",
+      "sourceId": "local",
+      "targetId": "local-ide-gateway-service",
+      "contains": {}
+    },
+    {
+      "id": "local-local-ide-workbench",
+      "sourceId": "local",
+      "targetId": "local-ide-workbench",
+      "contains": {}
+    },
+    {
+      "id": "local-local-ide-socket",
+      "sourceId": "local",
+      "targetId": "local-ide-socket",
+      "contains": {}
+    },
+    {
+      "id": "production-homepage-supabase",
+      "sourceId": "production",
+      "targetId": "homepage-supabase",
+      "contains": {}
+    },
+    {
+      "id": "production-supabase-auth",
+      "sourceId": "production",
+      "targetId": "supabase-auth",
+      "contains": {}
+    },
+    {
+      "id": "production-project-github-app",
+      "sourceId": "production",
+      "targetId": "project-github-app",
+      "contains": {}
+    },
+    {
+      "id": "production-ontology-ci",
+      "sourceId": "production",
+      "targetId": "ontology-ci",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-projects",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-projects",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-members",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-members",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-drafts",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-drafts",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-revisions",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-revisions",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-jobs",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-jobs",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-ontology-releases",
+      "sourceId": "ogentic-web",
+      "targetId": "ontology-releases",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-drafts",
+      "sourceId": "ogentic-web",
+      "targetId": "component-drafts",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-revisions",
+      "sourceId": "ogentic-web",
+      "targetId": "component-revisions",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-component-revisions",
+      "sourceId": "ogentic-web",
+      "targetId": "component-component-revisions",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-jobs",
+      "sourceId": "ogentic-web",
+      "targetId": "component-jobs",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-releases",
+      "sourceId": "ogentic-web",
+      "targetId": "component-releases",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-instance-revisions",
+      "sourceId": "ogentic-web",
+      "targetId": "component-instance-revisions",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-activation-events",
+      "sourceId": "ogentic-web",
+      "targetId": "component-activation-events",
+      "contains": {}
+    },
+    {
+      "id": "ogentic-web-component-activation-bundles",
+      "sourceId": "ogentic-web",
+      "targetId": "component-activation-bundles",
+      "contains": {}
+    },
+    {
+      "id": "database-to-reader",
+      "sourceId": "platform-postgres",
+      "targetId": "data-reader",
+      "dataFlow": {
+        "outputPort": "copy",
+        "inputPort": "published-copy"
+      }
+    },
+    {
+      "id": "reader-to-homepage",
+      "sourceId": "data-reader",
+      "targetId": "homepage-page",
+      "dataFlow": {
+        "outputPort": "content",
+        "inputPort": "content"
+      }
+    },
+    {
+      "id": "read-homepage-postgrest-local",
+      "sourceId": "data-reader",
+      "targetId": "homepage-data-api",
+      "bindsCapability": {
+        "requirementId": "read-homepage-postgrest",
+        "offerId": "read-homepage-postgrest",
+        "environmentId": "local"
+      }
+    },
+    {
+      "id": "read-homepage-postgrest-preview",
+      "sourceId": "data-reader",
+      "targetId": "homepage-data-api",
+      "bindsCapability": {
+        "requirementId": "read-homepage-postgrest",
+        "offerId": "read-homepage-postgrest",
+        "environmentId": "preview"
+      }
+    },
+    {
+      "id": "read-homepage-postgrest-production",
+      "sourceId": "data-reader",
+      "targetId": "homepage-data-api",
+      "bindsCapability": {
+        "requirementId": "read-homepage-postgrest",
+        "offerId": "read-homepage-postgrest",
+        "environmentId": "production"
+      }
+    },
+    {
+      "id": "read-homepage-aip-local",
+      "sourceId": "homepage-page",
+      "targetId": "homepage-api",
+      "bindsCapability": {
+        "requirementId": "read-homepage-aip",
+        "offerId": "read-homepage-aip",
+        "environmentId": "local"
+      }
+    },
+    {
+      "id": "read-homepage-aip-preview",
+      "sourceId": "homepage-page",
+      "targetId": "homepage-api",
+      "bindsCapability": {
+        "requirementId": "read-homepage-aip",
+        "offerId": "read-homepage-aip",
+        "environmentId": "preview"
+      }
+    },
+    {
+      "id": "read-homepage-aip-production",
+      "sourceId": "homepage-page",
+      "targetId": "homepage-api",
+      "bindsCapability": {
+        "requirementId": "read-homepage-aip",
+        "offerId": "read-homepage-aip",
+        "environmentId": "production"
+      }
+    }
+  ],
+  "dataSchemas": [
+    {
+      "id": "component-configuration-v1",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "label": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "lang": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "path": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "type": "object"
+      },
+      "ontologyProjection": {
+        "entityIri": "https://ogentic.com/ontology/projects/ComponentConfiguration",
+        "ontologyDigest": "0db3b52f2a45259f71f02e10273c9b35c6fc18d669b186d438174c43fa0055aa",
+        "compatibilityVersion": "68ba61195e41f779a7e9ef5ed8f2cf899c53aa6b93f877d90416bcb5893f1a48",
+        "projectionId": "domain-json-v1",
+        "artifactPath": "ontology/projects/ogentic-projects/generated/json-schemas.json"
+      }
+    },
+    {
+      "id": "homepage-content-v1",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {
+          "ctaLabel": [
+            "ctaUrl"
+          ],
+          "ctaUrl": [
+            "ctaLabel"
+          ]
+        },
+        "properties": {
+          "audienceSummary": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "ctaLabel": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "ctaUrl": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "headline": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "pageKey": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "productSummary": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "publishedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pageKey",
+          "headline",
+          "productSummary",
+          "audienceSummary"
+        ],
+        "type": "object"
+      },
+      "ontologyProjection": {
+        "entityIri": "https://ogentic.com/ontology/homepage/HomepageContent",
+        "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+        "compatibilityVersion": "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5",
+        "projectionId": "domain-json-v1",
+        "artifactPath": "ontology/projects/ogentic-homepage/generated/json-schemas.json"
+      }
+    },
+    {
+      "id": "homepage-metrics-row-v1",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "customer_count": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "measured_on": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_count"
+        ],
+        "type": "object"
+      },
+      "ontologyProjection": {
+        "entityIri": "https://ogentic.com/ontology/homepage/HomepageMetric",
+        "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+        "compatibilityVersion": "4e4ee914f856a3e1d5580b7bf393b8027c6d55a8ffca8d8810fa52dc57db1651",
+        "projectionId": "domain-json-v1",
+        "artifactPath": "ontology/projects/ogentic-homepage/generated/json-schemas.json"
+      }
+    },
+    {
+      "id": "homepage-testimonials-row-v1",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "attribution": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "quote": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "quote",
+          "attribution"
+        ],
+        "type": "object"
+      },
+      "ontologyProjection": {
+        "entityIri": "https://ogentic.com/ontology/homepage/HomepageTestimonial",
+        "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+        "compatibilityVersion": "c7341df42906d4fd49652dba9d01cad0bb7318e4c0cf41629040bdeec4423725",
+        "projectionId": "domain-json-v1",
+        "artifactPath": "ontology/projects/ogentic-homepage/generated/json-schemas.json"
+      }
+    },
+    {
+      "id": "ogentic-graph-projects-row-v1",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "slug": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "type": "object"
+      },
+      "ontologyProjection": {
+        "entityIri": "https://ogentic.com/ontology/homepage/PublishedGraphProject",
+        "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+        "compatibilityVersion": "8364ab957caaa2e262013eddd686c22076c73a5614615e2aa820fadb96ab7302",
+        "projectionId": "domain-json-v1",
+        "artifactPath": "ontology/projects/ogentic-homepage/generated/json-schemas.json"
+      }
+    },
+    {
+      "id": "ogentic-graph-repositories-row-v1",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "owner": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "name"
+        ],
+        "type": "object"
+      },
+      "ontologyProjection": {
+        "entityIri": "https://ogentic.com/ontology/homepage/PublishedGraphRepository",
+        "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+        "compatibilityVersion": "03bdc57c99b55f178a33f1e818122134e907c3c5e52b12947ce431d1e8c83a6b",
+        "projectionId": "domain-json-v1",
+        "artifactPath": "ontology/projects/ogentic-homepage/generated/json-schemas.json"
+      }
+    },
+    {
+      "id": "ogentic-graph-nodes-row-v1",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "kind": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "node_key": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "summary": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_key",
+          "kind",
+          "name",
+          "summary"
+        ],
+        "type": "object"
+      },
+      "ontologyProjection": {
+        "entityIri": "https://ogentic.com/ontology/homepage/PublishedGraphNode",
+        "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+        "compatibilityVersion": "b8922c3cbe5c8af93178e8fe5b87c0c26d6ffb26b62587c8388d8176f1a19109",
+        "projectionId": "domain-json-v1",
+        "artifactPath": "ontology/projects/ogentic-homepage/generated/json-schemas.json"
+      }
+    },
+    {
+      "id": "ogentic-graph-node-sources-row-v1",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "commit_sha": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "path": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "source_key": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_key",
+          "path",
+          "commit_sha"
+        ],
+        "type": "object"
+      },
+      "ontologyProjection": {
+        "entityIri": "https://ogentic.com/ontology/homepage/PublishedGraphSource",
+        "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+        "compatibilityVersion": "b20ff4bd6e18bffe479d53846ddc7b966ffd0a47e0e384fdedadc1d3eb437088",
+        "projectionId": "domain-json-v1",
+        "artifactPath": "ontology/projects/ogentic-homepage/generated/json-schemas.json"
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "homepage-content",
+      "databaseNodeId": "platform-postgres",
+      "schema": "public",
+      "name": "homepage_content",
+      "rowSchemaId": "homepage-content-v1"
+    },
+    {
+      "id": "homepage-metrics",
+      "databaseNodeId": "platform-postgres",
+      "schema": "public",
+      "name": "homepage_metrics",
+      "rowSchemaId": "homepage-metrics-row-v1"
+    },
+    {
+      "id": "homepage-testimonials",
+      "databaseNodeId": "platform-postgres",
+      "schema": "public",
+      "name": "homepage_testimonials",
+      "rowSchemaId": "homepage-testimonials-row-v1"
+    },
+    {
+      "id": "ogentic-graph-projects",
+      "databaseNodeId": "platform-postgres",
+      "schema": "public",
+      "name": "ogentic_graph_projects",
+      "rowSchemaId": "ogentic-graph-projects-row-v1"
+    },
+    {
+      "id": "ogentic-graph-repositories",
+      "databaseNodeId": "platform-postgres",
+      "schema": "public",
+      "name": "ogentic_graph_repositories",
+      "rowSchemaId": "ogentic-graph-repositories-row-v1"
+    },
+    {
+      "id": "ogentic-graph-nodes",
+      "databaseNodeId": "platform-postgres",
+      "schema": "public",
+      "name": "ogentic_graph_nodes",
+      "rowSchemaId": "ogentic-graph-nodes-row-v1"
+    },
+    {
+      "id": "ogentic-graph-node-sources",
+      "databaseNodeId": "platform-postgres",
+      "schema": "public",
+      "name": "ogentic_graph_node_sources",
+      "rowSchemaId": "ogentic-graph-node-sources-row-v1"
+    }
+  ],
+  "componentTypes": [
+    {
+      "id": "root-document",
+      "version": "1",
+      "name": "Ogentic document",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/__root.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "root-document",
+      "slots": [
+        {
+          "id": "content",
+          "minChildren": 1,
+          "maxChildren": 1
+        }
+      ]
+    },
+    {
+      "id": "route-outlet",
+      "version": "1",
+      "name": "Route outlet",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/__root.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "route-outlet"
+    },
+    {
+      "id": "homepage-page",
+      "version": "1",
+      "name": "Homepage",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/index.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "homepage-page",
+      "slots": [
+        {
+          "id": "header",
+          "minChildren": 1,
+          "maxChildren": 1
+        },
+        {
+          "id": "content",
+          "minChildren": 0
+        },
+        {
+          "id": "footer",
+          "minChildren": 1,
+          "maxChildren": 1
+        }
+      ]
+    },
+    {
+      "id": "navbar",
+      "version": "1",
+      "name": "Main navigation",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/navbar.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "navbar"
+    },
+    {
+      "id": "footer",
+      "version": "1",
+      "name": "Footer",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/footer.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "footer"
+    },
+    {
+      "id": "homepage-hero",
+      "version": "1",
+      "name": "Homepage introduction",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/hero.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "homepage-hero",
+      "slots": [
+        {
+          "id": "graph",
+          "minChildren": 1,
+          "maxChildren": 1
+        }
+      ]
+    },
+    {
+      "id": "homepage-graph",
+      "version": "1",
+      "name": "Project graph inspector",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "features/projects/inspect-graph/homepage-graph.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "homepage-graph",
+      "slots": [
+        {
+          "id": "api",
+          "minChildren": 1,
+          "maxChildren": 1
+        },
+        {
+          "id": "resources",
+          "minChildren": 1,
+          "maxChildren": 1
+        }
+      ]
+    },
+    {
+      "id": "api-connections",
+      "version": "1",
+      "name": "API connections",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "features/projects/inspect-graph/api-connections.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "api-connections"
+    },
+    {
+      "id": "supabase-resources",
+      "version": "1",
+      "name": "Supabase resources",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "features/projects/inspect-graph/supabase-resources.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "supabase-resources"
+    },
+    {
+      "id": "homepage-features",
+      "version": "1",
+      "name": "Features",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/features/index.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "homepage-features"
+    },
+    {
+      "id": "homepage-stories",
+      "version": "1",
+      "name": "Homepage metrics and stories",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/homepage.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "homepage-stories"
+    },
+    {
+      "id": "homepage-demo",
+      "version": "1",
+      "name": "Local demo data",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/homepage.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "homepage-demo"
+    },
+    {
+      "id": "projects-layout",
+      "version": "1",
+      "name": "Projects layout",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "projects-layout",
+      "slots": [
+        {
+          "id": "content",
+          "minChildren": 1,
+          "maxChildren": 1
+        }
+      ]
+    },
+    {
+      "id": "projects-page",
+      "version": "1",
+      "name": "Projects",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.index.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "projects-page",
+      "slots": [
+        {
+          "id": "content",
+          "minChildren": 1,
+          "maxChildren": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "sign-out",
+          "operationContractId": "project-auth-sign-out",
+          "operationContractVersion": "1"
+        }
+      ]
+    },
+    {
+      "id": "project-list",
+      "version": "1",
+      "name": "Project list",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.index.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "project-list"
+    },
+    {
+      "id": "sign-in-page",
+      "version": "1",
+      "name": "Project sign-in",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.sign-in.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "sign-in-page",
+      "slots": [
+        {
+          "id": "content",
+          "minChildren": 1,
+          "maxChildren": 1
+        }
+      ]
+    },
+    {
+      "id": "sign-in-form",
+      "version": "1",
+      "name": "Sign-in form",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.sign-in.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "sign-in-form",
+      "actions": [
+        {
+          "id": "request-sign-in",
+          "operationContractId": "project-auth-request-sign-in",
+          "operationContractVersion": "1"
+        }
+      ]
+    },
+    {
+      "id": "project-workspace",
+      "version": "1",
+      "name": "Project ontology",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.$projectSlug.ontology.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "project-workspace",
+      "slots": [
+        {
+          "id": "toolbar",
+          "minChildren": 1,
+          "maxChildren": 1
+        },
+        {
+          "id": "content",
+          "minChildren": 1,
+          "maxChildren": 1
+        }
+      ]
+    },
+    {
+      "id": "project-toolbar",
+      "version": "1",
+      "name": "Project toolbar",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.$projectSlug.ontology.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "project-toolbar",
+      "actions": [
+        {
+          "id": "sign-out",
+          "operationContractId": "project-auth-sign-out",
+          "operationContractVersion": "1"
+        }
+      ]
+    },
+    {
+      "id": "ontology-editor",
+      "version": "1",
+      "name": "Edit ontology",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "features/projects/edit-ontology/ontology-editor.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "ontology-editor",
+      "actions": [
+        {
+          "id": "save",
+          "operationContractId": "ontology-api-save",
+          "operationContractVersion": "1"
+        },
+        {
+          "id": "verify",
+          "operationContractId": "ontology-api-verify",
+          "operationContractVersion": "1"
+        },
+        {
+          "id": "open-pr",
+          "operationContractId": "ontology-api-open-pr",
+          "operationContractVersion": "1"
+        }
+      ]
+    },
+    {
+      "id": "component-editor",
+      "version": "1",
+      "name": "Edit components",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/projects.$projectSlug.components.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "component-editor",
+      "actions": [
+        {
+          "id": "save",
+          "operationContractId": "component-graph-api-save",
+          "operationContractVersion": "1"
+        },
+        {
+          "id": "verify",
+          "operationContractId": "component-graph-api-verify",
+          "operationContractVersion": "1"
+        },
+        {
+          "id": "open-pr",
+          "operationContractId": "component-graph-api-open-pr",
+          "operationContractVersion": "1"
+        }
+      ]
+    },
+    {
+      "id": "ide-page",
+      "version": "1",
+      "name": "IDE",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/ide.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "ide-page",
+      "slots": [
+        {
+          "id": "header",
+          "minChildren": 1,
+          "maxChildren": 1
+        },
+        {
+          "id": "content",
+          "minChildren": 0
+        }
+      ]
+    },
+    {
+      "id": "ide-header",
+      "version": "1",
+      "name": "IDE header",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/ide.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "ide-header"
+    },
+    {
+      "id": "ide-intro",
+      "version": "1",
+      "name": "IDE introduction",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/ide.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "ide-intro"
+    },
+    {
+      "id": "ide-workbench",
+      "version": "1",
+      "name": "IDE launcher",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/local-ide.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "ide-workbench",
+      "actions": [
+        {
+          "id": "launch",
+          "operationContractId": "local-ide-gateway-launch",
+          "operationContractVersion": "1"
+        }
+      ]
+    },
+    {
+      "id": "design-system-catalog",
+      "version": "1",
+      "name": "Design system",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/design-system.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1",
+      "rendererId": "design-system-catalog"
+    },
+    {
+      "id": "data-reader",
+      "version": "1",
+      "name": "Homepage data reader",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/lib/homepage.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "graph-reader",
+      "version": "1",
+      "name": "Homepage graph reader",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/lib/homepage-graph.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "homepage-api",
+      "version": "1",
+      "name": "Homepage REST operation",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/v1.pages.$page.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "project-auth",
+      "version": "1",
+      "name": "Project authentication operations",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/server/project-auth.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "auth-callback",
+      "version": "1",
+      "name": "Supabase Auth callback",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/auth.confirm.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-api",
+      "version": "1",
+      "name": "Project ontology operations",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/server/project-ontology.server.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-graph-api",
+      "version": "1",
+      "name": "Project component graph operations",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/routes/v1.projects.$projectSlug.$.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "local-ide-gateway",
+      "version": "1",
+      "name": "Local IDE health and launch adapter",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/components/local-ide.tsx"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "homepage-data-api",
+      "version": "1",
+      "name": "Supabase PostgREST data API",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "apps/ogentic/web/app-spec.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-worker",
+      "version": "1",
+      "name": "Project verification and Git publication worker",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "ontology/worker/src/main.rs"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "deployment-reporter",
+      "version": "1",
+      "name": "Ontology deployment reporter",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "tools/record-ontology-deployment.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-release-reporter",
+      "version": "1",
+      "name": "Component graph activation reporter",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "tools/record-component-graph-activation.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-graph-verifier",
+      "version": "1",
+      "name": "Component graph validator",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "contracts/harness/verify.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "platform-postgres",
+      "version": "1",
+      "name": "Platform Supabase PostgreSQL",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261202225755_ogentic_homepage.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "amplify-preview",
+      "version": "1",
+      "name": "Amplify preview",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "amplify.jsonc"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "amplify-production",
+      "version": "1",
+      "name": "Amplify production",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "amplify.jsonc"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "amplify-server-artifact",
+      "version": "1",
+      "name": "Amplify compute and static assets",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "tools/amplify-start.mjs"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "amplify-publisher",
+      "version": "1",
+      "name": "Amplify deployment and rollback",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "tools/amplify.mjs"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "local-ide-gateway-service",
+      "version": "1",
+      "name": "Local IDE gateway",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "ide/compose.yml"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "local-ide-workbench",
+      "version": "1",
+      "name": "Local IDE workbench",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "ide/compose.yml"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "local-ide-socket",
+      "version": "1",
+      "name": "Local IDE socket volume",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "ide/compose.yml"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "homepage-supabase",
+      "version": "1",
+      "name": "Supabase project",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "apps/ogentic/web/app-spec.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "supabase-auth",
+      "version": "1",
+      "name": "Supabase Auth service",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "apps/ogentic/web/src/server/project-auth.server.ts"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "project-github-app",
+      "version": "1",
+      "name": "GitHub App repository integration",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "ontology/worker/src/github.rs"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-ci",
+      "version": "1",
+      "name": "Ontology verification workflow",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": ".github/workflows/ontology.yml"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-projects",
+      "version": "1",
+      "name": "ontology projects table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-members",
+      "version": "1",
+      "name": "ontology members table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-drafts",
+      "version": "1",
+      "name": "ontology drafts table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-revisions",
+      "version": "1",
+      "name": "ontology revisions table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-jobs",
+      "version": "1",
+      "name": "ontology jobs table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "ontology-releases",
+      "version": "1",
+      "name": "ontology releases table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261204173617_project_ontology.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-drafts",
+      "version": "1",
+      "name": "component drafts table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-revisions",
+      "version": "1",
+      "name": "component revisions table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-component-revisions",
+      "version": "1",
+      "name": "component component-revisions table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-jobs",
+      "version": "1",
+      "name": "component jobs table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-releases",
+      "version": "1",
+      "name": "component releases table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200000_component_graph.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-instance-revisions",
+      "version": "1",
+      "name": "component instance-revisions table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200003_component_instances.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-activation-events",
+      "version": "1",
+      "name": "component activation-events table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200001_component_graph_activation.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    },
+    {
+      "id": "component-activation-bundles",
+      "version": "1",
+      "name": "component activation-bundles table",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261205200002_component_graph_bundle_receipt.sql"
+      },
+      "configurationSchemaId": "component-configuration-v1"
+    }
+  ],
+  "uiPlacements": [
+    {
+      "parentNodeId": "root-document",
+      "slotId": "content",
+      "childNodeId": "root-outlet"
+    },
+    {
+      "parentNodeId": "homepage-page",
+      "slotId": "header",
+      "childNodeId": "navbar"
+    },
+    {
+      "parentNodeId": "homepage-page",
+      "slotId": "content",
+      "childNodeId": "homepage-hero"
+    },
+    {
+      "parentNodeId": "homepage-page",
+      "slotId": "content",
+      "childNodeId": "homepage-features",
+      "position": 1
+    },
+    {
+      "parentNodeId": "homepage-page",
+      "slotId": "content",
+      "childNodeId": "homepage-stories",
+      "position": 2
+    },
+    {
+      "parentNodeId": "homepage-page",
+      "slotId": "content",
+      "childNodeId": "homepage-demo",
+      "position": 3
+    },
+    {
+      "parentNodeId": "homepage-page",
+      "slotId": "footer",
+      "childNodeId": "footer"
+    },
+    {
+      "parentNodeId": "homepage-hero",
+      "slotId": "graph",
+      "childNodeId": "homepage-graph"
+    },
+    {
+      "parentNodeId": "homepage-graph",
+      "slotId": "api",
+      "childNodeId": "api-connections"
+    },
+    {
+      "parentNodeId": "homepage-graph",
+      "slotId": "resources",
+      "childNodeId": "supabase-resources"
+    },
+    {
+      "parentNodeId": "projects-layout",
+      "slotId": "content",
+      "childNodeId": "projects-outlet"
+    },
+    {
+      "parentNodeId": "projects-page",
+      "slotId": "content",
+      "childNodeId": "project-list"
+    },
+    {
+      "parentNodeId": "sign-in-page",
+      "slotId": "content",
+      "childNodeId": "sign-in-form"
+    },
+    {
+      "parentNodeId": "ontology-workspace",
+      "slotId": "toolbar",
+      "childNodeId": "ontology-toolbar"
+    },
+    {
+      "parentNodeId": "ontology-workspace",
+      "slotId": "content",
+      "childNodeId": "ontology-editor"
+    },
+    {
+      "parentNodeId": "components-workspace",
+      "slotId": "toolbar",
+      "childNodeId": "components-toolbar"
+    },
+    {
+      "parentNodeId": "components-workspace",
+      "slotId": "content",
+      "childNodeId": "component-editor"
+    },
+    {
+      "parentNodeId": "ide-page",
+      "slotId": "header",
+      "childNodeId": "ide-header"
+    },
+    {
+      "parentNodeId": "ide-page",
+      "slotId": "content",
+      "childNodeId": "ide-intro"
+    },
+    {
+      "parentNodeId": "ide-page",
+      "slotId": "content",
+      "childNodeId": "ide-workbench",
+      "position": 1
+    }
+  ],
+  "uiRoutes": [
+    {
+      "id": "root-document",
+      "path": "__root__",
+      "rootNodeId": "root-document"
+    },
+    {
+      "id": "homepage-page",
+      "path": "/",
+      "rootNodeId": "homepage-page"
+    },
+    {
+      "id": "projects-layout",
+      "path": "/projects",
+      "rootNodeId": "projects-layout"
+    },
+    {
+      "id": "projects-page",
+      "path": "/projects/",
+      "rootNodeId": "projects-page"
+    },
+    {
+      "id": "sign-in-page",
+      "path": "/projects/sign-in",
+      "rootNodeId": "sign-in-page"
+    },
+    {
+      "id": "ontology-workspace",
+      "path": "/projects/$projectSlug/ontology",
+      "rootNodeId": "ontology-workspace"
+    },
+    {
+      "id": "components-workspace",
+      "path": "/projects/$projectSlug/components",
+      "rootNodeId": "components-workspace"
+    },
+    {
+      "id": "ide-page",
+      "path": "/ide",
+      "rootNodeId": "ide-page"
+    },
+    {
+      "id": "design-system-catalog",
+      "path": "/design-system",
+      "rootNodeId": "design-system-catalog"
+    }
+  ]
+}

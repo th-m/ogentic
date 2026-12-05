@@ -93,3 +93,33 @@ message VerifiedOntologyRevision {
     format: TIMESTAMP
   }];
 }
+
+message ComponentConfiguration {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/ComponentConfiguration"
+    kind: VALUE
+    description: "Required display metadata for the built-in platform component types."
+  };
+
+  optional string label = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentLabel"
+    required: true
+    nonblank: true
+  }];
+  optional string description = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentDescription"
+    nonblank: true
+  }];
+  optional string path = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentArtifactPath"
+    nonblank: true
+  }];
+  optional string title = 4 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentTitle"
+    nonblank: true
+  }];
+  optional string lang = 5 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentLanguage"
+    nonblank: true
+  }];
+}

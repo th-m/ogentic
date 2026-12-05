@@ -1,0 +1,212 @@
+{
+  "ontologyDigest": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+  "projections": {
+    "https://ogentic.com/ontology/homepage/HomepageContent": {
+      "compatibilityVersion": "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {
+          "ctaLabel": [
+            "ctaUrl"
+          ],
+          "ctaUrl": [
+            "ctaLabel"
+          ]
+        },
+        "properties": {
+          "audienceSummary": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "ctaLabel": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "ctaUrl": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "headline": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "pageKey": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "productSummary": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "publishedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pageKey",
+          "headline",
+          "productSummary",
+          "audienceSummary"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/HomepageMetric": {
+      "compatibilityVersion": "4e4ee914f856a3e1d5580b7bf393b8027c6d55a8ffca8d8810fa52dc57db1651",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "customer_count": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "measured_on": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_count"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/HomepageTestimonial": {
+      "compatibilityVersion": "c7341df42906d4fd49652dba9d01cad0bb7318e4c0cf41629040bdeec4423725",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "attribution": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "quote": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "quote",
+          "attribution"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedGraphNode": {
+      "compatibilityVersion": "b8922c3cbe5c8af93178e8fe5b87c0c26d6ffb26b62587c8388d8176f1a19109",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "kind": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "node_key": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "summary": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_key",
+          "kind",
+          "name",
+          "summary"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedGraphProject": {
+      "compatibilityVersion": "8364ab957caaa2e262013eddd686c22076c73a5614615e2aa820fadb96ab7302",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "slug": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedGraphRepository": {
+      "compatibilityVersion": "03bdc57c99b55f178a33f1e818122134e907c3c5e52b12947ce431d1e8c83a6b",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "owner": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedGraphSource": {
+      "compatibilityVersion": "b20ff4bd6e18bffe479d53846ddc7b966ffd0a47e0e384fdedadc1d3eb437088",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "commit_sha": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "path": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "source_key": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_key",
+          "path",
+          "commit_sha"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

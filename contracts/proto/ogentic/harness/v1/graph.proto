@@ -10,6 +10,12 @@ message ProjectGraph {
   repeated Node nodes = 1 [(buf.validate.field).repeated.min_items = 1];
   repeated Relationship relationships = 2;
   repeated DataSchema data_schemas = 3;
+  GitRevision git_revision = 4;
+  optional string revision_id = 5 [(buf.validate.field).string = {max_len: 128, pattern: "\\S"}];
+  repeated TableDefinition tables = 6;
+  repeated ComponentType component_types = 7;
+  repeated UiPlacement ui_placements = 8;
+  repeated UiRoute ui_routes = 9;
 }
 
 message Node {
@@ -29,6 +35,129 @@ message Node {
     Database database = 11;
     Infrastructure infrastructure = 12;
   }
+
+  SourceFile source_file = 13;
+  repeated TableUse table_uses = 14;
+  ComponentTypeRef component_type = 15;
+  repeated Capability capabilities = 16;
+  google.protobuf.Struct configuration = 17;
+  repeated UiActionBinding action_bindings = 18;
+}
+
+message GitRevision {
+  uint64 repository_id = 1 [(buf.validate.field).uint64.gt = 0];
+  string commit_sha = 2 [(buf.validate.field).string.pattern = "^[a-f0-9]{40}$"];
+}
+
+message SourceFile {
+  string path = 1 [(buf.validate.field).string = {min_len: 1, max_len: 400}];
+  optional uint32 line_start = 2 [(buf.validate.field).uint32.gt = 0];
+  optional uint32 line_end = 3 [(buf.validate.field).uint32.gt = 0];
+}
+
+enum ComponentLayer {
+  COMPONENT_LAYER_UNSPECIFIED = 0;
+  COMPONENT_LAYER_FRONTEND = 1;
+  COMPONENT_LAYER_BACKEND = 2;
+  COMPONENT_LAYER_DATABASE = 3;
+  COMPONENT_LAYER_INFRASTRUCTURE = 4;
+}
+
+message ComponentTypeRef {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string version = 2 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$"];
+}
+
+message ComponentType {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string version = 2 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$"];
+  string name = 3 [(buf.validate.field).string = {max_len: 120, pattern: "\\S"}];
+  ComponentLayer layer = 4 [(buf.validate.field).enum = {defined_only: true, not_in: [0]}];
+  SourceFile source_file = 5;
+  optional string configuration_schema_id = 6 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  optional string renderer_id = 7 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  repeated ComponentSlot slots = 8;
+  repeated UiAction actions = 9;
+}
+
+message ComponentSlot {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  uint32 min_children = 2;
+  optional uint32 max_children = 3 [(buf.validate.field).uint32.gt = 0];
+  repeated string allowed_type_ids = 4 [(buf.validate.field).repeated.items.string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+}
+
+enum CapabilityDirection {
+  CAPABILITY_DIRECTION_UNSPECIFIED = 0;
+  CAPABILITY_DIRECTION_REQUIRE = 1;
+  CAPABILITY_DIRECTION_OFFER = 2;
+}
+
+enum HttpProfile {
+  HTTP_PROFILE_UNSPECIFIED = 0;
+  HTTP_PROFILE_AIP_REST = 1;
+  HTTP_PROFILE_SUPABASE_POSTGREST = 2;
+}
+
+message Capability {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string contract_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string contract_version = 3 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$"];
+  CapabilityDirection direction = 4 [(buf.validate.field).enum = {defined_only: true, not_in: [0]}];
+  string protocol = 5 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  repeated string input_port_ids = 6 [(buf.validate.field).repeated.items.string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  repeated string output_port_ids = 7 [(buf.validate.field).repeated.items.string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  optional string operation_id = 8 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  optional HttpProfile http_profile = 9 [(buf.validate.field).enum = {defined_only: true, not_in: [0]}];
+}
+
+message UiAction {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string operation_contract_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string operation_contract_version = 3 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$"];
+}
+
+message UiActionBinding {
+  string action_id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string target_node_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string operation_id = 3 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+}
+
+message UiPlacement {
+  string parent_node_id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string slot_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string child_node_id = 3 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  uint32 position = 4;
+}
+
+message UiRoute {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string path = 2 [(buf.validate.field).string = {min_len: 1, max_len: 240}];
+  string root_node_id = 3 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+}
+
+enum TableOperation {
+  TABLE_OPERATION_UNSPECIFIED = 0;
+  TABLE_OPERATION_SELECT = 1;
+  TABLE_OPERATION_INSERT = 2;
+  TABLE_OPERATION_UPDATE = 3;
+  TABLE_OPERATION_DELETE = 4;
+  TABLE_OPERATION_MANAGE = 5;
+}
+
+message TableDefinition {
+  string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string database_node_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string schema = 3 [(buf.validate.field).string = {max_len: 63, pattern: "\\S"}];
+  string name = 4 [(buf.validate.field).string = {max_len: 63, pattern: "\\S"}];
+  string row_schema_id = 5 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+}
+
+message TableUse {
+  string table_id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  repeated TableOperation operations = 2 [(buf.validate.field).repeated = {
+    min_items: 1, unique: true, items: {enum: {defined_only: true, not_in: [0]}}
+  }];
 }
 
 message Project {
@@ -79,6 +208,15 @@ message DataSchema {
   // This ID identifies a single version of a JSON Schema for port data.
   string id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
   google.protobuf.Struct json_schema = 2 [(buf.validate.field).required = true];
+  OntologyProjection ontology_projection = 3;
+}
+
+message OntologyProjection {
+  string entity_iri = 1 [(buf.validate.field).string.pattern = "^[a-zA-Z][a-zA-Z0-9+.-]*:\\S+$"];
+  string ontology_digest = 2 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  string compatibility_version = 3 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+  string projection_id = 4 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  optional string artifact_path = 5 [(buf.validate.field).string.pattern = "^ontology/projects/[a-z0-9]+(-[a-z0-9]+)*/generated/json-schemas\\.json$"];
 }
 
 message Relationship {
@@ -91,6 +229,7 @@ message Relationship {
     Contains contains = 4;
     DeploysTo deploys_to = 5;
     DataFlow data_flow = 6;
+    BindsCapability binds_capability = 7;
   }
 }
 
@@ -102,10 +241,18 @@ message DataFlow {
   string input_port = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
 }
 
+message BindsCapability {
+  string requirement_id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string offer_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  string environment_id = 3 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+}
+
 // The recipient resolves the relationship against the same graph before delivery.
 message DataTransfer {
   string relationship_id = 1 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
   string schema_id = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
   google.protobuf.Value payload = 3 [(buf.validate.field).required = true];
   string project_id = 4 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
+  optional string graph_revision_id = 5 [(buf.validate.field).string = {max_len: 128, pattern: "\\S"}];
+  optional string environment_id = 6 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{0,63}$"];
 }

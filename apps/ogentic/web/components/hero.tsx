@@ -1,8 +1,6 @@
 import { IconArrowDown, IconArrowUpRight } from "@tabler/icons-react";
-import { resolveAppSpec, type VerifiedEntity } from "@contracts/domains/projects/api-components";
-import type { HomepageGraph } from "@contracts/domains/projects/graph";
-import { HomepageGraphPreview } from "@features/projects/inspect-graph/homepage-graph";
-import { appSpec } from "@/app-spec";
+import type { ReactNode } from "react";
+import type { VerifiedEntity } from "@contracts/domains/projects/api-components";
 import type {
   HomepageContent,
   HomepageContentCompatibilityVersion,
@@ -13,14 +11,13 @@ import { Heading } from "./heading";
 import { Subheading } from "./subheading";
 import { Button } from "./ui/button";
 
-const homepageSpec = resolveAppSpec(appSpec);
 type HeroContent = VerifiedEntity<HomepageContent, HomepageContentCompatibilityVersion,
   "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5">;
 
 export function Hero({ content, unavailable, graph }: {
   content: HeroContent | null;
   unavailable: boolean;
-  graph: HomepageGraph | null;
+  graph: ReactNode;
 }) {
   const url = content?.ctaUrl ? URL.parse(content.ctaUrl, "https://ogentic.invalid") : null;
   const safeCta = url && (url.protocol === "https:" || url.protocol === "http:");
@@ -57,7 +54,7 @@ export function Hero({ content, unavailable, graph }: {
             </Button>
           </div>
         </div>
-        <HomepageGraphPreview graph={graph} apis={homepageSpec.apis} supabaseResources={homepageSpec.supabaseResources} />
+        {graph}
       </Container>
       <GradientDivider />
     </section>

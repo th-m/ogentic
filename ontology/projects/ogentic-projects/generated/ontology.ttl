@@ -6,7 +6,15 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://ogentic.com/ontology/projects> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:dbc7918bd3bf4597e026c807249acfebba0b79b6069ff0b8f7c6417790192970> .
+<https://ogentic.com/ontology/projects> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:0db3b52f2a45259f71f02e10273c9b35c6fc18d669b186d438174c43fa0055aa> .
+
+<https://ogentic.com/ontology/projects/ComponentConfiguration> a owl:Class ; rdfs:label "ComponentConfiguration" .
+<https://ogentic.com/ontology/projects/ComponentConfiguration> rdfs:comment "Required display metadata for the built-in platform component types." .
+<https://ogentic.com/ontology/projects/componentLabel> a owl:DatatypeProperty ; rdfs:label "label" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/componentDescription> a owl:DatatypeProperty ; rdfs:label "description" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/componentArtifactPath> a owl:DatatypeProperty ; rdfs:label "path" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/componentTitle> a owl:DatatypeProperty ; rdfs:label "title" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/componentLanguage> a owl:DatatypeProperty ; rdfs:label "lang" ; rdfs:range xsd:string .
 
 <https://ogentic.com/ontology/projects/OntologyDraft> a owl:Class ; rdfs:label "OntologyDraft" .
 <https://ogentic.com/ontology/projects/OntologyDraft> rdfs:comment "The optimistic revision of a project's editable source bundle." .

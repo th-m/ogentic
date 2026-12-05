@@ -16,21 +16,23 @@ export function projectSignInStatus(value: unknown): SignInStatus | undefined {
   if (typeof value === "string" && Object.hasOwn(signInMessages, value)) return value as SignInStatus;
 }
 
-function returnProjectSlug(path: unknown) {
-  const slug = typeof path === "string" ? /^\/projects\/([^/]+)\/ontology$/.exec(path)?.[1] : undefined;
-  return slug && ontologyProjectSlug.test(slug) ? slug : undefined;
+function returnProject(path: unknown) {
+  const match = typeof path === "string" ? /^\/projects\/([^/]+)\/(ontology|components)$/.exec(path) : null;
+  if (!match || !ontologyProjectSlug.test(match[1])) return undefined;
+  return { slug: match[1], surface: match[2] === "components" ? "components" : "ontology" } as const;
 }
 
 export function projectReturnPath(path: unknown) {
-  const slug = returnProjectSlug(path);
-  return slug ? `/projects/${slug}/ontology` : "/projects";
+  const project = returnProject(path);
+  return project ? `/projects/${project.slug}/${project.surface}` : "/projects";
 }
 
 export function redirectToProject(path: unknown) {
-  const projectSlug = returnProjectSlug(path);
-  return projectSlug
-    ? redirect({ to: "/projects/$projectSlug/ontology", params: { projectSlug }, headers: privateProjectHeaders })
-    : redirect({ to: "/projects", headers: privateProjectHeaders });
+  const project = returnProject(path);
+  if (!project) return redirect({ to: "/projects", headers: privateProjectHeaders });
+  const params = { projectSlug: project.slug };
+  const to = project.surface === "components" ? "/projects/$projectSlug/components" : "/projects/$projectSlug/ontology";
+  return redirect({ to, params, headers: privateProjectHeaders });
 }
 
 export function redirectToProjectSignIn(next?: string, status?: SignInStatus, statusCode = 307) {

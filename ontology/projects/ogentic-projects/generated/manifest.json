@@ -1,9 +1,166 @@
 {
-  "revision": "dbc7918bd3bf4597e026c807249acfebba0b79b6069ff0b8f7c6417790192970",
+  "revision": "0db3b52f2a45259f71f02e10273c9b35c6fc18d669b186d438174c43fa0055aa",
   "ontologyIri": "https://ogentic.com/ontology/projects",
   "profile": "ogentic.ontology.v1",
   "imports": {},
   "entities": {
+    "https://ogentic.com/ontology/projects/ComponentConfiguration": {
+      "name": "ComponentConfiguration",
+      "kind": "value",
+      "compatibilityVersion": "68ba61195e41f779a7e9ef5ed8f2cf899c53aa6b93f877d90416bcb5893f1a48",
+      "shapeVersion": "68ba61195e41f779a7e9ef5ed8f2cf899c53aa6b93f877d90416bcb5893f1a48",
+      "description": "Required display metadata for the built-in platform component types.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentLabel",
+          "name": "label",
+          "jsonName": "label",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 104
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentDescription",
+          "name": "description",
+          "jsonName": "description",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 109
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentArtifactPath",
+          "name": "path",
+          "jsonName": "path",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 113
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentTitle",
+          "name": "title",
+          "jsonName": "title",
+          "tag": 4,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 117
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentLanguage",
+          "name": "lang",
+          "jsonName": "lang",
+          "tag": 5,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "projects.proto",
+            "line": 121
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
     "https://ogentic.com/ontology/projects/OntologyDraft": {
       "name": "OntologyDraft",
       "kind": "value",
