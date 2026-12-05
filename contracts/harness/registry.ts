@@ -279,7 +279,7 @@ export function validateRegistry(graph: ProjectGraph, context: RegistryContext, 
     throw new GraphIssue("missing-git-revision", "A verified graph requires a pinned Git repository and commit", "gitRevision");
   }
   if (evidence) validateProjections(graph, evidence);
-  const componentTypes = index(graph.componentTypes, typeKey, "component type version", "componentTypes");
+  const componentTypes = index<ComponentType>(graph.componentTypes, typeKey, "component type version", "componentTypes");
   const installedTypes = new Map<string, ComponentType>();
   const typeIds = new Set(graph.componentTypes.map((type) => type.id));
   for (const [key, type] of componentTypes) {
