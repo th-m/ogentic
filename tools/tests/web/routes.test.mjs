@@ -6,24 +6,6 @@ import { after, mock, test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { decodePlatformConfiguration } from "../../../apps/ogentic/web/src/platform/verified-configurations.ts";
 
-test("rejects platform configurations the active runtime cannot serve", () => {
-  assert.throws(() => decodePlatformConfiguration("homepage-page-config-v1", {
-    label: "Homepage", page: "pages/other",
-  }), /requires resource pages\/home/);
-  assert.throws(() => decodePlatformConfiguration("homepage-reader-config-v1", {
-    label: "Reader", pageKey: "other", dataApiId: "homepage-data-api", readTimeoutMs: 1000,
-  }), /requires page key home/);
-
-  const editorApi = { label: "Editor", database: "platform-postgres", auth: "project-auth", worker: "ontology-worker" };
-  assert.deepEqual(decodePlatformConfiguration("ontology-api-config-v1", editorApi), editorApi);
-  assert.throws(() => decodePlatformConfiguration("ontology-api-config-v1", {
-    ...editorApi, database: "homepage-data-api",
-  }), /requires database platform-postgres/);
-  assert.throws(() => decodePlatformConfiguration("component-graph-api-config-v1", {
-    ...editorApi, verifier: "ontology-worker",
-  }), /requires component-graph-verifier/);
-});
-
 const appOrigin = "https://ogentic.test";
 const supabaseOrigin = "https://supabase.test";
 const projectPath = "/projects/test-project/ontology";
@@ -187,6 +169,24 @@ const { default: app } = await import(serverEntry
 function call(path, init) {
   return app.fetch(new Request(new URL(path, appOrigin), init));
 }
+
+test("rejects platform configurations the active runtime cannot serve", () => {
+  assert.throws(() => decodePlatformConfiguration("homepage-page-config-v1", {
+    label: "Homepage", page: "pages/other",
+  }), /requires resource pages\/home/);
+  assert.throws(() => decodePlatformConfiguration("homepage-reader-config-v1", {
+    label: "Reader", pageKey: "other", dataApiId: "homepage-data-api", readTimeoutMs: 1000,
+  }), /requires page key home/);
+
+  const editorApi = { label: "Editor", database: "platform-postgres", auth: "project-auth", worker: "ontology-worker" };
+  assert.deepEqual(decodePlatformConfiguration("ontology-api-config-v1", editorApi), editorApi);
+  assert.throws(() => decodePlatformConfiguration("ontology-api-config-v1", {
+    ...editorApi, database: "homepage-data-api",
+  }), /requires database platform-postgres/);
+  assert.throws(() => decodePlatformConfiguration("component-graph-api-config-v1", {
+    ...editorApi, verifier: "ontology-worker",
+  }), /requires component-graph-verifier/);
+});
 
 test("renders the published homepage and returns a named Page resource", async () => {
   const page = await call("/");
