@@ -8,7 +8,7 @@ type Renderer = (view: {
   props: Readonly<PlatformComponentConfiguration> | undefined;
   context: RenderContext;
   slot: (name: string, context?: RenderContext) => ReactNode;
-  allowsAction: (id: string, targetNodeId: string) => boolean;
+  allowsAction: (id: string, targetNodeId: string, operationId?: string) => boolean;
 }) => ReactNode;
 
 export type PlatformRenderers = Partial<Record<PlatformRenderer, Renderer>>;
@@ -27,9 +27,9 @@ export function renderPublishedRoute(route: PlatformRoute, renderers: PlatformRe
     return render({
       props: node.props,
       context,
-      allowsAction: (actionId, targetNodeId) => {
+      allowsAction: (actionId, targetNodeId, operationId = actionId) => {
         const binding = node.actions?.[actionId];
-        return binding?.targetNodeId === targetNodeId && binding.operationId === actionId;
+        return binding?.targetNodeId === targetNodeId && binding.operationId === operationId;
       },
       slot: (name, childContext = context) => {
         const child = node.slots[name];

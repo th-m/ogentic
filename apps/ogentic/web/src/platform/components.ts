@@ -1,5 +1,6 @@
 import type { VerifiedEntity } from "../../../../../contracts/domains/projects/api-components.ts";
 import type { ComponentConfiguration, ComponentConfigurationCompatibilityVersion } from "../../../../../ontology/projects/ogentic-projects/generated/types.ts";
+import type { PlatformConfigurationSchema } from "./verified-configurations.ts";
 
 export const platformRoutes = [
   "__root__",
@@ -51,6 +52,7 @@ export type PlatformComponentConfiguration = VerifiedEntity<ComponentConfigurati
 
 export type PublishedPlatformNode = {
   renderer: PlatformRenderer;
+  configurationSchemaId: PlatformConfigurationSchema;
   props?: Readonly<PlatformComponentConfiguration>;
   slots: Readonly<Record<string, string | readonly string[]>>;
   actions?: Readonly<Record<string, PublishedPlatformAction>>;

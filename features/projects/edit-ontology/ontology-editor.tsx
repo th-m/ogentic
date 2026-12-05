@@ -6,6 +6,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { IconCheck, IconFileCode, IconGitPullRequest, IconPlus } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 import type { AppOntologyBinding } from "@contracts/domains/projects/api-components";
+import type { OntologyEditorConfig } from "@contracts/domains/projects/editor-operations";
 import type {
   EnqueueOntologyJob,
   OntologyFiles,
@@ -43,6 +44,7 @@ type OntologyEditorProps = {
   projectSlug: string;
   bindings: readonly AppOntologyBinding[];
   actions: { save: boolean; verify: boolean; openPr: boolean };
+  configuration: OntologyEditorConfig;
 };
 
 export function OntologyEditor(props: OntologyEditorProps) {
@@ -50,15 +52,15 @@ export function OntologyEditor(props: OntologyEditorProps) {
     ...projectOntologyQueryOptions(props.projectSlug),
     refetchInterval: (queryState) => {
       const jobs = queryState.state.data?.jobs ?? [];
-      if (jobs.some(isPendingJob)) return 2000;
-      return jobs.some(hasOpenPullRequest) ? 15000 : false;
+      if (jobs.some(isPendingJob)) return props.configuration.jobPollIntervalMs;
+      return jobs.some(hasOpenPullRequest) ? props.configuration.pullRequestPollIntervalMs : false;
     },
   });
   if (!query.data) return <p role={query.error ? "alert" : "status"}>{query.error?.message ?? "Loading ontology…"}</p>;
   return <OntologyEditorContent {...props} overview={query.data} queryError={query.error} isRefreshing={query.isFetching} />;
 }
 
-function OntologyEditorContent({ projectSlug, bindings, actions, overview, queryError, isRefreshing }: OntologyEditorProps & {
+function OntologyEditorContent({ projectSlug, bindings, actions, configuration, overview, queryError, isRefreshing }: OntologyEditorProps & {
   overview: OntologyOverview;
   queryError: Error | null;
   isRefreshing: boolean;
@@ -193,12 +195,13 @@ function OntologyEditorContent({ projectSlug, bindings, actions, overview, query
   }
 
   return (
-    <div className="space-y-6">
+    <section aria-label={configuration.label} className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b pb-5">
         <div>
           <p className="text-sm font-medium text-muted-foreground">{overview.project.name}</p>
           <h1 className="mt-1 font-display text-3xl font-semibold">Ontology</h1>
           <p className="mt-1 text-sm text-muted-foreground">{overview.project.repository} · {overview.project.base_branch}</p>
+          {configuration.description && <p className="mt-1 text-sm text-muted-foreground">{configuration.description}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" onClick={() => void invalidate()} disabled={isRefreshing}>Refresh</Button>
@@ -314,6 +317,6 @@ function OntologyEditorContent({ projectSlug, bindings, actions, overview, query
         </section>
       </div>
       <OntologyHistory overview={overview} />
-    </div>
+    </section>
   );
 }

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { aipOperations } from "@contracts/domains/projects/aip";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { signOutProjects } from "../server/project-auth";
@@ -16,16 +17,25 @@ export function ProjectWorkspace({ route, projectSlug, result, editor }: {
   route: typeof ontologyRoute | typeof componentRoute;
   projectSlug: string;
   result: WorkspaceResult;
-  editor: (actions: WorkspaceActions) => ReactNode;
+  editor: (actions: WorkspaceActions, configuration: unknown) => ReactNode;
 }) {
   const isOntology = route === ontologyRoute;
   const renderer = isOntology ? "ontology-editor" : "component-editor";
   const operationTarget = isOntology ? "ontology-api" : "component-graph-api";
-  const renderEditor: NonNullable<PlatformRenderers["component-editor"]> = ({ allowsAction }) => result.ok ? editor({
-    save: allowsAction("save", operationTarget),
-    verify: allowsAction("verify", operationTarget),
-    openPr: allowsAction("open-pr", operationTarget),
-  }) : <p role="alert" className="text-muted-foreground">{result.error}</p>;
+  const operations = isOntology ? {
+    save: aipOperations.updateOntologyDraft.id,
+    verify: aipOperations.verifyOntology.id,
+    openPr: aipOperations.openOntologyPullRequest.id,
+  } : {
+    save: aipOperations.updateComponentGraphDraft.id,
+    verify: aipOperations.verifyComponentGraph.id,
+    openPr: aipOperations.openComponentGraphPullRequest.id,
+  };
+  const renderEditor: NonNullable<PlatformRenderers["component-editor"]> = ({ allowsAction, props }) => result.ok ? editor({
+    save: allowsAction("save", operationTarget, operations.save),
+    verify: allowsAction("verify", operationTarget, operations.verify),
+    openPr: allowsAction("open-pr", operationTarget, operations.openPr),
+  }, props) : <p role="alert" className="text-muted-foreground">{result.error}</p>;
   return renderPublishedRoute(route, {
     "project-workspace": ({ slot }) => <Container className="py-9 sm:py-12">{slot("toolbar")}{slot("content")}</Container>,
     "project-toolbar": ({ allowsAction }) => (

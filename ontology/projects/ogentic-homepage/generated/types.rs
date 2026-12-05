@@ -13,6 +13,10 @@ where
     T::deserialize(deserializer).map(Some)
 }
 
+fn ontology_distinct<T: PartialEq>(values: &[T]) -> bool {
+    values.iter().enumerate().all(|(index, value)| !values[..index].contains(value))
+}
+
 fn ontology_timestamp(value: &str) -> bool {
     let bytes = value.as_bytes();
     if bytes.len() < 20 || bytes.len() > 32 || bytes[4] != b'-' || bytes[7] != b'-' ||
@@ -157,6 +161,60 @@ impl TryFrom<ontology_raw::HomepageContent> for HomepageContent {
     }
 }
 
+pub const HOMEPAGE_DATA_READER_CONFIGURATION_COMPATIBILITY_VERSION: &str = "061ef52123ff07d845074bc465c98bf8525451739851edb201859d98f77b40c1";
+pub type HomepageDataReaderConfigurationCompatibilityVersion = OntologyCompatibilityVersion<0x061ef52123ff07d8, 0x45074bc465c98bf8, 0x525451739851edb2, 0x01859d98f77b40c1>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::HomepageDataReaderConfiguration")]
+pub struct HomepageDataReaderConfiguration {
+    #[serde(rename = "label")]
+    pub label: String,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "dataApiId")]
+    pub data_api_id: String,
+    #[serde(rename = "pageKey")]
+    pub page_key: String,
+    #[serde(rename = "readTimeoutMs")]
+    pub read_timeout_ms: i32,
+}
+
+impl HomepageDataReaderConfiguration {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.label.trim().is_empty() {
+            return Err("HomepageDataReaderConfiguration.label: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.description {
+            if value.trim().is_empty() {
+                return Err("HomepageDataReaderConfiguration.description: expected a nonblank string".into());
+            }
+        }
+        if self.data_api_id.trim().is_empty() {
+            return Err("HomepageDataReaderConfiguration.dataApiId: expected a nonblank string".into());
+        }
+        if self.page_key.trim().is_empty() {
+            return Err("HomepageDataReaderConfiguration.pageKey: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::HomepageDataReaderConfiguration> for HomepageDataReaderConfiguration {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::HomepageDataReaderConfiguration) -> Result<Self, Self::Error> {
+        let value = Self {
+            label: raw.label,
+            description: raw.description,
+            data_api_id: raw.data_api_id,
+            page_key: raw.page_key,
+            read_timeout_ms: raw.read_timeout_ms.0,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
 pub const HOMEPAGE_METRIC_COMPATIBILITY_VERSION: &str = "4e4ee914f856a3e1d5580b7bf393b8027c6d55a8ffca8d8810fa52dc57db1651";
 pub type HomepageMetricCompatibilityVersion = OntologyCompatibilityVersion<0x4e4ee914f856a3e1, 0xd5580b7bf393b802, 0x7c6d55a8ffca8d88, 0x10fa52dc57db1651>;
 
@@ -187,6 +245,97 @@ impl TryFrom<ontology_raw::HomepageMetric> for HomepageMetric {
         let value = Self {
             customer_count: raw.customer_count.0,
             measured_on: raw.measured_on,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const HOMEPAGE_PAGE_CONFIGURATION_COMPATIBILITY_VERSION: &str = "94083c54161e966425f3a3d573d116d36e45004d0e7b2fbf3926c97ee1d30976";
+pub type HomepagePageConfigurationCompatibilityVersion = OntologyCompatibilityVersion<0x94083c54161e9664, 0x25f3a3d573d116d3, 0x6e45004d0e7b2fbf, 0x3926c97ee1d30976>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::HomepagePageConfiguration")]
+pub struct HomepagePageConfiguration {
+    #[serde(rename = "label")]
+    pub label: String,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "page")]
+    pub page: String,
+}
+
+impl HomepagePageConfiguration {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.label.trim().is_empty() {
+            return Err("HomepagePageConfiguration.label: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.description {
+            if value.trim().is_empty() {
+                return Err("HomepagePageConfiguration.description: expected a nonblank string".into());
+            }
+        }
+        if self.page.trim().is_empty() {
+            return Err("HomepagePageConfiguration.page: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::HomepagePageConfiguration> for HomepagePageConfiguration {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::HomepagePageConfiguration) -> Result<Self, Self::Error> {
+        let value = Self {
+            label: raw.label,
+            description: raw.description,
+            page: raw.page,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const HOMEPAGE_READ_RESULT_COMPATIBILITY_VERSION: &str = "d0bddf2342342b2a69796737aff70aa3a459ba09481e35ff30c1217818cd9f8b";
+pub type HomepageReadResultCompatibilityVersion = OntologyCompatibilityVersion<0xd0bddf2342342b2a, 0x69796737aff70aa3, 0xa459ba09481e35ff, 0x30c1217818cd9f8b>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::HomepageReadResult")]
+pub struct HomepageReadResult {
+    #[serde(rename = "content", skip_serializing_if = "Option::is_none")]
+    pub content: Option<PublishedPageCopy>,
+    #[serde(rename = "metric", skip_serializing_if = "Option::is_none")]
+    pub metric: Option<PublishedPageMetric>,
+    #[serde(rename = "testimonials")]
+    pub testimonials: Vec<HomepageTestimonialEntry>,
+}
+
+impl HomepageReadResult {
+    pub fn validate(&self) -> Result<(), String> {
+        if let Some(value) = &self.content {
+            value.validate()?;
+        }
+        if let Some(value) = &self.metric {
+            value.validate()?;
+        }
+        if !ontology_distinct(&self.testimonials) {
+            return Err("HomepageReadResult.testimonials: expected distinct values".into());
+        }
+        for value in &self.testimonials {
+            value.validate()?;
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::HomepageReadResult> for HomepageReadResult {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::HomepageReadResult) -> Result<Self, Self::Error> {
+        let value = Self {
+            content: raw.content,
+            metric: raw.metric,
+            testimonials: raw.testimonials,
         };
         value.validate()?;
         Ok(value)
@@ -224,6 +373,38 @@ impl TryFrom<ontology_raw::HomepageTestimonial> for HomepageTestimonial {
         let value = Self {
             quote: raw.quote,
             attribution: raw.attribution,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const HOMEPAGE_TESTIMONIAL_ENTRY_COMPATIBILITY_VERSION: &str = "e25e046aed43b08becab3e4d57cfce852307cba398c71e0d082c4a67d2083e96";
+pub type HomepageTestimonialEntryCompatibilityVersion = OntologyCompatibilityVersion<0xe25e046aed43b08b, 0xecab3e4d57cfce85, 0x2307cba398c71e0d, 0x082c4a67d2083e96>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::HomepageTestimonialEntry")]
+pub struct HomepageTestimonialEntry {
+    #[serde(rename = "position")]
+    pub position: i32,
+    #[serde(rename = "testimonial")]
+    pub testimonial: HomepageTestimonial,
+}
+
+impl HomepageTestimonialEntry {
+    pub fn validate(&self) -> Result<(), String> {
+        self.testimonial.validate()?;
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::HomepageTestimonialEntry> for HomepageTestimonialEntry {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::HomepageTestimonialEntry) -> Result<Self, Self::Error> {
+        let value = Self {
+            position: raw.position.0,
+            testimonial: raw.testimonial,
         };
         value.validate()?;
         Ok(value)
@@ -390,6 +571,152 @@ impl TryFrom<ontology_raw::PublishedGraphSource> for PublishedGraphSource {
     }
 }
 
+pub const PUBLISHED_PAGE_COMPATIBILITY_VERSION: &str = "a7eeb2cca9b55a740e2affd31bd5cb15251e5915c5d1c3990e149f4ee6ca4941";
+pub type PublishedPageCompatibilityVersion = OntologyCompatibilityVersion<0xa7eeb2cca9b55a74, 0x0e2affd31bd5cb15, 0x251e5915c5d1c399, 0x0e149f4ee6ca4941>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::PublishedPage")]
+pub struct PublishedPage {
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "content")]
+    pub content: PublishedPageCopy,
+    #[serde(rename = "metric", skip_serializing_if = "Option::is_none")]
+    pub metric: Option<PublishedPageMetric>,
+    #[serde(rename = "testimonials")]
+    pub testimonials: Vec<HomepageTestimonialEntry>,
+}
+
+impl PublishedPage {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.name.trim().is_empty() {
+            return Err("PublishedPage.name: expected a nonblank string".into());
+        }
+        self.content.validate()?;
+        if let Some(value) = &self.metric {
+            value.validate()?;
+        }
+        if !ontology_distinct(&self.testimonials) {
+            return Err("PublishedPage.testimonials: expected distinct values".into());
+        }
+        for value in &self.testimonials {
+            value.validate()?;
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::PublishedPage> for PublishedPage {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::PublishedPage) -> Result<Self, Self::Error> {
+        let value = Self {
+            name: raw.name,
+            content: raw.content,
+            metric: raw.metric,
+            testimonials: raw.testimonials,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const PUBLISHED_PAGE_COPY_COMPATIBILITY_VERSION: &str = "6e266d857649046303099d613d6aadc90e6b19d261f3f47f6d73e53c6b31a749";
+pub type PublishedPageCopyCompatibilityVersion = OntologyCompatibilityVersion<0x6e266d8576490463, 0x03099d613d6aadc9, 0x0e6b19d261f3f47f, 0x6d73e53c6b31a749>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::PublishedPageCopy")]
+pub struct PublishedPageCopy {
+    #[serde(rename = "headline")]
+    pub headline: String,
+    #[serde(rename = "productSummary")]
+    pub product_summary: String,
+    #[serde(rename = "audienceSummary")]
+    pub audience_summary: String,
+    #[serde(rename = "ctaLabel", skip_serializing_if = "Option::is_none")]
+    pub cta_label: Option<String>,
+    #[serde(rename = "ctaUrl", skip_serializing_if = "Option::is_none")]
+    pub cta_url: Option<String>,
+}
+
+impl PublishedPageCopy {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.headline.trim().is_empty() {
+            return Err("PublishedPageCopy.headline: expected a nonblank string".into());
+        }
+        if self.product_summary.trim().is_empty() {
+            return Err("PublishedPageCopy.productSummary: expected a nonblank string".into());
+        }
+        if self.audience_summary.trim().is_empty() {
+            return Err("PublishedPageCopy.audienceSummary: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.cta_label {
+            if value.trim().is_empty() {
+                return Err("PublishedPageCopy.ctaLabel: expected a nonblank string".into());
+            }
+        }
+        if let Some(value) = &self.cta_url {
+            if value.trim().is_empty() {
+                return Err("PublishedPageCopy.ctaUrl: expected a nonblank string".into());
+            }
+        }
+        if self.cta_label.is_some() != self.cta_url.is_some() {
+            return Err("PublishedPageCopy: expected cta_label and cta_url together".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::PublishedPageCopy> for PublishedPageCopy {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::PublishedPageCopy) -> Result<Self, Self::Error> {
+        let value = Self {
+            headline: raw.headline,
+            product_summary: raw.product_summary,
+            audience_summary: raw.audience_summary,
+            cta_label: raw.cta_label,
+            cta_url: raw.cta_url,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const PUBLISHED_PAGE_METRIC_COMPATIBILITY_VERSION: &str = "1f3bbd8bef1906de6d8307842997a0038a151faee2e0fa138458f0fd2df4b641";
+pub type PublishedPageMetricCompatibilityVersion = OntologyCompatibilityVersion<0x1f3bbd8bef1906de, 0x6d8307842997a003, 0x8a151faee2e0fa13, 0x8458f0fd2df4b641>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::PublishedPageMetric")]
+pub struct PublishedPageMetric {
+    #[serde(rename = "customerCount")]
+    pub customer_count: i32,
+    #[serde(rename = "measuredOn")]
+    pub measured_on: String,
+}
+
+impl PublishedPageMetric {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.measured_on.trim().is_empty() {
+            return Err("PublishedPageMetric.measuredOn: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::PublishedPageMetric> for PublishedPageMetric {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::PublishedPageMetric) -> Result<Self, Self::Error> {
+        let value = Self {
+            customer_count: raw.customer_count.0,
+            measured_on: raw.measured_on,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
 mod ontology_raw {
     use serde::Deserialize;
 
@@ -414,6 +741,21 @@ mod ontology_raw {
 
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
+    pub struct HomepageDataReaderConfiguration {
+        #[serde(rename = "label")]
+        pub(super) label: String,
+        #[serde(rename = "description", default, deserialize_with = "super::ontology_present")]
+        pub(super) description: Option<String>,
+        #[serde(rename = "dataApiId")]
+        pub(super) data_api_id: String,
+        #[serde(rename = "pageKey")]
+        pub(super) page_key: String,
+        #[serde(rename = "readTimeoutMs")]
+        pub(super) read_timeout_ms: super::OntologyInteger,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
     pub struct HomepageMetric {
         #[serde(rename = "customer_count")]
         pub(super) customer_count: super::OntologyInteger,
@@ -423,11 +765,42 @@ mod ontology_raw {
 
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
+    pub struct HomepagePageConfiguration {
+        #[serde(rename = "label")]
+        pub(super) label: String,
+        #[serde(rename = "description", default, deserialize_with = "super::ontology_present")]
+        pub(super) description: Option<String>,
+        #[serde(rename = "page")]
+        pub(super) page: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct HomepageReadResult {
+        #[serde(rename = "content", default, deserialize_with = "super::ontology_present")]
+        pub(super) content: Option<super::PublishedPageCopy>,
+        #[serde(rename = "metric", default, deserialize_with = "super::ontology_present")]
+        pub(super) metric: Option<super::PublishedPageMetric>,
+        #[serde(rename = "testimonials", default)]
+        pub(super) testimonials: Vec<super::HomepageTestimonialEntry>,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
     pub struct HomepageTestimonial {
         #[serde(rename = "quote")]
         pub(super) quote: String,
         #[serde(rename = "attribution")]
         pub(super) attribution: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct HomepageTestimonialEntry {
+        #[serde(rename = "position")]
+        pub(super) position: super::OntologyInteger,
+        #[serde(rename = "testimonial")]
+        pub(super) testimonial: super::HomepageTestimonial,
     }
 
     #[derive(Deserialize)]
@@ -468,5 +841,42 @@ mod ontology_raw {
         pub(super) path: String,
         #[serde(rename = "commit_sha")]
         pub(super) commit_sha: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct PublishedPage {
+        #[serde(rename = "name")]
+        pub(super) name: String,
+        #[serde(rename = "content")]
+        pub(super) content: super::PublishedPageCopy,
+        #[serde(rename = "metric", default, deserialize_with = "super::ontology_present")]
+        pub(super) metric: Option<super::PublishedPageMetric>,
+        #[serde(rename = "testimonials", default)]
+        pub(super) testimonials: Vec<super::HomepageTestimonialEntry>,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct PublishedPageCopy {
+        #[serde(rename = "headline")]
+        pub(super) headline: String,
+        #[serde(rename = "productSummary")]
+        pub(super) product_summary: String,
+        #[serde(rename = "audienceSummary")]
+        pub(super) audience_summary: String,
+        #[serde(rename = "ctaLabel", default, deserialize_with = "super::ontology_present")]
+        pub(super) cta_label: Option<String>,
+        #[serde(rename = "ctaUrl", default, deserialize_with = "super::ontology_present")]
+        pub(super) cta_url: Option<String>,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct PublishedPageMetric {
+        #[serde(rename = "customerCount")]
+        pub(super) customer_count: super::OntologyInteger,
+        #[serde(rename = "measuredOn")]
+        pub(super) measured_on: String,
     }
 }

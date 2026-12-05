@@ -1,5 +1,5 @@
 {
-  "revision": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
+  "revision": "9a2caf6579e0f9a0583ea2a3b7105979315841f778ab182d307076753c481d72",
   "ontologyIri": "https://ogentic.com/ontology/homepage",
   "profile": "ogentic.ontology.v1",
   "imports": {},
@@ -220,6 +220,163 @@
         "tags": []
       }
     },
+    "https://ogentic.com/ontology/homepage/HomepageDataReaderConfiguration": {
+      "name": "HomepageDataReaderConfiguration",
+      "kind": "value",
+      "compatibilityVersion": "061ef52123ff07d845074bc465c98bf8525451739851edb201859d98f77b40c1",
+      "shapeVersion": "061ef52123ff07d845074bc465c98bf8525451739851edb201859d98f77b40c1",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentLabel",
+          "name": "label",
+          "jsonName": "label",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 76
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentDescription",
+          "name": "description",
+          "jsonName": "description",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 77
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/dataApiId",
+          "name": "data_api_id",
+          "jsonName": "dataApiId",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 78
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageKey",
+          "name": "page_key",
+          "jsonName": "pageKey",
+          "tag": 4,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 79
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/readTimeoutMs",
+          "name": "read_timeout_ms",
+          "jsonName": "readTimeoutMs",
+          "tag": 5,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 80
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
     "https://ogentic.com/ontology/homepage/HomepageMetric": {
       "name": "HomepageMetric",
       "kind": "value",
@@ -296,6 +453,215 @@
         "tags": []
       }
     },
+    "https://ogentic.com/ontology/homepage/HomepagePageConfiguration": {
+      "name": "HomepagePageConfiguration",
+      "kind": "value",
+      "compatibilityVersion": "94083c54161e966425f3a3d573d116d36e45004d0e7b2fbf3926c97ee1d30976",
+      "shapeVersion": "94083c54161e966425f3a3d573d116d36e45004d0e7b2fbf3926c97ee1d30976",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentLabel",
+          "name": "label",
+          "jsonName": "label",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 69
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/projects/componentDescription",
+          "name": "description",
+          "jsonName": "description",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 70
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageResourceName",
+          "name": "page",
+          "jsonName": "page",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 71
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/HomepageReadResult": {
+      "name": "HomepageReadResult",
+      "kind": "value",
+      "compatibilityVersion": "d0bddf2342342b2a69796737aff70aa3a459ba09481e35ff30c1217818cd9f8b",
+      "shapeVersion": "d0bddf2342342b2a69796737aff70aa3a459ba09481e35ff30c1217818cd9f8b",
+      "description": "The normalized storage snapshot. Copy and metrics may be missing independently.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageCopy",
+          "name": "content",
+          "jsonName": "content",
+          "tag": 1,
+          "kind": {
+            "kind": "value",
+            "iri": "https://ogentic.com/ontology/homepage/PublishedPageCopy"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 50
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageMetric",
+          "name": "metric",
+          "jsonName": "metric",
+          "tag": 2,
+          "kind": {
+            "kind": "value",
+            "iri": "https://ogentic.com/ontology/homepage/PublishedPageMetric"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 51
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageTestimonials",
+          "name": "testimonials",
+          "jsonName": "testimonials",
+          "tag": 3,
+          "kind": {
+            "kind": "value",
+            "iri": "https://ogentic.com/ontology/homepage/HomepageTestimonialEntry"
+          },
+          "repeated": true,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 52
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
     "https://ogentic.com/ontology/homepage/HomepageTestimonial": {
       "name": "HomepageTestimonial",
       "kind": "value",
@@ -360,6 +726,83 @@
           "source": {
             "path": "homepage.proto",
             "line": 71
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/HomepageTestimonialEntry": {
+      "name": "HomepageTestimonialEntry",
+      "kind": "value",
+      "compatibilityVersion": "e25e046aed43b08becab3e4d57cfce852307cba398c71e0d082c4a67d2083e96",
+      "shapeVersion": "e25e046aed43b08becab3e4d57cfce852307cba398c71e0d082c4a67d2083e96",
+      "description": "One testimonial occurrence with its zero-based order in a rendered homepage snapshot.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/testimonialPosition",
+          "name": "position",
+          "jsonName": "position",
+          "tag": 1,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 40
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/testimonial",
+          "name": "testimonial",
+          "jsonName": "testimonial",
+          "tag": 2,
+          "kind": {
+            "kind": "value",
+            "iri": "https://ogentic.com/ontology/homepage/HomepageTestimonial"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 41
           }
         }
       ],
@@ -718,6 +1161,377 @@
           "source": {
             "path": "homepage.proto",
             "line": 97
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedPage": {
+      "name": "PublishedPage",
+      "kind": "entity",
+      "compatibilityVersion": "a7eeb2cca9b55a740e2affd31bd5cb15251e5915c5d1c3990e149f4ee6ca4941",
+      "shapeVersion": "a7eeb2cca9b55a740e2affd31bd5cb15251e5915c5d1c3990e149f4ee6ca4941",
+      "description": "The public homepage resource. AIP serialization flattens the ordered testimonial entries.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageResourceName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 61
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageCopy",
+          "name": "content",
+          "jsonName": "content",
+          "tag": 2,
+          "kind": {
+            "kind": "value",
+            "iri": "https://ogentic.com/ontology/homepage/PublishedPageCopy"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 62
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageMetric",
+          "name": "metric",
+          "jsonName": "metric",
+          "tag": 3,
+          "kind": {
+            "kind": "value",
+            "iri": "https://ogentic.com/ontology/homepage/PublishedPageMetric"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 63
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/pageTestimonials",
+          "name": "testimonials",
+          "jsonName": "testimonials",
+          "tag": 4,
+          "kind": {
+            "kind": "value",
+            "iri": "https://ogentic.com/ontology/homepage/HomepageTestimonialEntry"
+          },
+          "repeated": true,
+          "required": false,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 64
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedPageCopy": {
+      "name": "PublishedPageCopy",
+      "kind": "value",
+      "compatibilityVersion": "6e266d857649046303099d613d6aadc90e6b19d261f3f47f6d73e53c6b31a749",
+      "shapeVersion": "6e266d857649046303099d613d6aadc90e6b19d261f3f47f6d73e53c6b31a749",
+      "description": "Public copy displayed on the homepage.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/headline",
+          "name": "headline",
+          "jsonName": "headline",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 17
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/productSummary",
+          "name": "product_summary",
+          "jsonName": "productSummary",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 18
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/audienceSummary",
+          "name": "audience_summary",
+          "jsonName": "audienceSummary",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 19
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/ctaLabel",
+          "name": "cta_label",
+          "jsonName": "ctaLabel",
+          "tag": 4,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 20
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/ctaUrl",
+          "name": "cta_url",
+          "jsonName": "ctaUrl",
+          "tag": 5,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 21
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [
+        {
+          "left": "cta_label",
+          "right": "cta_url"
+        }
+      ],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedPageMetric": {
+      "name": "PublishedPageMetric",
+      "kind": "value",
+      "compatibilityVersion": "1f3bbd8bef1906de6d8307842997a0038a151faee2e0fa138458f0fd2df4b641",
+      "shapeVersion": "1f3bbd8bef1906de6d8307842997a0038a151faee2e0fa138458f0fd2df4b641",
+      "description": "Published customer count with its measurement date.",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/customerCount",
+          "name": "customer_count",
+          "jsonName": "customerCount",
+          "tag": 1,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 30
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/measuredOn",
+          "name": "measured_on",
+          "jsonName": "measuredOn",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage-boundaries.proto",
+            "line": 31
           }
         }
       ],

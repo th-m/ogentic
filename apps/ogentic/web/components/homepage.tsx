@@ -11,14 +11,17 @@ import { Footer } from "@/components/footer";
 import { Heading } from "@/components/heading";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
-import type { readHomepage, Testimonial } from "@/lib/homepage";
+import type { Testimonial } from "@/lib/homepage";
+import type { HomepageView } from "@/lib/homepage-response";
 import { renderPublishedRoute } from "@/src/platform/render-published-route";
 import type {
-  HomepageContent,
   HomepageContentCompatibilityVersion,
+  PublishedPageCompatibilityVersion,
 } from "../../../../ontology/projects/ogentic-homepage/generated/types.ts";
 
-type MarketingHomepageContent = VerifiedEntity<HomepageContent, HomepageContentCompatibilityVersion,
+type MarketingPage = VerifiedEntity<HomepageView, PublishedPageCompatibilityVersion,
+  "a7eeb2cca9b55a740e2affd31bd5cb15251e5915c5d1c3990e149f4ee6ca4941">;
+type MarketingHomepage = VerifiedEntity<MarketingPage, HomepageContentCompatibilityVersion,
   "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5">;
 const homepageSpec = resolveAppSpec(appSpec);
 
@@ -36,13 +39,13 @@ function Quotes({ testimonials }: { testimonials: Testimonial[] }) {
 }
 
 export function Homepage({ homepage, graph, demoAvailable }: {
-  homepage: Awaited<ReturnType<typeof readHomepage>> | null;
+  homepage: MarketingHomepage | null;
   graph: HomepageGraph | null;
   demoAvailable: boolean;
 }) {
-  const published: MarketingHomepageContent | null = homepage?.content ?? null;
+  const published = homepage?.content ?? null;
   const metric = homepage?.metric;
-  const testimonials = homepage?.testimonials ?? [];
+  const testimonials = homepage?.testimonials.map(({ testimonial }) => testimonial) ?? [];
   const demo = homepage?.demo;
 
   return renderPublishedRoute("/", {
@@ -65,9 +68,9 @@ export function Homepage({ homepage, graph, demoAvailable }: {
             <Heading className="lg:text-5xl">{testimonials.length ? "What teams are saying" : "Teams using Ogentic"}</Heading>
             {metric && (
               <p className="mt-4 text-muted-foreground">
-                <strong className="text-primary">{new Intl.NumberFormat("en-US").format(metric.customer_count)}</strong>{" "}
-                {metric.customer_count === 1 ? "customer" : "customers"}{" "}
-                as of <time dateTime={metric.measured_on}>{new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(metric.measured_on))}</time>
+                <strong className="text-primary">{new Intl.NumberFormat("en-US").format(metric.customerCount)}</strong>{" "}
+                {metric.customerCount === 1 ? "customer" : "customers"}{" "}
+                as of <time dateTime={metric.measuredOn}>{new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(metric.measuredOn))}</time>
               </p>
             )}
             {testimonials.length > 0 && <Quotes testimonials={testimonials} />}

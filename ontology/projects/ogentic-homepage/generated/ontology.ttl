@@ -6,7 +6,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://ogentic.com/ontology/homepage> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582> .
+<https://ogentic.com/ontology/homepage> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:9a2caf6579e0f9a0583ea2a3b7105979315841f778ab182d307076753c481d72> .
 
 <https://ogentic.com/ontology/homepage/HomepageContent> a owl:Class ; rdfs:label "HomepageContent" .
 <https://ogentic.com/ontology/homepage/pageKey> a owl:DatatypeProperty ; rdfs:label "page_key" ; rdfs:range xsd:string .
@@ -17,13 +17,33 @@
 <https://ogentic.com/ontology/homepage/ctaUrl> a owl:DatatypeProperty ; rdfs:label "cta_url" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/homepage/publishedAt> a owl:DatatypeProperty ; rdfs:label "published_at" ; rdfs:range xsd:dateTime .
 
+<https://ogentic.com/ontology/homepage/HomepageDataReaderConfiguration> a owl:Class ; rdfs:label "HomepageDataReaderConfiguration" .
+<https://ogentic.com/ontology/projects/componentLabel> a owl:DatatypeProperty ; rdfs:label "label" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/projects/componentDescription> a owl:DatatypeProperty ; rdfs:label "description" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/dataApiId> a owl:DatatypeProperty ; rdfs:label "data_api_id" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/readTimeoutMs> a owl:DatatypeProperty ; rdfs:label "read_timeout_ms" ; rdfs:range xsd:int .
+
 <https://ogentic.com/ontology/homepage/HomepageMetric> a owl:Class ; rdfs:label "HomepageMetric" .
 <https://ogentic.com/ontology/homepage/customerCount> a owl:DatatypeProperty ; rdfs:label "customer_count" ; rdfs:range xsd:int .
 <https://ogentic.com/ontology/homepage/measuredOn> a owl:DatatypeProperty ; rdfs:label "measured_on" ; rdfs:range xsd:string .
 
+<https://ogentic.com/ontology/homepage/HomepagePageConfiguration> a owl:Class ; rdfs:label "HomepagePageConfiguration" .
+<https://ogentic.com/ontology/homepage/pageResourceName> a owl:DatatypeProperty ; rdfs:label "page" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/homepage/HomepageReadResult> a owl:Class ; rdfs:label "HomepageReadResult" .
+<https://ogentic.com/ontology/homepage/HomepageReadResult> rdfs:comment "The normalized storage snapshot. Copy and metrics may be missing independently." .
+<https://ogentic.com/ontology/homepage/pageCopy> a owl:ObjectProperty ; rdfs:label "content" ; rdfs:range <https://ogentic.com/ontology/homepage/PublishedPageCopy> .
+<https://ogentic.com/ontology/homepage/pageMetric> a owl:ObjectProperty ; rdfs:label "metric" ; rdfs:range <https://ogentic.com/ontology/homepage/PublishedPageMetric> .
+<https://ogentic.com/ontology/homepage/pageTestimonials> a owl:ObjectProperty ; rdfs:label "testimonials" ; rdfs:range <https://ogentic.com/ontology/homepage/HomepageTestimonialEntry> .
+
 <https://ogentic.com/ontology/homepage/HomepageTestimonial> a owl:Class ; rdfs:label "HomepageTestimonial" .
 <https://ogentic.com/ontology/homepage/quote> a owl:DatatypeProperty ; rdfs:label "quote" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/homepage/attribution> a owl:DatatypeProperty ; rdfs:label "attribution" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/homepage/HomepageTestimonialEntry> a owl:Class ; rdfs:label "HomepageTestimonialEntry" .
+<https://ogentic.com/ontology/homepage/HomepageTestimonialEntry> rdfs:comment "One testimonial occurrence with its zero-based order in a rendered homepage snapshot." .
+<https://ogentic.com/ontology/homepage/testimonialPosition> a owl:DatatypeProperty ; rdfs:label "position" ; rdfs:range xsd:int .
+<https://ogentic.com/ontology/homepage/testimonial> a owl:ObjectProperty ; rdfs:label "testimonial" ; rdfs:range <https://ogentic.com/ontology/homepage/HomepageTestimonial> .
 
 <https://ogentic.com/ontology/homepage/PublishedGraphNode> a owl:Class ; rdfs:label "PublishedGraphNode" .
 <https://ogentic.com/ontology/homepage/graphNodeKey> a owl:DatatypeProperty ; rdfs:label "node_key" ; rdfs:range xsd:string .
@@ -42,3 +62,12 @@
 <https://ogentic.com/ontology/homepage/graphSourceKey> a owl:DatatypeProperty ; rdfs:label "source_key" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/homepage/graphSourcePath> a owl:DatatypeProperty ; rdfs:label "path" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/homepage/graphSourceCommit> a owl:DatatypeProperty ; rdfs:label "commit_sha" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/homepage/PublishedPage> a owl:Class ; rdfs:label "PublishedPage" .
+<https://ogentic.com/ontology/homepage/PublishedPage> rdfs:comment "The public homepage resource. AIP serialization flattens the ordered testimonial entries." .
+
+<https://ogentic.com/ontology/homepage/PublishedPageCopy> a owl:Class ; rdfs:label "PublishedPageCopy" .
+<https://ogentic.com/ontology/homepage/PublishedPageCopy> rdfs:comment "Public copy displayed on the homepage." .
+
+<https://ogentic.com/ontology/homepage/PublishedPageMetric> a owl:Class ; rdfs:label "PublishedPageMetric" .
+<https://ogentic.com/ontology/homepage/PublishedPageMetric> rdfs:comment "Published customer count with its measurement date." .

@@ -62,3 +62,72 @@ pub struct PublishedGraphSource {
     #[prost(string, optional, tag = "3")]
     pub commit_sha: ::core::option::Option<::prost::alloc::string::String>,
 }
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct PublishedPageCopy {
+    #[prost(string, optional, tag = "1")]
+    pub headline: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "2")]
+    pub product_summary: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "3")]
+    pub audience_summary: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "4")]
+    pub cta_label: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "5")]
+    pub cta_url: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct PublishedPageMetric {
+    #[prost(int32, optional, tag = "1")]
+    pub customer_count: ::core::option::Option<i32>,
+    #[prost(string, optional, tag = "2")]
+    pub measured_on: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HomepageTestimonialEntry {
+    #[prost(int32, optional, tag = "1")]
+    pub position: ::core::option::Option<i32>,
+    #[prost(message, optional, tag = "2")]
+    pub testimonial: ::core::option::Option<HomepageTestimonial>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct HomepageReadResult {
+    #[prost(message, optional, tag = "1")]
+    pub content: ::core::option::Option<PublishedPageCopy>,
+    #[prost(message, optional, tag = "2")]
+    pub metric: ::core::option::Option<PublishedPageMetric>,
+    #[prost(message, repeated, tag = "3")]
+    pub testimonials: ::prost::alloc::vec::Vec<HomepageTestimonialEntry>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PublishedPage {
+    #[prost(string, optional, tag = "1")]
+    pub name: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(message, optional, tag = "2")]
+    pub content: ::core::option::Option<PublishedPageCopy>,
+    #[prost(message, optional, tag = "3")]
+    pub metric: ::core::option::Option<PublishedPageMetric>,
+    #[prost(message, repeated, tag = "4")]
+    pub testimonials: ::prost::alloc::vec::Vec<HomepageTestimonialEntry>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HomepagePageConfiguration {
+    #[prost(string, optional, tag = "1")]
+    pub label: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "2")]
+    pub description: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "3")]
+    pub page: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HomepageDataReaderConfiguration {
+    #[prost(string, optional, tag = "1")]
+    pub label: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "2")]
+    pub description: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "3")]
+    pub data_api_id: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "4")]
+    pub page_key: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(int32, optional, tag = "5")]
+    pub read_timeout_ms: ::core::option::Option<i32>,
+}

@@ -3,6 +3,7 @@ import { OntologyEditor } from "@features/projects/edit-ontology/ontology-editor
 import { OntologyRequestError, projectOntologyQueryOptions } from "@features/projects/edit-ontology/ontology-query";
 import { appSpec } from "@/app-spec";
 import { ProjectWorkspace } from "../platform/project-workspace";
+import { platformConfigurationSchemas } from "../platform/verified-configurations";
 import { redirectToProjectSignIn } from "../project-navigation";
 
 export const Route = createFileRoute("/projects/$projectSlug/ontology")({
@@ -29,5 +30,6 @@ function ProjectOntologyPage() {
   const result = Route.useLoaderData();
   const { projectSlug } = Route.useParams();
   return <ProjectWorkspace route="/projects/$projectSlug/ontology" projectSlug={projectSlug} result={result}
-    editor={(actions) => <OntologyEditor key={projectSlug} projectSlug={projectSlug} bindings={appSpec.ontologyBindings} actions={actions} />} />;
+    editor={(actions, props) => <OntologyEditor key={projectSlug} projectSlug={projectSlug} bindings={appSpec.ontologyBindings} actions={actions}
+      configuration={platformConfigurationSchemas["ontology-editor-config-v1"].decode(props)} />} />;
 }

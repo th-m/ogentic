@@ -1,0 +1,320 @@
+syntax = "proto3";
+
+package ogentic.projects.v1;
+
+import "ogentic/ontology/v1/options.proto";
+
+option (ogentic.ontology.v1.ontology) = {
+  iri: "https://ogentic.com/ontology/projects"
+};
+
+message OntologyEditorConfig {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/components/OntologyEditorConfig"
+    kind: VALUE
+    description: "Polling configuration for the ontology editor."
+  };
+
+  optional string label = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentLabel"
+    required: true
+    nonblank: true
+  }];
+  optional string description = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentDescription"
+    nonblank: true
+  }];
+  optional int32 job_poll_interval_ms = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/ontologyEditorJobPollIntervalMs"
+    required: true
+  }];
+  optional int32 pull_request_poll_interval_ms = 4 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/ontologyEditorPullRequestPollIntervalMs"
+    required: true
+  }];
+}
+
+message ComponentEditorConfig {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/components/ComponentEditorConfig"
+    kind: VALUE
+    description: "Polling and editing configuration for the component graph editor."
+  };
+
+  optional string label = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentLabel"
+    required: true
+    nonblank: true
+  }];
+  optional string description = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentDescription"
+    nonblank: true
+  }];
+  optional int32 poll_interval_ms = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentEditorPollIntervalMs"
+    required: true
+  }];
+  optional bool allow_raw_graph_editing = 4 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentEditorAllowRawGraphEditing"
+    required: true
+  }];
+}
+
+message OntologyApiConfig {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/components/OntologyApiConfig"
+    kind: VALUE
+    description: "Graph node bindings for the ontology API."
+  };
+
+  optional string label = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentLabel"
+    required: true
+    nonblank: true
+  }];
+  optional string description = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentDescription"
+    nonblank: true
+  }];
+  optional string database = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorDatabaseNode"
+    required: true
+    nonblank: true
+  }];
+  optional string auth = 4 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorAuthNode"
+    required: true
+    nonblank: true
+  }];
+  optional string worker = 5 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorWorkerNode"
+    required: true
+    nonblank: true
+  }];
+}
+
+message ComponentGraphApiConfig {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/components/ComponentGraphApiConfig"
+    kind: VALUE
+    description: "Graph node bindings for the component graph API."
+  };
+
+  optional string label = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentLabel"
+    required: true
+    nonblank: true
+  }];
+  optional string description = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentDescription"
+    nonblank: true
+  }];
+  optional string database = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorDatabaseNode"
+    required: true
+    nonblank: true
+  }];
+  optional string auth = 4 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorAuthNode"
+    required: true
+    nonblank: true
+  }];
+  optional string worker = 5 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorWorkerNode"
+    required: true
+    nonblank: true
+  }];
+  optional string verifier = 6 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/componentGraphVerifierNode"
+    required: true
+    nonblank: true
+  }];
+}
+
+message EditorReadRequest {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorReadRequest"
+    kind: VALUE
+    description: "Path parameters for a project editor workspace or draft read."
+  };
+
+  optional string project_slug = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectSlug"
+    required: true
+    nonblank: true
+  }];
+}
+
+message EditorOperationReadRequest {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorOperationReadRequest"
+    kind: VALUE
+    description: "Path parameters for reading one project-scoped operation."
+  };
+
+  optional string project_slug = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectSlug"
+    required: true
+    nonblank: true
+  }];
+  optional string operation_id = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorOperationId"
+    required: true
+    format: UUID
+  }];
+}
+
+message EditorSaveRequest {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorSaveRequest"
+    kind: VALUE
+    description: "Named draft update fields shared by the ontology and graph payload adapters."
+  };
+
+  optional string name = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorDraftName"
+    required: true
+    nonblank: true
+  }];
+  optional string etag = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorDraftEtag"
+    required: true
+    nonblank: true
+  }];
+}
+
+message EditorVerifyRequest {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorVerifyRequest"
+    kind: VALUE
+    description: "Request to verify the saved draft version selected by the etag."
+  };
+
+  optional string name = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorResourceName"
+    nonblank: true
+  }];
+  optional string etag = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorDraftEtag"
+    required: true
+    nonblank: true
+  }];
+}
+
+message EditorOpenPullRequestRequest {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorOpenPullRequestRequest"
+    kind: VALUE
+    description: "Request to open a pull request from a verified revision of the saved draft."
+  };
+
+  optional string name = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorResourceName"
+    nonblank: true
+  }];
+  optional string etag = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorDraftEtag"
+    required: true
+    nonblank: true
+  }];
+  optional string revision = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorVerifiedRevisionName"
+    required: true
+    nonblank: true
+  }];
+}
+
+message EditorDraftState {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorDraftState"
+    kind: VALUE
+    description: "Metadata returned for a named draft alongside its editable payload."
+  };
+
+  optional string name = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorDraftName"
+    required: true
+    nonblank: true
+  }];
+  optional string etag = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorDraftEtag"
+    required: true
+    nonblank: true
+  }];
+  optional int32 version = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/draftVersion"
+    required: true
+  }];
+  optional string updated_at = 4 [json_name = "updated_at", (ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/draftUpdatedAt"
+    format: TIMESTAMP
+  }];
+}
+
+message EditorResourceState {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorResourceState"
+    kind: ENTITY
+    description: "An authorized project editor resource with its current draft metadata."
+  };
+
+  optional string name = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/editorResourceName"
+    required: true
+    nonblank: true
+    primary_key: true
+  }];
+  optional string project_id = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectId"
+    required: true
+    format: UUID
+  }];
+  optional string role = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorMembershipRole"
+    required: true
+    nonblank: true
+  }];
+  EditorDraftState draft = 4 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorDraftState"
+    required: true
+  }];
+}
+
+message EditorOperationState {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorOperationState"
+    kind: ENTITY
+    description: "Named lifecycle metadata shared by project editor operations."
+  };
+
+  optional string name = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorOperationName"
+    required: true
+    nonblank: true
+    primary_key: true
+  }];
+  optional bool done = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorOperationDone"
+    required: true
+  }];
+}
+
+message EditorOperationResult {
+  option (ogentic.ontology.v1.entity) = {
+    iri: "https://ogentic.com/ontology/projects/EditorOperationResult"
+    kind: VALUE
+    description: "Result fields for verification or pull request creation."
+  };
+
+  optional bool verification_passed = 1 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorOperationVerificationPassed"
+  }];
+  optional string revision_id = 2 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/revisionId"
+    format: UUID
+  }];
+  optional string pull_request_url = 3 [(ogentic.ontology.v1.property) = {
+    iri: "https://ogentic.com/ontology/projects/projectEditorOperationPullRequestUrl"
+    nonblank: true
+  }];
+}

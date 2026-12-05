@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { JsonObject, JsonValue } from "@bufbuild/protobuf";
 import { Effect, Either } from "effect";
 import { isRecord } from "@contracts/domains/projects/aip";
+import { CapabilityDirection, type ProjectGraph } from "@contracts/generated/ogentic/harness/v1/graph_pb";
+import { componentTypeDeclaresContract } from "@contracts/harness/component-contract";
 import { Button } from "@/components/ui/button";
 
 export function graphRecords(value: JsonValue | undefined): JsonObject[] {
@@ -17,8 +19,8 @@ type CheckedOffers = { selection: Selection; source: string } & (
   | { error: string }
 );
 
-function displayName(node: JsonObject | undefined, id: string) {
-  return typeof node?.name === "string" ? node.name : id;
+function displayName(node: { name: string } | undefined, id: string) {
+  return node?.name || id;
 }
 
 function addBinding(graph: JsonObject, requirement: Requirement, environmentId: string, offer: Offer) {
@@ -45,8 +47,9 @@ function addBinding(graph: JsonObject, requirement: Requirement, environmentId: 
   return { ...graph, relationships: previous === -1 ? [...relationships, binding] : relationships.map((entry, index) => index === previous ? binding : entry) };
 }
 
-export function GraphBindingChooser({ graph, source, canEdit, onChange }: {
+export function GraphBindingChooser({ graph, definition, source, canEdit, onChange }: {
   graph: JsonObject;
+  definition: ProjectGraph;
   source: string;
   canEdit: boolean;
   onChange: (graph: JsonObject) => void;
@@ -54,13 +57,16 @@ export function GraphBindingChooser({ graph, source, canEdit, onChange }: {
   const [selection, setSelection] = useState<Selection>({ consumer: 0, environmentId: "" });
   const [checked, setChecked] = useState<CheckedOffers | null>(null);
   const [checking, setChecking] = useState(false);
-  const nodes = graphRecords(graph.nodes);
-  const requirements = nodes.flatMap((node): Requirement[] => graphRecords(node.capabilities).flatMap((capability) => {
-    if (typeof node.id !== "string" || typeof capability.id !== "string" ||
-        (capability.direction !== "CAPABILITY_DIRECTION_REQUIRE" && capability.direction !== 1)) return [];
-    return [{ nodeId: node.id, requirementId: capability.id, label: `${displayName(node, node.id)} · ${capability.id}` }];
-  }));
-  const environments = nodes.flatMap((node) => typeof node.id === "string" && isRecord(node.environment) ? [node.id] : []);
+  const { nodes, componentTypes } = definition;
+  const types = new Map(componentTypes.map((type) => [`${type.id}@${type.version}`, type]));
+  const requirements = nodes.flatMap((node): Requirement[] => {
+    const ref = node.componentType;
+    const type = ref && types.get(`${ref.id}@${ref.version}`);
+    const capabilities = type && componentTypeDeclaresContract(type) ? type.capabilities : node.capabilities;
+    return capabilities.filter((capability) => capability.direction === CapabilityDirection.REQUIRE && node.id && capability.id)
+      .map((capability) => ({ nodeId: node.id, requirementId: capability.id, label: `${displayName(node, node.id)} · ${capability.id}` }));
+  });
+  const environments = nodes.flatMap((node) => node.id && node.layer.case === "environment" ? [node.id] : []);
   if (!requirements.length || !environments.length) return null;
 
   const consumer = requirements[selection.consumer] ? selection.consumer : 0;

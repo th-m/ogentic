@@ -31,7 +31,9 @@ mod wire {
 mod tests {
     use prost::Message;
 
-    use super::{read_homepage_title, wire::ogentic::homepage::v1::HomepageContent};
+    use super::{
+        generated::PublishedPage, read_homepage_title, wire::ogentic::homepage::v1::HomepageContent,
+    };
 
     #[test]
     fn protobuf_wire_preserves_explicit_scalar_presence() {
@@ -56,14 +58,26 @@ mod tests {
         for case in fixtures["cases"].as_array().unwrap() {
             let conforms = case["conforms"].as_bool().unwrap_or(true);
             for instance in case["instances"].as_array().unwrap() {
-                let result = read_homepage_title(&instance["fields"].to_string());
+                let fields = &instance["fields"];
+                let input = fields.to_string();
+                let result = match instance["entity"].as_str().unwrap() {
+                    "https://ogentic.com/ontology/homepage/HomepageContent" => {
+                        read_homepage_title(&input).map(|headline| {
+                            assert_eq!(Some(headline.as_str()), fields["headline"].as_str());
+                        })
+                    }
+                    "https://ogentic.com/ontology/homepage/PublishedPage" => {
+                        serde_json::from_str::<PublishedPage>(&input).map(|page| {
+                            assert_eq!(Some(page.name.as_str()), fields["name"].as_str());
+                            assert_eq!(
+                                page.testimonials.len(),
+                                fields["testimonials"].as_array().unwrap().len()
+                            );
+                        })
+                    }
+                    entity => panic!("unrecognized homepage fixture entity {entity}"),
+                };
                 assert_eq!(result.is_ok(), conforms, "{}: {result:?}", case["name"]);
-                if let Ok(headline) = result {
-                    assert_eq!(
-                        Some(headline.as_str()),
-                        instance["fields"]["headline"].as_str()
-                    );
-                }
             }
         }
     }

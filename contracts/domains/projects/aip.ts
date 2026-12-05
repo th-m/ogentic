@@ -2,6 +2,8 @@ import { Data, Effect, Either } from "effect";
 import type { JsonValue } from "@bufbuild/protobuf";
 import type { OntologyDraft, OntologyJob, OntologyOverview } from "./ontology.ts";
 import type { ComponentGraphDraft, ComponentGraphJob, ComponentGraphOverview } from "./component-graph.ts";
+import type { PublishedPage as PublishedPageResource } from "../../../ontology/projects/ogentic-homepage/generated/types.ts";
+import type { EditorDraftState, EditorOperationResult, EditorOperationState, EditorResourceState } from "../../../ontology/projects/ogentic-projects/generated/types.ts";
 
 const statuses = {
   INVALID_ARGUMENT: 400,
@@ -138,22 +140,14 @@ export function readDraftEtag(value: unknown): number | undefined {
   if (Number.isInteger(version) && version <= 2147483647) return version;
 }
 
-export type PublishedPage = {
+export type PublishedPage = Omit<PublishedPageResource, "name" | "testimonials"> & {
   name: "pages/home";
-  content: {
-    headline: string;
-    productSummary: string;
-    audienceSummary: string;
-    ctaLabel?: string;
-    ctaUrl?: string;
-  };
-  metric?: { customerCount: number; measuredOn: string };
-  testimonials: { quote: string; attribution: string }[];
+  testimonials: PublishedPageResource["testimonials"][number]["testimonial"][];
 };
 
-export type NamedDraft<Draft extends { version: number }> = Draft & { name: string; etag: string };
-export type OntologyResource = OntologyOverview & { name: string; draft: NamedDraft<OntologyDraft> };
-export type ComponentGraphResource = ComponentGraphOverview & { name: string; draft: NamedDraft<ComponentGraphDraft> };
+export type NamedDraft<Draft extends { version: number }> = Draft & Pick<EditorDraftState, "name" | "etag">;
+export type OntologyResource = OntologyOverview & Pick<EditorResourceState, "name"> & { draft: NamedDraft<OntologyDraft> };
+export type ComponentGraphResource = ComponentGraphOverview & Pick<EditorResourceState, "name"> & { draft: NamedDraft<ComponentGraphDraft> };
 
 export type ProjectOperationMetadata<Job extends OntologyJob | ComponentGraphJob> = {
   "@type": "type.googleapis.com/ogentic.api.v1.ProjectOperationMetadata";
@@ -161,16 +155,12 @@ export type ProjectOperationMetadata<Job extends OntologyJob | ComponentGraphJob
   job: Job;
 };
 
-export type ProjectOperation<Job extends OntologyJob | ComponentGraphJob> = {
-  name: string;
+export type ProjectOperation<Job extends OntologyJob | ComponentGraphJob> = Pick<EditorOperationState, "name"> & {
   metadata: ProjectOperationMetadata<Job>;
 } & (
   | { done: false }
   | { done: true; error: Omit<AipErrorStatus, "status"> }
-  | { done: true; response: {
+  | { done: true; response: EditorOperationResult & {
     "@type": "type.googleapis.com/ogentic.api.v1.ProjectOperationResult";
-    verificationPassed?: boolean;
-    revisionId?: string;
-    pullRequestUrl?: string;
   } }
 );
