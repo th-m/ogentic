@@ -70,8 +70,8 @@ async function readHomepageContent(): Promise<StoredHomepageContent | null> {
 export const readDemo = cache(async (): Promise<Demo | null> => {
   if (process.env.NODE_ENV !== "development") return null;
   try {
-    const path = resolve(process.cwd(), ".homepage-demo.local.json");
-    return JSON.parse(await readFile(path, "utf8"));
+    const fixture = resolve(import.meta.dirname, "../../../../.homepage-demo.local.json");
+    return JSON.parse(await readFile(fixture, "utf8"));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
       console.error("Unable to read Ogentic's local demo fixture", error);

@@ -21,6 +21,8 @@ Before editing files for a substantial task, use the following workflow.
 - Use the most specific local skill for the task. Load additional skills when the task spans multiple packages or concerns.
 <!-- intent-skills:end -->
 
+Run `npm ci --include=dev` from the workspace root when setting up a local checkout or Codex Cloud environment. Run `npm run check:tanstack-skills` after installation to verify the Start migration and Router type-safety skills from the locked packages.
+
 ## Project foundations
 
 - Use shadcn/ui as the UI foundation across Ogentic web projects. Start new React UIs with a shadcn registry configuration and shared semantic tokens. Use the existing Ogentic components and theme in this checkout.

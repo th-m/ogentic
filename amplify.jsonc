@@ -1,7 +1,7 @@
 {
   "name": "ogentic",
   "deploy": {
-    "install": "npm ci",
+    "install": "npm ci --include=dev",
     "build": "npm run amplify:bundle",
     "output_directory": "apps/ogentic/web/.amplify"
   }

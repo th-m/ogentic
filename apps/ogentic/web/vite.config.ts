@@ -5,7 +5,7 @@ const homepage = fileURLToPath(new URL("./", import.meta.url));
 const workspace = new URL("../../../", import.meta.url);
 
 export default defineConfig({
-  // The catalog builds into Next.js public assets, so copying that directory would recurse.
+  // The catalog builds into the web app's public assets, so copying that directory would recurse.
   publicDir: false,
   css: { postcss: homepage },
   resolve: {

@@ -39,7 +39,7 @@ cargo test --manifest-path contracts/rust/Cargo.toml
 
 Protobuf is the source of truth for the shared messages. The generation command lints the contract and updates the Protobuf-ES TypeScript source and descriptor set. The Rust crate uses Prost to produce Rust bindings from that same descriptor set at build time. Both languages invoke Protovalidate after decoding. TypeScript uses Effect for graph-wide checks, routing, and typed errors. The Rust crate provides message encoding, decoding, and field validation. Adopt Tonic if a future integration requires gRPC services.
 
-The authored graph is checked during the Storybook and Next.js builds. Declare provider API configuration in the app API specification. Supabase and AWS govern their deployed resources. [App API specification](app-api-components.md)
+The Storybook and TanStack Start build workflow checks the authored graph. Declare provider API configuration in the app API specification. Supabase and AWS govern their deployed resources. [App API specification](app-api-components.md)
 
 ## To do
 

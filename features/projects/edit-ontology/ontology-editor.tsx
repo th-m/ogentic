@@ -1,15 +1,14 @@
 "use client";
 
 import { useForm, useStore } from "@tanstack/react-form";
-import { QueryClient, QueryClientProvider, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { Link, useRouter } from "@tanstack/react-router";
 import { IconCheck, IconFileCode, IconGitPullRequest, IconPlus } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 import type { AppOntologyBinding } from "@contracts/domains/projects/api-components";
 import type {
   EnqueueOntologyJob,
-  OntologyDraft,
   OntologyFiles,
-  OntologyJob,
   OntologyOverview,
   SaveOntologyDraft,
 } from "@contracts/domains/projects/ontology";
@@ -19,25 +18,7 @@ import { DefinitionForm } from "./definition-form";
 import { definitionPath, definitionSource, type OntologyDefinition } from "./definition-source";
 import { FileNameForm } from "./file-name-form";
 import { BindingList, ChangeImpact, Diagnostics, hasOpenPullRequest, isPendingJob, OntologyHistory } from "./history";
-
-class RequestError extends Error {
-  constructor(readonly status: number, message: string) {
-    super(message);
-  }
-}
-
-async function request<Result>(slug: string, action?: { method: string; body: object; expectedVersion?: number }): Promise<Result> {
-  const headers = new Headers({ "Content-Type": "application/json" });
-  if (action?.expectedVersion !== undefined) headers.set("If-Match", `"${action.expectedVersion}"`);
-  const response = await fetch(`/api/projects/${slug}/ontology`, action && {
-    method: action.method,
-    body: JSON.stringify(action.body),
-    headers,
-  });
-  const data = await response.json().catch(() => null);
-  if (!response.ok || !data) throw new RequestError(response.status, data?.error ?? "Unable to load the project.");
-  return data;
-}
+import { enqueueOntologyJob, OntologyRequestError, projectOntologyQueryOptions, saveOntologyDraft } from "./ontology-query";
 
 function matchFiles(left: OntologyFiles, right: OntologyFiles): boolean {
   const paths = Object.keys(left);
@@ -58,23 +39,20 @@ function lineOffset(source: string, line: number): number {
   return offset;
 }
 
-type EditorProps = { initial: OntologyOverview; bindings: readonly AppOntologyBinding[] };
-
-function Editor({ initial, bindings }: EditorProps) {
-  const slug = initial.project.slug;
-  const queryKey = ["project-ontology", slug];
+export function OntologyEditor({ projectSlug, bindings }: { projectSlug: string; bindings: readonly AppOntologyBinding[] }) {
+  const router = useRouter();
+  const params = { projectSlug };
+  const apiPath = router.buildLocation({ to: "/api/projects/$projectSlug/ontology", params }).pathname;
+  const options = projectOntologyQueryOptions(projectSlug);
+  const { queryKey } = options;
   const queryClient = useQueryClient();
-  const query = useQuery({
-    queryKey,
-    queryFn: () => request<OntologyOverview>(slug),
-    initialData: initial,
-    staleTime: 3000,
+  const query = useSuspenseQuery({
+    ...options,
     refetchInterval: (queryState) => {
       const jobs = queryState.state.data?.jobs ?? [];
       if (jobs.some(isPendingJob)) return 2000;
       return jobs.some(hasOpenPullRequest) ? 15000 : false;
     },
-    retry: false,
   });
   const overview = query.data;
   const canEdit = overview.role !== "viewer";
@@ -88,7 +66,7 @@ function Editor({ initial, bindings }: EditorProps) {
   const invalidate = () => queryClient.invalidateQueries({ queryKey });
   const save = useMutation({
     mutationFn: ({ expectedVersion, ...body }: SaveOntologyDraft & { expectedVersion: number }) =>
-      request<OntologyDraft>(slug, { method: "PUT", body, expectedVersion }),
+      saveOntologyDraft(apiPath, body, expectedVersion),
     onSuccess: (draft) => {
       setLoadedDraft(draft);
       form.reset({ files: draft.files });
@@ -100,7 +78,7 @@ function Editor({ initial, bindings }: EditorProps) {
     onError: () => void invalidate(),
   });
   const enqueue = useMutation({
-    mutationFn: (body: EnqueueOntologyJob) => request<OntologyJob>(slug, { method: "POST", body }),
+    mutationFn: (body: EnqueueOntologyJob) => enqueueOntologyJob(apiPath, body),
     onSuccess: (job) => {
       queryClient.setQueryData<OntologyOverview>(queryKey, (current) => current && ({
         ...current,
@@ -190,10 +168,11 @@ function Editor({ initial, bindings }: EditorProps) {
     });
   }
 
-  if (feedback instanceof RequestError && feedback.status === 401) {
-    return <p role="alert">Your session expired. <a className="text-primary underline" href={`/projects/sign-in?next=/projects/${slug}/ontology`}>Sign in again</a></p>;
+  if ([save.error, enqueue.error, query.error].some((error) => error instanceof OntologyRequestError && error.status === 401)) {
+    const next = router.buildLocation({ to: "/projects/$projectSlug/ontology", params }).pathname;
+    return <p role="alert">Your session expired. <Link className="text-primary underline" to="/projects/sign-in" search={{ next }}>Sign in again</Link></p>;
   }
-  if (query.error instanceof RequestError && [403, 404].includes(query.error.status)) {
+  if (query.error instanceof OntologyRequestError && [403, 404].includes(query.error.status)) {
     return <p role="alert">This project is no longer available.</p>;
   }
 
@@ -321,9 +300,4 @@ function Editor({ initial, bindings }: EditorProps) {
       <OntologyHistory overview={overview} />
     </div>
   );
-}
-
-export function OntologyEditor(props: EditorProps) {
-  const [queryClient] = useState(() => new QueryClient());
-  return <QueryClientProvider client={queryClient}><Editor {...props} /></QueryClientProvider>;
 }

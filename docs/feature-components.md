@@ -2,7 +2,7 @@
 
 Ogentic projects use shadcn/ui for the UI foundation and TanStack for application behavior. In this checkout, use the primitives in `apps/ogentic/web/components/ui` and the tokens in `app/globals.css`. Use Aceternity UI for motion and visual elements, following the homepage's palette and respecting reduced motion.
 
-Keep data and actions in the feature that owns them. TanStack utilities manage the relevant client behavior, and shadcn primitives render accessible controls, feedback, and content. Use Next.js for routing and server rendering in the current web app. Add the TanStack library that the feature uses.
+Keep data and actions in the feature that owns them. TanStack utilities manage the relevant client behavior, and shadcn primitives render accessible controls, feedback, and content. In the web app, use TanStack Start file routes and typed Router links. Validate slugs and search parameters at the route boundary. Use server functions for application reads and server routes for HTTP endpoints. Add the TanStack library that the feature uses.
 
 ## Base compositions
 
