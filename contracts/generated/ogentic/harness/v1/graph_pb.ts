@@ -13,7 +13,7 @@ import type { JsonObject, Message, UnknownEnum } from "@bufbuild/protobuf";
  * Describes the file ogentic/harness/v1/graph.proto.
  */
 export const file_ogentic_harness_v1_graph: GenFile = /*@__PURE__*/
-  fileDesc("Ch5vZ2VudGljL2hhcm5lc3MvdjEvZ3JhcGgucHJvdG8SEm9nZW50aWMuaGFybmVzcy52MSKwAQoMUHJvamVjdEdyYXBoEjEKBW5vZGVzGAEgAygLMhgub2dlbnRpYy5oYXJuZXNzLnYxLk5vZGVCCLpIBZIBAggBEjcKDXJlbGF0aW9uc2hpcHMYAiADKAsyIC5vZ2VudGljLmhhcm5lc3MudjEuUmVsYXRpb25zaGlwEjQKDGRhdGFfc2NoZW1hcxgDIAMoCzIeLm9nZW50aWMuaGFybmVzcy52MS5EYXRhU2NoZW1hIsgECgROb2RlEikKAmlkGAEgASgJQh26SBpyGDIWXlthLXpdW2EtejAtOS1dezAsNjN9JBIZCgRuYW1lGAIgASgJQgu6SAhyBhh4MgJcUxIjCgtjb25zdHJhaW50cxgDIAMoCUIOukgLkgEIIgZyBDICXFMSKAoGaW5wdXRzGAQgAygLMhgub2dlbnRpYy5oYXJuZXNzLnYxLlBvcnQSKQoHb3V0cHV0cxgFIAMoCzIYLm9nZW50aWMuaGFybmVzcy52MS5Qb3J0Ei4KB3Byb2plY3QYBiABKAsyGy5vZ2VudGljLmhhcm5lc3MudjEuUHJvamVjdEgAEjYKC2Vudmlyb25tZW50GAcgASgLMh8ub2dlbnRpYy5oYXJuZXNzLnYxLkVudmlyb25tZW50SAASNgoLYXBwbGljYXRpb24YCCABKAsyHy5vZ2VudGljLmhhcm5lc3MudjEuQXBwbGljYXRpb25IABIwCghmcm9udGVuZBgJIAEoCzIcLm9nZW50aWMuaGFybmVzcy52MS5Gcm9udGVuZEgAEi4KB2JhY2tlbmQYCiABKAsyGy5vZ2VudGljLmhhcm5lc3MudjEuQmFja2VuZEgAEjAKCGRhdGFiYXNlGAsgASgLMhwub2dlbnRpYy5oYXJuZXNzLnYxLkRhdGFiYXNlSAASPAoOaW5mcmFzdHJ1Y3R1cmUYDCABKAsyIi5vZ2VudGljLmhhcm5lc3MudjEuSW5mcmFzdHJ1Y3R1cmVIAEIOCgVsYXllchIFukgCCAEiVgoHUHJvamVjdBIcCglvYmplY3RpdmUYASABKAlCCbpIBnIEMgJcUxItChNhY2NlcHRhbmNlX2NyaXRlcmlhGAIgAygJQhC6SA2SAQoIASIGcgQyAlxTIkMKC0Vudmlyb25tZW50EjQKBXN0YWdlGAEgASgOMhkub2dlbnRpYy5oYXJuZXNzLnYxLlN0YWdlQgq6SAeCAQQQASAAIikKC0FwcGxpY2F0aW9uEhoKB3B1cnBvc2UYASABKAlCCbpIBnIEMgJcUyIoCghGcm9udGVuZBIcCglmcmFtZXdvcmsYASABKAlCCbpIBnIEMgJcUyIlCgdCYWNrZW5kEhoKB3J1bnRpbWUYASABKAlCCbpIBnIEMgJcUyIlCghEYXRhYmFzZRIZCgZlbmdpbmUYASABKAlCCbpIBnIEMgJcUyJPCg5JbmZyYXN0cnVjdHVyZRIbCghwcm92aWRlchgBIAEoCUIJukgGcgQyAlxTEiAKDXJlc291cmNlX3R5cGUYAiABKAlCCbpIBnIEMgJcUyJjCgRQb3J0EikKAmlkGAEgASgJQh26SBpyGDIWXlthLXpdW2EtejAtOS1dezAsNjN9JBIwCglzY2hlbWFfaWQYAiABKAlCHbpIGnIYMhZeW2Etel1bYS16MC05LV17MCw2M30kIm0KCkRhdGFTY2hlbWESKQoCaWQYASABKAlCHbpIGnIYMhZeW2Etel1bYS16MC05LV17MCw2M30kEjQKC2pzb25fc2NoZW1hGAIgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdEIGukgDyAEBIsYCCgxSZWxhdGlvbnNoaXASKQoCaWQYASABKAlCHbpIGnIYMhZeW2Etel1bYS16MC05LV17MCw2M30kEjAKCXNvdXJjZV9pZBgCIAEoCUIdukgachgyFl5bYS16XVthLXowLTktXXswLDYzfSQSMAoJdGFyZ2V0X2lkGAMgASgJQh26SBpyGDIWXlthLXpdW2EtejAtOS1dezAsNjN9JBIwCghjb250YWlucxgEIAEoCzIcLm9nZW50aWMuaGFybmVzcy52MS5Db250YWluc0gAEjMKCmRlcGxveXNfdG8YBSABKAsyHS5vZ2VudGljLmhhcm5lc3MudjEuRGVwbG95c1RvSAASMQoJZGF0YV9mbG93GAYgASgLMhwub2dlbnRpYy5oYXJuZXNzLnYxLkRhdGFGbG93SABCDQoEa2luZBIFukgCCAEiCgoIQ29udGFpbnMiCwoJRGVwbG95c1RvInEKCERhdGFGbG93EjIKC291dHB1dF9wb3J0GAEgASgJQh26SBpyGDIWXlthLXpdW2EtejAtOS1dezAsNjN9JBIxCgppbnB1dF9wb3J0GAIgASgJQh26SBpyGDIWXlthLXpdW2EtejAtOS1dezAsNjN9JCLcAQoMRGF0YVRyYW5zZmVyEjYKD3JlbGF0aW9uc2hpcF9pZBgBIAEoCUIdukgachgyFl5bYS16XVthLXowLTktXXswLDYzfSQSMAoJc2NoZW1hX2lkGAIgASgJQh26SBpyGDIWXlthLXpdW2EtejAtOS1dezAsNjN9JBIvCgdwYXlsb2FkGAMgASgLMhYuZ29vZ2xlLnByb3RvYnVmLlZhbHVlQga6SAPIAQESMQoKcHJvamVjdF9pZBgEIAEoCUIdukgachgyFl5bYS16XVthLXowLTktXXswLDYzfSQqWAoFU3RhZ2USFQoRU1RBR0VfVU5TUEVDSUZJRUQQABIPCgtTVEFHRV9MT0NBTBABEhEKDVNUQUdFX1BSRVZJRVcQAhIUChBTVEFHRV9QUk9EVUNUSU9OEANiBnByb3RvMw", [file_buf_validate_validate, file_google_protobuf_struct]);
+  fileDesc("Ch5vZ2VudGljL2hhcm5lc3MvdjEvZ3JhcGgucHJvdG8SEm9nZW50aWMuaGFybmVzcy52MSL4AwoMUHJvamVjdEdyYXBoEjEKBW5vZGVzGAEgAygLMhgub2dlbnRpYy5oYXJuZXNzLnYxLk5vZGVCCLpIBZIBAggBEjcKDXJlbGF0aW9uc2hpcHMYAiADKAsyIC5vZ2VudGljLmhhcm5lc3MudjEuUmVsYXRpb25zaGlwEjQKDGRhdGFfc2NoZW1hcxgDIAMoCzIeLm9nZW50aWMuaGFybmVzcy52MS5EYXRhU2NoZW1hEjUKDGdpdF9yZXZpc2lvbhgEIAEoCzIfLm9nZW50aWMuaGFybmVzcy52MS5HaXRSZXZpc2lvbhImCgtyZXZpc2lvbl9pZBgFIAEoCUIMukgJcgcYgAEyAlxTSACIAQESMwoGdGFibGVzGAYgAygLMiMub2dlbnRpYy5oYXJuZXNzLnYxLlRhYmxlRGVmaW5pdGlvbhI6Cg9jb21wb25lbnRfdHlwZXMYByADKAsyIS5vZ2VudGljLmhhcm5lc3MudjEuQ29tcG9uZW50VHlwZRI2Cg11aV9wbGFjZW1lbnRzGAggAygLMh8ub2dlbnRpYy5oYXJuZXNzLnYxLlVpUGxhY2VtZW50Ei4KCXVpX3JvdXRlcxgJIAMoCzIbLm9nZW50aWMuaGFybmVzcy52MS5VaVJvdXRlQg4KDF9yZXZpc2lvbl9pZCKRBwoETm9kZRIpCgJpZBgBIAEoCUIdukgachgyFl5bYS16XVthLXowLTktXXswLDYzfSQSGQoEbmFtZRgCIAEoCUILukgIcgYYeDICXFMSIwoLY29uc3RyYWludHMYAyADKAlCDrpIC5IBCCIGcgQyAlxTEigKBmlucHV0cxgEIAMoCzIYLm9nZW50aWMuaGFybmVzcy52MS5Qb3J0EikKB291dHB1dHMYBSADKAsyGC5vZ2VudGljLmhhcm5lc3MudjEuUG9ydBIuCgdwcm9qZWN0GAYgASgLMhsub2dlbnRpYy5oYXJuZXNzLnYxLlByb2plY3RIABI2CgtlbnZpcm9ubWVudBgHIAEoCzIfLm9nZW50aWMuaGFybmVzcy52MS5FbnZpcm9ubWVudEgAEjYKC2FwcGxpY2F0aW9uGAggASgLMh8ub2dlbnRpYy5oYXJuZXNzLnYxLkFwcGxpY2F0aW9uSAASMAoIZnJvbnRlbmQYCSABKAsyHC5vZ2VudGljLmhhcm5lc3MudjEuRnJvbnRlbmRIABIuCgdiYWNrZW5kGAogASgLMhsub2dlbnRpYy5oYXJuZXNzLnYxLkJhY2tlbmRIABIwCghkYXRhYmFzZRgLIAEoCzIcLm9nZW50aWMuaGFybmVzcy52MS5EYXRhYmFzZUgAEjwKDmluZnJhc3RydWN0dXJlGAwgASgLMiIub2dlbnRpYy5oYXJuZXNzLnYxLkluZnJhc3RydWN0dXJlSAASMwoLc291cmNlX2ZpbGUYDSABKAsyHi5vZ2VudGljLmhhcm5lc3MudjEuU291cmNlRmlsZRIwCgp0YWJsZV91c2VzGA4gAygLMhwub2dlbnRpYy5oYXJuZXNzLnYxLlRhYmxlVXNlEjwKDmNvbXBvbmVudF90eXBlGA8gASgLMiQub2dlbnRpYy5oYXJuZXNzLnYxLkNvbXBvbmVudFR5cGVSZWYSNAoMY2FwYWJpbGl0aWVzGBAgAygLMh4ub2dlbnRpYy5oYXJuZXNzLnYxLkNhcGFiaWxpdHkSLgoNY29uZmlndXJhdGlvbhgRIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3QSPAoPYWN0aW9uX2JpbmRpbmdzGBIgAygLMiMub2dlbnRpYy5oYXJuZXNzLnYxLlVpQWN0aW9uQmluZGluZ0IOCgVsYXllchIFukgCCAEiWAoLR2l0UmV2aXNpb24SHgoNcmVwb3NpdG9yeV9pZBgBIAEoBEIHukgEMgIgABIpCgpjb21taXRfc2hhGAIgASgJQhW6SBJyEDIOXlthLWYwLTldezQwfSQihAEKClNvdXJjZUZpbGUSGAoEcGF0aBgBIAEoCUIKukgHcgUQARiQAxIgCgpsaW5lX3N0YXJ0GAIgASgNQge6SAQqAiAASACIAQESHgoIbGluZV9lbmQYAyABKA1CB7pIBCoCIABIAYgBAUINCgtfbGluZV9zdGFydEILCglfbGluZV9lbmQieQoQQ29tcG9uZW50VHlwZVJlZhIpCgJpZBgBIAEoCUIdukgachgyFl5bYS16XVthLXowLTktXXswLDYzfSQSOgoHdmVyc2lvbhgCIAEoCUIpukgmciQyIl5bYS16QS1aMC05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cmFwaF9yZXZpc2lvbl9pZEIRCg9fZW52aXJvbm1lbnRfaWQqrgEKDkNvbXBvbmVudExheWVyEh8KG0NPTVBPTkVOVF9MQVlFUl9VTlNQRUNJRklFRBAAEhwKGENPTVBPTkVOVF9MQVlFUl9GUk9OVEVORBABEhsKF0NPTVBPTkVOVF9MQVlFUl9CQUNLRU5EEAISHAoYQ09NUE9ORU5UX0xBWUVSX0RBVEFCQVNFEAMSIgoeQ09NUE9ORU5UX0xBWUVSX0lORlJBU1RSVUNUVVJFEAQqfQoTQ2FwYWJpbGl0eURpcmVjdGlvbhIkCiBDQVBBQklMSVRZX0RJUkVDVElPTl9VTlNQRUNJRklFRBAAEiAKHENBUEFCSUxJVFlfRElSRUNUSU9OX1JFUVVJUkUQARIeChpDQVBBQklMSVRZX0RJUkVDVElPTl9PRkZFUhACKmsKC0h0dHBQcm9maWxlEhwKGEhUVFBfUFJPRklMRV9VTlNQRUNJRklFRBAAEhkKFUhUVFBfUFJPRklMRV9BSVBfUkVTVBABEiMKH0hUVFBfUFJPRklMRV9TVVBBQkFTRV9QT1NUR1JFU1QQAiq9AQoOVGFibGVPcGVyYXRpb24SHwobVEFCTEVfT1BFUkFUSU9OX1VOU1BFQ0lGSUVEEAASGgoWVEFCTEVfT1BFUkFUSU9OX1NFTEVDVBABEhoKFlRBQkxFX09QRVJBVElPTl9JTlNFUlQQAhIaChZUQUJMRV9PUEVSQVRJT05fVVBEQVRFEAMSGgoWVEFCTEVfT1BFUkFUSU9OX0RFTEVURRAEEhoKFlRBQkxFX09QRVJBVElPTl9NQU5BR0UQBSpYCgVTdGFnZRIVChFTVEFHRV9VTlNQRUNJRklFRBAAEg8KC1NUQUdFX0xPQ0FMEAESEQoNU1RBR0VfUFJFVklFVxACEhQKEFNUQUdFX1BST0RVQ1RJT04QA2IGcHJvdG8z", [file_buf_validate_validate, file_google_protobuf_struct]);
 
 /**
  * A user-authored project definition consumed by the harness.
@@ -35,6 +35,36 @@ export type ProjectGraph = Message<"ogentic.harness.v1.ProjectGraph"> & {
    * @generated from field: repeated ogentic.harness.v1.DataSchema data_schemas = 3;
    */
   dataSchemas: DataSchema[];
+
+  /**
+   * @generated from field: ogentic.harness.v1.GitRevision git_revision = 4;
+   */
+  gitRevision?: GitRevision | undefined;
+
+  /**
+   * @generated from field: optional string revision_id = 5;
+   */
+  revisionId?: string | undefined;
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.TableDefinition tables = 6;
+   */
+  tables: TableDefinition[];
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.ComponentType component_types = 7;
+   */
+  componentTypes: ComponentType[];
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.UiPlacement ui_placements = 8;
+   */
+  uiPlacements: UiPlacement[];
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.UiRoute ui_routes = 9;
+   */
+  uiRoutes: UiRoute[];
 };
 
 /**
@@ -119,6 +149,36 @@ export type Node = Message<"ogentic.harness.v1.Node"> & {
     value: Infrastructure;
     case: "infrastructure";
   } | { case: undefined; value?: undefined };
+
+  /**
+   * @generated from field: ogentic.harness.v1.SourceFile source_file = 13;
+   */
+  sourceFile?: SourceFile | undefined;
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.TableUse table_uses = 14;
+   */
+  tableUses: TableUse[];
+
+  /**
+   * @generated from field: ogentic.harness.v1.ComponentTypeRef component_type = 15;
+   */
+  componentType?: ComponentTypeRef | undefined;
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.Capability capabilities = 16;
+   */
+  capabilities: Capability[];
+
+  /**
+   * @generated from field: google.protobuf.Struct configuration = 17;
+   */
+  configuration?: JsonObject | undefined;
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.UiActionBinding action_bindings = 18;
+   */
+  actionBindings: UiActionBinding[];
 };
 
 /**
@@ -127,6 +187,395 @@ export type Node = Message<"ogentic.harness.v1.Node"> & {
  */
 export const NodeSchema: GenMessage<Node> = /*@__PURE__*/
   messageDesc(file_ogentic_harness_v1_graph, 1);
+
+/**
+ * @generated from message ogentic.harness.v1.GitRevision
+ */
+export type GitRevision = Message<"ogentic.harness.v1.GitRevision"> & {
+  /**
+   * @generated from field: uint64 repository_id = 1;
+   */
+  repositoryId: bigint;
+
+  /**
+   * @generated from field: string commit_sha = 2;
+   */
+  commitSha: string;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.GitRevision.
+ * Use `create(GitRevisionSchema)` to create a new message.
+ */
+export const GitRevisionSchema: GenMessage<GitRevision> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 2);
+
+/**
+ * @generated from message ogentic.harness.v1.SourceFile
+ */
+export type SourceFile = Message<"ogentic.harness.v1.SourceFile"> & {
+  /**
+   * @generated from field: string path = 1;
+   */
+  path: string;
+
+  /**
+   * @generated from field: optional uint32 line_start = 2;
+   */
+  lineStart?: number | undefined;
+
+  /**
+   * @generated from field: optional uint32 line_end = 3;
+   */
+  lineEnd?: number | undefined;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.SourceFile.
+ * Use `create(SourceFileSchema)` to create a new message.
+ */
+export const SourceFileSchema: GenMessage<SourceFile> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 3);
+
+/**
+ * @generated from message ogentic.harness.v1.ComponentTypeRef
+ */
+export type ComponentTypeRef = Message<"ogentic.harness.v1.ComponentTypeRef"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string version = 2;
+   */
+  version: string;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.ComponentTypeRef.
+ * Use `create(ComponentTypeRefSchema)` to create a new message.
+ */
+export const ComponentTypeRefSchema: GenMessage<ComponentTypeRef> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 4);
+
+/**
+ * @generated from message ogentic.harness.v1.ComponentType
+ */
+export type ComponentType = Message<"ogentic.harness.v1.ComponentType"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string version = 2;
+   */
+  version: string;
+
+  /**
+   * @generated from field: string name = 3;
+   */
+  name: string;
+
+  /**
+   * @generated from field: ogentic.harness.v1.ComponentLayer layer = 4;
+   */
+  layer: ComponentLayer;
+
+  /**
+   * @generated from field: ogentic.harness.v1.SourceFile source_file = 5;
+   */
+  sourceFile?: SourceFile | undefined;
+
+  /**
+   * @generated from field: optional string configuration_schema_id = 6;
+   */
+  configurationSchemaId?: string | undefined;
+
+  /**
+   * @generated from field: optional string renderer_id = 7;
+   */
+  rendererId?: string | undefined;
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.ComponentSlot slots = 8;
+   */
+  slots: ComponentSlot[];
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.UiAction actions = 9;
+   */
+  actions: UiAction[];
+};
+
+/**
+ * Describes the message ogentic.harness.v1.ComponentType.
+ * Use `create(ComponentTypeSchema)` to create a new message.
+ */
+export const ComponentTypeSchema: GenMessage<ComponentType> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 5);
+
+/**
+ * @generated from message ogentic.harness.v1.ComponentSlot
+ */
+export type ComponentSlot = Message<"ogentic.harness.v1.ComponentSlot"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 min_children = 2;
+   */
+  minChildren: number;
+
+  /**
+   * @generated from field: optional uint32 max_children = 3;
+   */
+  maxChildren?: number | undefined;
+
+  /**
+   * @generated from field: repeated string allowed_type_ids = 4;
+   */
+  allowedTypeIds: string[];
+};
+
+/**
+ * Describes the message ogentic.harness.v1.ComponentSlot.
+ * Use `create(ComponentSlotSchema)` to create a new message.
+ */
+export const ComponentSlotSchema: GenMessage<ComponentSlot> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 6);
+
+/**
+ * @generated from message ogentic.harness.v1.Capability
+ */
+export type Capability = Message<"ogentic.harness.v1.Capability"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string contract_id = 2;
+   */
+  contractId: string;
+
+  /**
+   * @generated from field: string contract_version = 3;
+   */
+  contractVersion: string;
+
+  /**
+   * @generated from field: ogentic.harness.v1.CapabilityDirection direction = 4;
+   */
+  direction: CapabilityDirection;
+
+  /**
+   * @generated from field: string protocol = 5;
+   */
+  protocol: string;
+
+  /**
+   * @generated from field: repeated string input_port_ids = 6;
+   */
+  inputPortIds: string[];
+
+  /**
+   * @generated from field: repeated string output_port_ids = 7;
+   */
+  outputPortIds: string[];
+
+  /**
+   * @generated from field: optional string operation_id = 8;
+   */
+  operationId?: string | undefined;
+
+  /**
+   * @generated from field: optional ogentic.harness.v1.HttpProfile http_profile = 9;
+   */
+  httpProfile?: HttpProfile | undefined;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.Capability.
+ * Use `create(CapabilitySchema)` to create a new message.
+ */
+export const CapabilitySchema: GenMessage<Capability> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 7);
+
+/**
+ * @generated from message ogentic.harness.v1.UiAction
+ */
+export type UiAction = Message<"ogentic.harness.v1.UiAction"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string operation_contract_id = 2;
+   */
+  operationContractId: string;
+
+  /**
+   * @generated from field: string operation_contract_version = 3;
+   */
+  operationContractVersion: string;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.UiAction.
+ * Use `create(UiActionSchema)` to create a new message.
+ */
+export const UiActionSchema: GenMessage<UiAction> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 8);
+
+/**
+ * @generated from message ogentic.harness.v1.UiActionBinding
+ */
+export type UiActionBinding = Message<"ogentic.harness.v1.UiActionBinding"> & {
+  /**
+   * @generated from field: string action_id = 1;
+   */
+  actionId: string;
+
+  /**
+   * @generated from field: string target_node_id = 2;
+   */
+  targetNodeId: string;
+
+  /**
+   * @generated from field: string operation_id = 3;
+   */
+  operationId: string;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.UiActionBinding.
+ * Use `create(UiActionBindingSchema)` to create a new message.
+ */
+export const UiActionBindingSchema: GenMessage<UiActionBinding> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 9);
+
+/**
+ * @generated from message ogentic.harness.v1.UiPlacement
+ */
+export type UiPlacement = Message<"ogentic.harness.v1.UiPlacement"> & {
+  /**
+   * @generated from field: string parent_node_id = 1;
+   */
+  parentNodeId: string;
+
+  /**
+   * @generated from field: string slot_id = 2;
+   */
+  slotId: string;
+
+  /**
+   * @generated from field: string child_node_id = 3;
+   */
+  childNodeId: string;
+
+  /**
+   * @generated from field: uint32 position = 4;
+   */
+  position: number;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.UiPlacement.
+ * Use `create(UiPlacementSchema)` to create a new message.
+ */
+export const UiPlacementSchema: GenMessage<UiPlacement> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 10);
+
+/**
+ * @generated from message ogentic.harness.v1.UiRoute
+ */
+export type UiRoute = Message<"ogentic.harness.v1.UiRoute"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string path = 2;
+   */
+  path: string;
+
+  /**
+   * @generated from field: string root_node_id = 3;
+   */
+  rootNodeId: string;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.UiRoute.
+ * Use `create(UiRouteSchema)` to create a new message.
+ */
+export const UiRouteSchema: GenMessage<UiRoute> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 11);
+
+/**
+ * @generated from message ogentic.harness.v1.TableDefinition
+ */
+export type TableDefinition = Message<"ogentic.harness.v1.TableDefinition"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string database_node_id = 2;
+   */
+  databaseNodeId: string;
+
+  /**
+   * @generated from field: string schema = 3;
+   */
+  schema: string;
+
+  /**
+   * @generated from field: string name = 4;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string row_schema_id = 5;
+   */
+  rowSchemaId: string;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.TableDefinition.
+ * Use `create(TableDefinitionSchema)` to create a new message.
+ */
+export const TableDefinitionSchema: GenMessage<TableDefinition> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 12);
+
+/**
+ * @generated from message ogentic.harness.v1.TableUse
+ */
+export type TableUse = Message<"ogentic.harness.v1.TableUse"> & {
+  /**
+   * @generated from field: string table_id = 1;
+   */
+  tableId: string;
+
+  /**
+   * @generated from field: repeated ogentic.harness.v1.TableOperation operations = 2;
+   */
+  operations: TableOperation[];
+};
+
+/**
+ * Describes the message ogentic.harness.v1.TableUse.
+ * Use `create(TableUseSchema)` to create a new message.
+ */
+export const TableUseSchema: GenMessage<TableUse> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 13);
 
 /**
  * @generated from message ogentic.harness.v1.Project
@@ -148,7 +597,7 @@ export type Project = Message<"ogentic.harness.v1.Project"> & {
  * Use `create(ProjectSchema)` to create a new message.
  */
 export const ProjectSchema: GenMessage<Project> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 2);
+  messageDesc(file_ogentic_harness_v1_graph, 14);
 
 /**
  * @generated from message ogentic.harness.v1.Environment
@@ -165,7 +614,7 @@ export type Environment = Message<"ogentic.harness.v1.Environment"> & {
  * Use `create(EnvironmentSchema)` to create a new message.
  */
 export const EnvironmentSchema: GenMessage<Environment> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 3);
+  messageDesc(file_ogentic_harness_v1_graph, 15);
 
 /**
  * @generated from message ogentic.harness.v1.Application
@@ -182,7 +631,7 @@ export type Application = Message<"ogentic.harness.v1.Application"> & {
  * Use `create(ApplicationSchema)` to create a new message.
  */
 export const ApplicationSchema: GenMessage<Application> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 4);
+  messageDesc(file_ogentic_harness_v1_graph, 16);
 
 /**
  * @generated from message ogentic.harness.v1.Frontend
@@ -199,7 +648,7 @@ export type Frontend = Message<"ogentic.harness.v1.Frontend"> & {
  * Use `create(FrontendSchema)` to create a new message.
  */
 export const FrontendSchema: GenMessage<Frontend> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 5);
+  messageDesc(file_ogentic_harness_v1_graph, 17);
 
 /**
  * @generated from message ogentic.harness.v1.Backend
@@ -216,7 +665,7 @@ export type Backend = Message<"ogentic.harness.v1.Backend"> & {
  * Use `create(BackendSchema)` to create a new message.
  */
 export const BackendSchema: GenMessage<Backend> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 6);
+  messageDesc(file_ogentic_harness_v1_graph, 18);
 
 /**
  * @generated from message ogentic.harness.v1.Database
@@ -233,7 +682,7 @@ export type Database = Message<"ogentic.harness.v1.Database"> & {
  * Use `create(DatabaseSchema)` to create a new message.
  */
 export const DatabaseSchema: GenMessage<Database> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 7);
+  messageDesc(file_ogentic_harness_v1_graph, 19);
 
 /**
  * @generated from message ogentic.harness.v1.Infrastructure
@@ -255,7 +704,7 @@ export type Infrastructure = Message<"ogentic.harness.v1.Infrastructure"> & {
  * Use `create(InfrastructureSchema)` to create a new message.
  */
 export const InfrastructureSchema: GenMessage<Infrastructure> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 8);
+  messageDesc(file_ogentic_harness_v1_graph, 20);
 
 /**
  * @generated from message ogentic.harness.v1.Port
@@ -277,7 +726,7 @@ export type Port = Message<"ogentic.harness.v1.Port"> & {
  * Use `create(PortSchema)` to create a new message.
  */
 export const PortSchema: GenMessage<Port> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 9);
+  messageDesc(file_ogentic_harness_v1_graph, 21);
 
 /**
  * @generated from message ogentic.harness.v1.DataSchema
@@ -294,6 +743,11 @@ export type DataSchema = Message<"ogentic.harness.v1.DataSchema"> & {
    * @generated from field: google.protobuf.Struct json_schema = 2;
    */
   jsonSchema?: JsonObject | undefined;
+
+  /**
+   * @generated from field: ogentic.harness.v1.OntologyProjection ontology_projection = 3;
+   */
+  ontologyProjection?: OntologyProjection | undefined;
 };
 
 /**
@@ -301,7 +755,44 @@ export type DataSchema = Message<"ogentic.harness.v1.DataSchema"> & {
  * Use `create(DataSchemaSchema)` to create a new message.
  */
 export const DataSchemaSchema: GenMessage<DataSchema> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 10);
+  messageDesc(file_ogentic_harness_v1_graph, 22);
+
+/**
+ * @generated from message ogentic.harness.v1.OntologyProjection
+ */
+export type OntologyProjection = Message<"ogentic.harness.v1.OntologyProjection"> & {
+  /**
+   * @generated from field: string entity_iri = 1;
+   */
+  entityIri: string;
+
+  /**
+   * @generated from field: string ontology_digest = 2;
+   */
+  ontologyDigest: string;
+
+  /**
+   * @generated from field: string compatibility_version = 3;
+   */
+  compatibilityVersion: string;
+
+  /**
+   * @generated from field: string projection_id = 4;
+   */
+  projectionId: string;
+
+  /**
+   * @generated from field: optional string artifact_path = 5;
+   */
+  artifactPath?: string | undefined;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.OntologyProjection.
+ * Use `create(OntologyProjectionSchema)` to create a new message.
+ */
+export const OntologyProjectionSchema: GenMessage<OntologyProjection> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 23);
 
 /**
  * @generated from message ogentic.harness.v1.Relationship
@@ -343,6 +834,12 @@ export type Relationship = Message<"ogentic.harness.v1.Relationship"> & {
      */
     value: DataFlow;
     case: "dataFlow";
+  } | {
+    /**
+     * @generated from field: ogentic.harness.v1.BindsCapability binds_capability = 7;
+     */
+    value: BindsCapability;
+    case: "bindsCapability";
   } | { case: undefined; value?: undefined };
 };
 
@@ -351,7 +848,7 @@ export type Relationship = Message<"ogentic.harness.v1.Relationship"> & {
  * Use `create(RelationshipSchema)` to create a new message.
  */
 export const RelationshipSchema: GenMessage<Relationship> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 11);
+  messageDesc(file_ogentic_harness_v1_graph, 24);
 
 /**
  * @generated from message ogentic.harness.v1.Contains
@@ -364,7 +861,7 @@ export type Contains = Message<"ogentic.harness.v1.Contains"> & {
  * Use `create(ContainsSchema)` to create a new message.
  */
 export const ContainsSchema: GenMessage<Contains> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 12);
+  messageDesc(file_ogentic_harness_v1_graph, 25);
 
 /**
  * @generated from message ogentic.harness.v1.DeploysTo
@@ -377,7 +874,7 @@ export type DeploysTo = Message<"ogentic.harness.v1.DeploysTo"> & {
  * Use `create(DeploysToSchema)` to create a new message.
  */
 export const DeploysToSchema: GenMessage<DeploysTo> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 13);
+  messageDesc(file_ogentic_harness_v1_graph, 26);
 
 /**
  * @generated from message ogentic.harness.v1.DataFlow
@@ -399,7 +896,34 @@ export type DataFlow = Message<"ogentic.harness.v1.DataFlow"> & {
  * Use `create(DataFlowSchema)` to create a new message.
  */
 export const DataFlowSchema: GenMessage<DataFlow> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 14);
+  messageDesc(file_ogentic_harness_v1_graph, 27);
+
+/**
+ * @generated from message ogentic.harness.v1.BindsCapability
+ */
+export type BindsCapability = Message<"ogentic.harness.v1.BindsCapability"> & {
+  /**
+   * @generated from field: string requirement_id = 1;
+   */
+  requirementId: string;
+
+  /**
+   * @generated from field: string offer_id = 2;
+   */
+  offerId: string;
+
+  /**
+   * @generated from field: string environment_id = 3;
+   */
+  environmentId: string;
+};
+
+/**
+ * Describes the message ogentic.harness.v1.BindsCapability.
+ * Use `create(BindsCapabilitySchema)` to create a new message.
+ */
+export const BindsCapabilitySchema: GenMessage<BindsCapability> = /*@__PURE__*/
+  messageDesc(file_ogentic_harness_v1_graph, 28);
 
 /**
  * The recipient resolves the relationship against the same graph before delivery.
@@ -426,6 +950,16 @@ export type DataTransfer = Message<"ogentic.harness.v1.DataTransfer"> & {
    * @generated from field: string project_id = 4;
    */
   projectId: string;
+
+  /**
+   * @generated from field: optional string graph_revision_id = 5;
+   */
+  graphRevisionId?: string | undefined;
+
+  /**
+   * @generated from field: optional string environment_id = 6;
+   */
+  environmentId?: string | undefined;
 };
 
 /**
@@ -433,7 +967,156 @@ export type DataTransfer = Message<"ogentic.harness.v1.DataTransfer"> & {
  * Use `create(DataTransferSchema)` to create a new message.
  */
 export const DataTransferSchema: GenMessage<DataTransfer> = /*@__PURE__*/
-  messageDesc(file_ogentic_harness_v1_graph, 15);
+  messageDesc(file_ogentic_harness_v1_graph, 29);
+
+/**
+ * @generated from enum ogentic.harness.v1.ComponentLayer
+ */
+export const ComponentLayer = {
+  /**
+   * @generated from enum value: COMPONENT_LAYER_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED: 0,
+
+  /**
+   * @generated from enum value: COMPONENT_LAYER_FRONTEND = 1;
+   */
+  FRONTEND: 1,
+
+  /**
+   * @generated from enum value: COMPONENT_LAYER_BACKEND = 2;
+   */
+  BACKEND: 2,
+
+  /**
+   * @generated from enum value: COMPONENT_LAYER_DATABASE = 3;
+   */
+  DATABASE: 3,
+
+  /**
+   * @generated from enum value: COMPONENT_LAYER_INFRASTRUCTURE = 4;
+   */
+  INFRASTRUCTURE: 4,
+} as const;
+
+/**
+ * @generated from enum ogentic.harness.v1.ComponentLayer
+ */
+export type ComponentLayer = (typeof ComponentLayer)[keyof typeof ComponentLayer] | UnknownEnum;
+
+/**
+ * Describes the enum ogentic.harness.v1.ComponentLayer.
+ */
+export const ComponentLayerSchema: GenEnum<ComponentLayer> = /*@__PURE__*/
+  enumDesc(file_ogentic_harness_v1_graph, 0);
+
+/**
+ * @generated from enum ogentic.harness.v1.CapabilityDirection
+ */
+export const CapabilityDirection = {
+  /**
+   * @generated from enum value: CAPABILITY_DIRECTION_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED: 0,
+
+  /**
+   * @generated from enum value: CAPABILITY_DIRECTION_REQUIRE = 1;
+   */
+  REQUIRE: 1,
+
+  /**
+   * @generated from enum value: CAPABILITY_DIRECTION_OFFER = 2;
+   */
+  OFFER: 2,
+} as const;
+
+/**
+ * @generated from enum ogentic.harness.v1.CapabilityDirection
+ */
+export type CapabilityDirection = (typeof CapabilityDirection)[keyof typeof CapabilityDirection] | UnknownEnum;
+
+/**
+ * Describes the enum ogentic.harness.v1.CapabilityDirection.
+ */
+export const CapabilityDirectionSchema: GenEnum<CapabilityDirection> = /*@__PURE__*/
+  enumDesc(file_ogentic_harness_v1_graph, 1);
+
+/**
+ * @generated from enum ogentic.harness.v1.HttpProfile
+ */
+export const HttpProfile = {
+  /**
+   * @generated from enum value: HTTP_PROFILE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED: 0,
+
+  /**
+   * @generated from enum value: HTTP_PROFILE_AIP_REST = 1;
+   */
+  AIP_REST: 1,
+
+  /**
+   * @generated from enum value: HTTP_PROFILE_SUPABASE_POSTGREST = 2;
+   */
+  SUPABASE_POSTGREST: 2,
+} as const;
+
+/**
+ * @generated from enum ogentic.harness.v1.HttpProfile
+ */
+export type HttpProfile = (typeof HttpProfile)[keyof typeof HttpProfile] | UnknownEnum;
+
+/**
+ * Describes the enum ogentic.harness.v1.HttpProfile.
+ */
+export const HttpProfileSchema: GenEnum<HttpProfile> = /*@__PURE__*/
+  enumDesc(file_ogentic_harness_v1_graph, 2);
+
+/**
+ * @generated from enum ogentic.harness.v1.TableOperation
+ */
+export const TableOperation = {
+  /**
+   * @generated from enum value: TABLE_OPERATION_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED: 0,
+
+  /**
+   * @generated from enum value: TABLE_OPERATION_SELECT = 1;
+   */
+  SELECT: 1,
+
+  /**
+   * @generated from enum value: TABLE_OPERATION_INSERT = 2;
+   */
+  INSERT: 2,
+
+  /**
+   * @generated from enum value: TABLE_OPERATION_UPDATE = 3;
+   */
+  UPDATE: 3,
+
+  /**
+   * @generated from enum value: TABLE_OPERATION_DELETE = 4;
+   */
+  DELETE: 4,
+
+  /**
+   * @generated from enum value: TABLE_OPERATION_MANAGE = 5;
+   */
+  MANAGE: 5,
+} as const;
+
+/**
+ * @generated from enum ogentic.harness.v1.TableOperation
+ */
+export type TableOperation = (typeof TableOperation)[keyof typeof TableOperation] | UnknownEnum;
+
+/**
+ * Describes the enum ogentic.harness.v1.TableOperation.
+ */
+export const TableOperationSchema: GenEnum<TableOperation> = /*@__PURE__*/
+  enumDesc(file_ogentic_harness_v1_graph, 3);
 
 /**
  * @generated from enum ogentic.harness.v1.Stage
@@ -469,5 +1152,5 @@ export type Stage = (typeof Stage)[keyof typeof Stage] | UnknownEnum;
  * Describes the enum ogentic.harness.v1.Stage.
  */
 export const StageSchema: GenEnum<Stage> = /*@__PURE__*/
-  enumDesc(file_ogentic_harness_v1_graph, 0);
+  enumDesc(file_ogentic_harness_v1_graph, 4);
 

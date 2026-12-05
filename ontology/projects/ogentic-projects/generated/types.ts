@@ -74,6 +74,29 @@ function ontologyUuid(value: unknown, path: string): string {
   return content;
 }
 
+export type ComponentConfiguration = {
+  "label": string;
+  "description"?: string;
+  "path"?: string;
+  "title"?: string;
+  "lang"?: string;
+};
+
+export const componentConfigurationCompatibilityVersion = "68ba61195e41f779a7e9ef5ed8f2cf899c53aa6b93f877d90416bcb5893f1a48" as const;
+export type ComponentConfigurationCompatibilityVersion = typeof componentConfigurationCompatibilityVersion;
+
+export function decodeComponentConfiguration(input: unknown, path = "ComponentConfiguration"): ComponentConfiguration {
+  const record = ontologyRecord(input, path, ["label", "description", "path", "title", "lang"]);
+  const value: ComponentConfiguration = {
+    ["label"]: ontologyNonblank(ontologyGet(record, "label"), `${path}.label`),
+  };
+  if (ontologyHas(record, "description")) value["description"] = ontologyNonblank(record["description"], `${path}.description`);
+  if (ontologyHas(record, "path")) value["path"] = ontologyNonblank(record["path"], `${path}.path`);
+  if (ontologyHas(record, "title")) value["title"] = ontologyNonblank(record["title"], `${path}.title`);
+  if (ontologyHas(record, "lang")) value["lang"] = ontologyNonblank(record["lang"], `${path}.lang`);
+  return value;
+}
+
 export type OntologyDraft = {
   "version": number;
   "updated_at"?: string;

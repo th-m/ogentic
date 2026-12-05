@@ -12,5 +12,6 @@ apps/ogentic/web/public/design-system/catalog/
 /apps/ogentic/web/.amplify-staging-*/
 /apps/ogentic/web/.tanstack/
 /apps/ogentic/web/dist/
+/apps/ogentic/web/platform-components.generated.json
 /contracts/rust/target/
 /ontology/target/

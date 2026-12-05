@@ -4,7 +4,7 @@ import { privateProjectHeaders } from "../project-navigation";
 
 const requestCookies = new WeakMap<Request, Map<string, string>>();
 
-export function ontologyServerClient() {
+export function ontologyServerClient(signal?: AbortSignal) {
   setResponseHeader("cache-control", privateProjectHeaders["cache-control"]);
   const request = getRequest();
   const cookies = requestCookies.get(request) ?? new Map(Object.entries(getCookies()));
@@ -19,5 +19,5 @@ export function ontologyServerClient() {
         setCookie(name, value, options);
       }
     },
-  });
+  }, signal);
 }

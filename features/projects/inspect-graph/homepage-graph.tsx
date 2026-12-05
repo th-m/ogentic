@@ -2,12 +2,8 @@
 
 import { IconArrowUpRight, IconDatabase, IconLayoutSidebarRight, IconPackage, IconRelationManyToMany, IconServer } from "@tabler/icons-react";
 import { motion, useReducedMotion } from "motion/react";
-import { Fragment, useRef, useState } from "react";
-import type { ResolvedApiComponent } from "@contracts/domains/projects/api-components";
+import { Fragment, useRef, useState, type ReactNode } from "react";
 import { homepageGraphNodeKeys, type HomepageGraph, type HomepageGraphNodeKey } from "@contracts/domains/projects/graph";
-import type { ResolvedSupabaseResource } from "@contracts/domains/projects/supabase/spec";
-import { ApiConnections } from "./api-connections";
-import { SupabaseResources } from "./supabase-resources";
 
 const appearance = {
   homepage: { Icon: IconPackage, tone: "tone-app" },
@@ -20,10 +16,11 @@ const connections = [
   { from: "data-reader", to: "database-schema", outgoing: "Reads tables defined by", incoming: "Defines tables read by" },
 ] as const;
 
-function GraphWorkspace({ graph, apis, supabaseResources }: {
+type RenderConnections = (heading: "h3" | "h4") => ReactNode;
+
+function GraphWorkspace({ graph, renderConnections }: {
   graph: HomepageGraph;
-  apis: readonly ResolvedApiComponent[];
-  supabaseResources: readonly ResolvedSupabaseResource[];
+  renderConnections: RenderConnections;
 }) {
   const [selected, setSelected] = useState<HomepageGraphNodeKey>("homepage");
   const buttons = useRef<Partial<Record<HomepageGraphNodeKey, HTMLButtonElement | null>>>({});
@@ -117,21 +114,15 @@ function GraphWorkspace({ graph, apis, supabaseResources }: {
             </li>
           ))}
         </ul>
-        {selected === "homepage" && (apis.length > 0 || supabaseResources.length > 0) && (
-          <div className="mt-4 space-y-4">
-            <ApiConnections apis={apis} headingAs="h4" />
-            <SupabaseResources resources={supabaseResources} headingAs="h4" />
-          </div>
-        )}
+        {selected === "homepage" && renderConnections("h4")}
       </aside>
     </div>
   );
 }
 
-export function HomepageGraphPreview({ graph, apis, supabaseResources = [] }: {
+export function HomepageGraphPreview({ graph, renderConnections }: {
   graph: HomepageGraph | null;
-  apis: readonly ResolvedApiComponent[];
-  supabaseResources?: readonly ResolvedSupabaseResource[];
+  renderConnections: RenderConnections;
 }) {
   const reducedMotion = useReducedMotion();
 
@@ -150,11 +141,10 @@ export function HomepageGraphPreview({ graph, apis, supabaseResources = [] }: {
           <span className="graph-icon tone-environment" aria-hidden="true"><IconRelationManyToMany size={21} /></span>
           <h2 id="graph-title" className="text-base font-semibold sm:text-lg">Ogentic project graph</h2>
         </div>
-        {graph ? <GraphWorkspace graph={graph} apis={apis} supabaseResources={supabaseResources} /> : (
+        {graph ? <GraphWorkspace graph={graph} renderConnections={renderConnections} /> : (
           <div className="space-y-4 px-4 py-8 md:px-6">
             <p role="status" className="text-sm text-muted-foreground">The project graph is temporarily unavailable.</p>
-            <ApiConnections apis={apis} />
-            <SupabaseResources resources={supabaseResources} />
+            {renderConnections("h3")}
           </div>
         )}
       </motion.section>

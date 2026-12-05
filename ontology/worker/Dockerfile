@@ -27,6 +27,8 @@ ENV OGENTIC_PROTOC=/opt/ogentic/protoc/bin/protoc \
     OGENTIC_PROTOC_INCLUDE=/opt/ogentic/protoc/include \
     OGENTIC_PROTOC_GEN_ES=/opt/ogentic/node_modules/@bufbuild/protoc-gen-es/bin/protoc-gen-es
 COPY --from=generator /build/node_modules /opt/ogentic/node_modules
+COPY --chown=node:node contracts/generated/ /opt/ogentic/contracts/generated/
+COPY --chown=node:node contracts/harness/ /opt/ogentic/contracts/harness/
 COPY --from=compiler /build/protoc /opt/ogentic/protoc
 COPY --from=compiler /build/ogentic-ontology-worker /usr/local/bin/ogentic-ontology-worker
 USER node

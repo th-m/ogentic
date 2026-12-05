@@ -440,16 +440,16 @@ impl ScopedGithub<'_> {
         &self,
         head: &str,
         base: &str,
-        slug: &str,
-        digest: &str,
+        title: &str,
+        body: &str,
     ) -> Result<PullRequest, Failure> {
         self.post(
             &["pulls"],
             json!({
-                "title": format!("Update {slug} ontology"),
+                "title": title,
                 "head": head,
                 "base": base,
-                "body": format!("Verified Ogentic ontology revision `{digest}`."),
+                "body": body,
             }),
             "open the candidate pull request",
         )

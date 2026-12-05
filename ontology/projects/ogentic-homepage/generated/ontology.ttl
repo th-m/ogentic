@@ -6,7 +6,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://ogentic.com/ontology/homepage> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:4b960120d355d6381e4787c48ae663e393b2f629c4766a50565513307f924530> .
+<https://ogentic.com/ontology/homepage> a owl:Ontology ; owl:versionIRI <urn:ogentic:ontology:revision:078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582> .
 
 <https://ogentic.com/ontology/homepage/HomepageContent> a owl:Class ; rdfs:label "HomepageContent" .
 <https://ogentic.com/ontology/homepage/pageKey> a owl:DatatypeProperty ; rdfs:label "page_key" ; rdfs:range xsd:string .
@@ -16,3 +16,29 @@
 <https://ogentic.com/ontology/homepage/ctaLabel> a owl:DatatypeProperty ; rdfs:label "cta_label" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/homepage/ctaUrl> a owl:DatatypeProperty ; rdfs:label "cta_url" ; rdfs:range xsd:string .
 <https://ogentic.com/ontology/homepage/publishedAt> a owl:DatatypeProperty ; rdfs:label "published_at" ; rdfs:range xsd:dateTime .
+
+<https://ogentic.com/ontology/homepage/HomepageMetric> a owl:Class ; rdfs:label "HomepageMetric" .
+<https://ogentic.com/ontology/homepage/customerCount> a owl:DatatypeProperty ; rdfs:label "customer_count" ; rdfs:range xsd:int .
+<https://ogentic.com/ontology/homepage/measuredOn> a owl:DatatypeProperty ; rdfs:label "measured_on" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/homepage/HomepageTestimonial> a owl:Class ; rdfs:label "HomepageTestimonial" .
+<https://ogentic.com/ontology/homepage/quote> a owl:DatatypeProperty ; rdfs:label "quote" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/attribution> a owl:DatatypeProperty ; rdfs:label "attribution" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/homepage/PublishedGraphNode> a owl:Class ; rdfs:label "PublishedGraphNode" .
+<https://ogentic.com/ontology/homepage/graphNodeKey> a owl:DatatypeProperty ; rdfs:label "node_key" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/graphNodeKind> a owl:DatatypeProperty ; rdfs:label "kind" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/graphNodeName> a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/graphNodeSummary> a owl:DatatypeProperty ; rdfs:label "summary" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/homepage/PublishedGraphProject> a owl:Class ; rdfs:label "PublishedGraphProject" .
+<https://ogentic.com/ontology/homepage/graphSlug> a owl:DatatypeProperty ; rdfs:label "slug" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/homepage/PublishedGraphRepository> a owl:Class ; rdfs:label "PublishedGraphRepository" .
+<https://ogentic.com/ontology/homepage/graphRepositoryOwner> a owl:DatatypeProperty ; rdfs:label "owner" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/graphRepositoryName> a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:range xsd:string .
+
+<https://ogentic.com/ontology/homepage/PublishedGraphSource> a owl:Class ; rdfs:label "PublishedGraphSource" .
+<https://ogentic.com/ontology/homepage/graphSourceKey> a owl:DatatypeProperty ; rdfs:label "source_key" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/graphSourcePath> a owl:DatatypeProperty ; rdfs:label "path" ; rdfs:range xsd:string .
+<https://ogentic.com/ontology/homepage/graphSourceCommit> a owl:DatatypeProperty ; rdfs:label "commit_sha" ; rdfs:range xsd:string .

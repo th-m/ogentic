@@ -1,4 +1,4 @@
-import { readdir } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import postgres from "postgres";
 
 type Reference = { schema: string; table: string; column: string };
@@ -38,9 +38,72 @@ try {
       console.log(`Verified ${Object.keys(mapping.properties).length} ${entity} columns in ${mapping.schema}.${mapping.table}`);
     }
   }
+  failures.push(...await checkPlatformTableBindings(sql, mappings));
   if (failures.length) throw new Error(failures.join("\n\n"));
 } finally {
   await sql.end();
+}
+
+type RowProperty = { type?: string; format?: string };
+
+async function checkPlatformTableBindings(sql: ReturnType<typeof postgres>, mappings: Awaited<ReturnType<typeof readMappings>>) {
+  const path = new URL("../harness/projects/ogentic-homepage/graph.json", import.meta.url);
+  const graph: {
+    tables: { id: string; schema: string; name: string; rowSchemaId: string }[];
+    dataSchemas: { id: string; jsonSchema: { properties: Record<string, RowProperty>; required?: string[] } }[];
+    nodes: { id: string; tableUses?: { tableId: string; operations: string[] }[] }[];
+  } = JSON.parse(await readFile(path, "utf8"));
+  const problems: string[] = [];
+  const declaredSchemas = new Map(graph.dataSchemas.map(({ id, jsonSchema }) => [id, jsonSchema]));
+
+  for (const table of graph.tables) {
+    const name = `${table.schema}.${table.name}`;
+    const expected = declaredSchemas.get(table.rowSchemaId);
+    if (!expected) {
+      problems.push(`Missing row projection for platform relation ${name}`);
+      continue;
+    }
+    const columns = await sql<{ column: string; data_type: string; nullable: boolean }[]>`
+      select column_name as column, data_type, is_nullable = 'YES' as nullable
+      from information_schema.columns where table_schema = ${table.schema} and table_name = ${table.name}
+    `;
+    const actual = new Map(columns.map((column) => [column.column, column]));
+    const mapping = mappings.find(({ mapping }) => mapping.schema === table.schema && mapping.table === table.name)?.mapping;
+
+    for (const [property, definition] of Object.entries(expected.properties)) {
+      const column = mapping?.columns[property] ?? property;
+      const observed = actual.get(column);
+      if (!observed || !projectionTypes(definition).includes(observed.data_type) ||
+          expected.required?.includes(property) && observed.nullable) {
+        problems.push(`Platform projection ${table.rowSchemaId} disagrees with ${name}.${column}`);
+      }
+    }
+
+    const dataApiUses = graph.nodes.filter((node) => node.id === "data-reader" || node.id === "graph-reader")
+      .flatMap(({ tableUses }) => tableUses ?? []).filter(({ tableId }) => tableId === table.id);
+    for (const { operations } of dataApiUses) {
+      for (const operation of operations) {
+        const privilege = operation.replace(/^TABLE_OPERATION_/, "");
+        const [access] = await sql<{ allowed: boolean }[]>`
+          select coalesce(has_table_privilege('anon', to_regclass(${name}), ${privilege}), false) as allowed
+        `;
+        if (!access?.allowed) problems.push(`Public PostgREST binding ${table.id} lacks ${privilege} in migrated Postgres`);
+      }
+    }
+  }
+  return problems;
+}
+
+function projectionTypes(property: RowProperty): string[] {
+  if (property.format === "date-time") return ["timestamp with time zone"];
+  if (property.format === "uuid") return ["uuid"];
+  switch (property.type) {
+    case "string": return ["text", "character varying", "date"];
+    case "integer": return ["integer", "smallint"];
+    case "number": return ["double precision", "real", "numeric"];
+    case "boolean": return ["boolean"];
+    default: return [];
+  }
 }
 
 async function readMappings(): Promise<{ entity: string; mapping: PostgresMapping }[]> {

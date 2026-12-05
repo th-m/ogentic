@@ -1,0 +1,143 @@
+{
+  "ontologyDigest": "0db3b52f2a45259f71f02e10273c9b35c6fc18d669b186d438174c43fa0055aa",
+  "projections": {
+    "https://ogentic.com/ontology/projects/ComponentConfiguration": {
+      "compatibilityVersion": "68ba61195e41f779a7e9ef5ed8f2cf899c53aa6b93f877d90416bcb5893f1a48",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "description": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "label": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "lang": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "path": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/OntologyDraft": {
+      "compatibilityVersion": "61398fda66b3d6df49cd05770f14bd68ec5a3d31f384be3dffd6b742a557f9f1",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/Project": {
+      "compatibilityVersion": "bd3304458594d483a693d42977dd288c1402179fe4eb672587a7eb40286390df",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "base_branch": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "repository": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "slug": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "repository",
+          "base_branch"
+        ],
+        "type": "object"
+      }
+    },
+    "https://ogentic.com/ontology/projects/VerifiedOntologyRevision": {
+      "compatibilityVersion": "306b1dce117c1796208abd3302eb9e3e5e7e05c443056c9d43068320ef0aea75",
+      "projectionId": "domain-json-v1",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "dependentRequired": {},
+        "properties": {
+          "base_sha": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "digest": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "draft_version": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "digest",
+          "base_sha",
+          "draft_version",
+          "created_at"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

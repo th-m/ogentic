@@ -13,6 +13,7 @@ const project = join(repository, "ontology/projects/ogentic-homepage");
 const committedTypeScript = join(project, "generated/types.ts");
 const base = join(project, "generated/manifest.json");
 const homepageEntityIri = "https://ogentic.com/ontology/homepage/HomepageContent";
+const projectsOntology = join(repository, "ontology/projects/ogentic-projects");
 const cargo = process.env.OGENTIC_CARGO ?? "cargo";
 const temporary = mkdtempSync(join(tmpdir(), "ogentic-ontology-compatibility-"));
 
@@ -38,13 +39,15 @@ function compileCandidate(kind: "additive" | "breaking") {
   const protoPath = join(candidate, "schema/homepage.proto");
   const source = readFileSync(protoPath, "utf8");
   if (kind === "additive") {
-    writeFileSync(protoPath, source.replace(/\n}\s*$/, `
+    writeFileSync(protoPath, source.replace(/\n}\n\nmessage HomepageMetric/, `
 
   optional string callout = 8 [(ogentic.ontology.v1.property) = {
     iri: "https://ogentic.com/ontology/homepage/callout"
     column: "callout"
   }];
 }
+
+message HomepageMetric
 `));
   } else {
     writeFileSync(protoPath, source.replace("  optional string headline = 2", '  reserved "headline";\n\n  optional string heading = 2'));
@@ -67,7 +70,7 @@ const diagnosticHost = {
   getNewLine: () => "\n",
 };
 
-function typeScriptDiagnostics(projectDirectory: string) {
+function typeScriptDiagnostics(projectDirectory: string, committedPath = committedTypeScript) {
   const configFile = join(repository, "apps/ogentic/web/tsconfig.json");
   const config = ts.readConfigFile(configFile, ts.sys.readFile);
   if (config.error) throw new Error(ts.formatDiagnostic(config.error, diagnosticHost));
@@ -80,11 +83,31 @@ function typeScriptDiagnostics(projectDirectory: string) {
   const replacement = readFileSync(join(projectDirectory, "generated/types.ts"), "utf8");
   const host = ts.createCompilerHost(options.options);
   const getSourceFile = host.getSourceFile;
-  host.getSourceFile = (file, languageVersion, onError, createNewSourceFile) => resolve(file) === committedTypeScript
+  host.getSourceFile = (file, languageVersion, onError, createNewSourceFile) => resolve(file) === committedPath
     ? ts.createSourceFile(file, replacement, languageVersion)
     : getSourceFile(file, languageVersion, onError, createNewSourceFile);
 
   return ts.getPreEmitDiagnostics(ts.createProgram(options.fileNames, options.options, host));
+}
+
+function checkComponentConfigurationBreak() {
+  const candidate = join(temporary, "component-break/projects/ogentic-projects");
+  cpSync(join(projectsOntology, "schema"), join(candidate, "schema"), { recursive: true });
+  const source = join(candidate, "schema/projects.proto");
+  writeFileSync(source, readFileSync(source, "utf8").replace(
+    "  optional string label = 1",
+    '  reserved "label";\n  optional string caption = 1',
+  ));
+  const generated = spawnSync(cargo, ["run", "--quiet", "--manifest-path", "ontology/Cargo.toml",
+    "-p", "ogentic-ontology", "--", "generate", "--project", candidate,
+    "--base", join(projectsOntology, "generated/manifest.json")], { cwd: repository, encoding: "utf8" });
+  assert.equal(generated.status, 0, `${generated.error ?? ""}\n${generated.stdout}\n${generated.stderr}`);
+
+  const diagnostics = typeScriptDiagnostics(candidate, join(projectsOntology, "generated/types.ts"));
+  const rendererContract = join(repository, "apps/ogentic/web/src/platform/components.ts");
+  assert.ok(diagnostics.some(({ file, code }) => file?.fileName === rendererContract && code === 2344),
+    `Expected the platform renderer to reject a breaking configuration change\n${ts.formatDiagnostics(diagnostics, diagnosticHost)}`);
+  console.log("A breaking ComponentConfiguration revision fails the published renderer's compatibility check.");
 }
 
 function rustConsumer(candidate: string) {
@@ -124,6 +147,7 @@ try {
   assert.notEqual(breakingRust.status, 0);
   assert.match(breakingRust.stderr, /review the Rust HomepageContent consumer for this ontology revision/);
   console.log("HomepageContent optional additions compile. The breaking revision fails DB, API, UI, and Rust bindings.");
+  checkComponentConfigurationBreak();
 } finally {
   rmSync(temporary, { recursive: true, force: true });
 }

@@ -41,10 +41,36 @@ Protobuf is the source of truth for the shared messages. The generation command 
 
 The Storybook and TanStack Start build workflow checks the authored graph. Declare provider API configuration in the app API specification. Supabase and AWS govern their deployed resources. [App API specification](app-api-components.md)
 
+## Author and publish components
+
+Open **Projects → Components** for a linked project. A saved draft can hold unfinished Protobuf JSON. A verification job checks a specific draft version against the protected Git base and reports unresolved files, incompatible schema bindings, missing providers, and slot or action errors. Start another verification after changing the draft or its Git base.
+
+Define a reusable type with a stable ID and version, a configuration schema, and the applicable ports, slots, and actions. Bind each graph instance to an exact type version. Declare its repository-relative source path and any direct table operations. Attach a port or table schema to the generated JSON Schema projection of a verified ontology entity. Plan a file path before it exists and add its implementation or deployment declaration before merging the graph PR. React renderers and action handlers must be registered in the application code.
+
+Supabase stores editable drafts, immutable verified graph and component revisions, jobs, and environment activation events. Each verified component instance has its own row with a foreign key to its exact type version and the source and table references from the verified graph. The worker exports the selected revision to `harness/projects/<project>/graph.json` and writes a digest and evidence to the sibling `manifest.json`. The author can keep editing after opening the PR. The worker checks the selected graph and source files at the reviewed head and actual merge commit. A checked merge becomes a published revision. The deployed release appears after activation.
+
+Use `readPublishedHarnessRelease` with the checked digest and evidence from the merged Git tree when initializing a transfer runtime. It verifies the exported bytes and supplies the digest as the transfer revision. Both endpoints must provide the deployment environment.
+
+The checked-in Ogentic seed drives the homepage, Projects, editors, sign-in, IDE and design-system surfaces. Builds derive the renderer projection from the graph and validate renderers, slots, ontology pins, and file paths. The first rollout requires provisioning the linked project and submitting the seed through the same checked publication workflow.
+
+```sh
+node --experimental-strip-types tools/seed-platform-component-graph.ts \
+  ogentic-homepage 1481789073 harness/projects/ogentic-homepage/graph.json
+npm run check:harness-graph
+npm run generate:platform-components
+npm run check:platform-components
+```
+
+Run the seed command with `OGENTIC_COMPONENT_GRAPH_ADMIN_DATABASE_URL` set to the database administrator connection. The command preserves an existing draft. Set `OGENTIC_COMPONENT_GRAPH_RELEASE_DATABASE_URL` to a direct or session-pool PostgreSQL connection for the deployer. Run the Amplify build and deploy commands from the checked merge. The deploy wrapper holds a per-environment publisher lock, verifies the graph and bundle before uploading, and records activation after the environment serves the release. `npm run amplify:rollback -- production <commit-sha>` uses the retained, previously activated bundle.
+
+Run `npm run amplify:bundle` and `npm run test:web` to exercise the release build and route contracts locally. `npm run test:packaged-auth` starts a disposable Supabase stack and exercises the same compute bundle over loopback HTTPS with Chromium. The authentication smoke needs Docker, Chromium, and OpenSSL.
+
+### HTTP profiles
+
+Ogentic resources use `/v1` with Google AIP REST naming, structured errors, etag-protected draft updates, and project-scoped long-running operations. Use `GET /v1/pages/home` for the homepage resource. The project editor reads `/v1/projects/<project>/ontology` and `/v1/projects/<project>/componentGraph`. Supabase integrations use native PostgREST responses. Effect models the data and error channels. The web clients adapt the operations into TanStack Query with read cancellation.
+
 ## To do
 
-- [ ] Define the schema model and durable storage for authored graphs, reusable data schemas, drafts, and immutable published revisions. Decide how ownership, access, migration, and history work.
-- [ ] Define how a component binds its configuration and ports to immutable schema versions through stable IDs. Decide how the UI creates, previews, validates, and migrates those bindings.
-- [ ] Define the code generation pipeline from a published graph snapshot. Decide which app artifacts are generated, how generators and templates are versioned, and how generated outputs relate to authored source.
+- [ ] Define shared message conventions and adapters for events, WebSockets, and RPCs.
 - [ ] Define the AI harness input from that same snapshot. Include the validated node constraints, allowed data flows, schema versions, and acceptance criteria so a run can be reproduced and checked against the approved inputs.
 - [ ] Connect the published graph contract to the AWS Threads custom harness tool so other projects can be defined and managed through the same workflow.

@@ -3,7 +3,7 @@ name: Ontology
 on:
   pull_request:
   push:
-    branches: [main, 'ogentic/ontology/**']
+    branches: [main, 'ogentic/ontology/**', 'ogentic/components/**']
 
 permissions:
   contents: read
@@ -39,6 +39,14 @@ jobs:
       - run: npm ci --include=dev
       - name: Verify TanStack skills
         run: npm run check:tanstack-skills
+      - name: Verify harness contracts and platform projection
+        run: |
+          npm run generate:harness-contracts
+          git diff --exit-code -- contracts/generated contracts/rust/graph.binpb
+          npm run check:harness-graph
+          npm run test:harness-graph
+          npm run generate:platform-components
+          npm run check:platform-components
       - name: Install the pinned Rust toolchain
         run: rustup show
         working-directory: ontology
@@ -56,11 +64,12 @@ jobs:
             psql "$ONTOLOGY_POSTGRES_URL" -v ON_ERROR_STOP=1 -f "$migration"
           done
           psql "$ONTOLOGY_POSTGRES_URL" -v ON_ERROR_STOP=1 -f supabase/tests/ontology/workflow.sql
+          psql "$ONTOLOGY_POSTGRES_URL" -v ON_ERROR_STOP=1 -f supabase/tests/component-graph/workflow.sql
       - name: Verify ontologies against the Git base
         env:
           ONTOLOGY_GIT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" = push && "$GITHUB_REF" = refs/heads/ogentic/ontology/* ]]; then
+          if [[ "$GITHUB_EVENT_NAME" = push && ( "$GITHUB_REF" = refs/heads/ogentic/ontology/* || "$GITHUB_REF" = refs/heads/ogentic/components/* ) ]]; then
             ONTOLOGY_GIT_BASE=$(git merge-base HEAD origin/main)
           fi
           if [[ "$ONTOLOGY_GIT_BASE" =~ ^[0-9a-f]{40}$ && "$ONTOLOGY_GIT_BASE" != 0000000000000000000000000000000000000000 ]]; then
@@ -75,14 +84,26 @@ jobs:
           node --experimental-strip-types tools/check-ontology-postgres.ts
       - name: Compile and test the Rust workspace
         run: OGENTIC_ONTOLOGY_TEST_DATABASE_URL="$ONTOLOGY_POSTGRES_URL" cargo test --locked --manifest-path ontology/Cargo.toml --workspace -- --include-ignored
+      - name: Verify Prost harness decoding
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y protobuf-compiler
+          cargo test --locked --manifest-path contracts/rust/Cargo.toml
       - name: Check TypeScript and project bindings
         run: |
           npm run build
           npm run test:web
-          npm exec --no -- tsc --noEmit --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --allowImportingTsExtensions tools/check-ontology-projects.ts tools/check-ontology-postgres.ts tools/record-ontology-deployment.ts tools/test-ontology-compatibility.ts
+          npm exec --no -- tsc --noEmit --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --allowImportingTsExtensions tools/check-ontology-projects.ts tools/check-ontology-postgres.ts tools/record-ontology-deployment.ts tools/test-ontology-compatibility.ts tools/platform-components.ts tools/seed-platform-component-graph.ts tools/record-component-graph-activation.ts
           shopt -s globstar
           npm exec --no -- tsc --noEmit --skipLibCheck --target es2022 --module esnext --moduleResolution bundler ontology/projects/*/generated/wire/typescript/**/*_pb.ts
           npm run check:app-specs
           npm run test:app-specs
+      - name: Exercise the packaged app with Supabase Auth
+        timeout-minutes: 10
+        env:
+          OGENTIC_TEST_BROWSER: google-chrome
+        run: |
+          node tools/amplify-start.mjs
+          npm run test:packaged-auth
       - name: Exercise additive and breaking changes in the bound components
         run: node --experimental-strip-types tools/test-ontology-compatibility.ts

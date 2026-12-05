@@ -77,6 +77,69 @@ impl TryFrom<f64> for OntologyInteger {
     }
 }
 
+pub const COMPONENT_CONFIGURATION_COMPATIBILITY_VERSION: &str = "68ba61195e41f779a7e9ef5ed8f2cf899c53aa6b93f877d90416bcb5893f1a48";
+pub type ComponentConfigurationCompatibilityVersion = OntologyCompatibilityVersion<0x68ba61195e41f779, 0xa7e9ef5ed8f2cf89, 0x9c53aa6b93f877d9, 0x0416bcb5893f1a48>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::ComponentConfiguration")]
+pub struct ComponentConfiguration {
+    #[serde(rename = "label")]
+    pub label: String,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(rename = "lang", skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+}
+
+impl ComponentConfiguration {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.label.trim().is_empty() {
+            return Err("ComponentConfiguration.label: expected a nonblank string".into());
+        }
+        if let Some(value) = &self.description {
+            if value.trim().is_empty() {
+                return Err("ComponentConfiguration.description: expected a nonblank string".into());
+            }
+        }
+        if let Some(value) = &self.path {
+            if value.trim().is_empty() {
+                return Err("ComponentConfiguration.path: expected a nonblank string".into());
+            }
+        }
+        if let Some(value) = &self.title {
+            if value.trim().is_empty() {
+                return Err("ComponentConfiguration.title: expected a nonblank string".into());
+            }
+        }
+        if let Some(value) = &self.lang {
+            if value.trim().is_empty() {
+                return Err("ComponentConfiguration.lang: expected a nonblank string".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::ComponentConfiguration> for ComponentConfiguration {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::ComponentConfiguration) -> Result<Self, Self::Error> {
+        let value = Self {
+            label: raw.label,
+            description: raw.description,
+            path: raw.path,
+            title: raw.title,
+            lang: raw.lang,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
 pub const ONTOLOGY_DRAFT_COMPATIBILITY_VERSION: &str = "61398fda66b3d6df49cd05770f14bd68ec5a3d31f384be3dffd6b742a557f9f1";
 pub type OntologyDraftCompatibilityVersion = OntologyCompatibilityVersion<0x61398fda66b3d6df, 0x49cd05770f14bd68, 0xec5a3d31f384be3d, 0xffd6b742a557f9f1>;
 
@@ -222,6 +285,21 @@ impl TryFrom<ontology_raw::VerifiedOntologyRevision> for VerifiedOntologyRevisio
 
 mod ontology_raw {
     use serde::Deserialize;
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct ComponentConfiguration {
+        #[serde(rename = "label")]
+        pub(super) label: String,
+        #[serde(rename = "description", default, deserialize_with = "super::ontology_present")]
+        pub(super) description: Option<String>,
+        #[serde(rename = "path", default, deserialize_with = "super::ontology_present")]
+        pub(super) path: Option<String>,
+        #[serde(rename = "title", default, deserialize_with = "super::ontology_present")]
+        pub(super) title: Option<String>,
+        #[serde(rename = "lang", default, deserialize_with = "super::ontology_present")]
+        pub(super) lang: Option<String>,
+    }
 
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]

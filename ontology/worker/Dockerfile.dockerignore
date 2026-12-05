@@ -1,5 +1,10 @@
 **
 !ontology/
 !ontology/**
+!contracts/
+!contracts/generated/
+!contracts/generated/**
+!contracts/harness/
+!contracts/harness/**
 ontology/target/
 ontology/**/node_modules/

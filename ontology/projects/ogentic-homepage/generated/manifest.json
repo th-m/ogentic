@@ -1,5 +1,5 @@
 {
-  "revision": "4b960120d355d6381e4787c48ae663e393b2f629c4766a50565513307f924530",
+  "revision": "078dc28898e079910ae4cbe4746853cd396b5708370d3f17d124a55d69e6b582",
   "ontologyIri": "https://ogentic.com/ontology/homepage",
   "profile": "ogentic.ontology.v1",
   "imports": {},
@@ -215,6 +215,516 @@
       ],
       "schema": "public",
       "table": "homepage_content",
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/HomepageMetric": {
+      "name": "HomepageMetric",
+      "kind": "value",
+      "compatibilityVersion": "4e4ee914f856a3e1d5580b7bf393b8027c6d55a8ffca8d8810fa52dc57db1651",
+      "shapeVersion": "4e4ee914f856a3e1d5580b7bf393b8027c6d55a8ffca8d8810fa52dc57db1651",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/customerCount",
+          "name": "customer_count",
+          "jsonName": "customer_count",
+          "tag": 1,
+          "kind": {
+            "kind": "int32"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": false,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 64
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/measuredOn",
+          "name": "measured_on",
+          "jsonName": "measured_on",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": false,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 65
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/HomepageTestimonial": {
+      "name": "HomepageTestimonial",
+      "kind": "value",
+      "compatibilityVersion": "c7341df42906d4fd49652dba9d01cad0bb7318e4c0cf41629040bdeec4423725",
+      "shapeVersion": "c7341df42906d4fd49652dba9d01cad0bb7318e4c0cf41629040bdeec4423725",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/quote",
+          "name": "quote",
+          "jsonName": "quote",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 70
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/attribution",
+          "name": "attribution",
+          "jsonName": "attribution",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 71
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedGraphNode": {
+      "name": "PublishedGraphNode",
+      "kind": "value",
+      "compatibilityVersion": "b8922c3cbe5c8af93178e8fe5b87c0c26d6ffb26b62587c8388d8176f1a19109",
+      "shapeVersion": "b8922c3cbe5c8af93178e8fe5b87c0c26d6ffb26b62587c8388d8176f1a19109",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphNodeKey",
+          "name": "node_key",
+          "jsonName": "node_key",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 87
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphNodeKind",
+          "name": "kind",
+          "jsonName": "kind",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 88
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphNodeName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 89
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphNodeSummary",
+          "name": "summary",
+          "jsonName": "summary",
+          "tag": 4,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 90
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedGraphProject": {
+      "name": "PublishedGraphProject",
+      "kind": "value",
+      "compatibilityVersion": "8364ab957caaa2e262013eddd686c22076c73a5614615e2aa820fadb96ab7302",
+      "shapeVersion": "8364ab957caaa2e262013eddd686c22076c73a5614615e2aa820fadb96ab7302",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphSlug",
+          "name": "slug",
+          "jsonName": "slug",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 76
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedGraphRepository": {
+      "name": "PublishedGraphRepository",
+      "kind": "value",
+      "compatibilityVersion": "03bdc57c99b55f178a33f1e818122134e907c3c5e52b12947ce431d1e8c83a6b",
+      "shapeVersion": "03bdc57c99b55f178a33f1e818122134e907c3c5e52b12947ce431d1e8c83a6b",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphRepositoryOwner",
+          "name": "owner",
+          "jsonName": "owner",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 81
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphRepositoryName",
+          "name": "name",
+          "jsonName": "name",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 82
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
+      "reservations": {
+        "names": [],
+        "tags": []
+      }
+    },
+    "https://ogentic.com/ontology/homepage/PublishedGraphSource": {
+      "name": "PublishedGraphSource",
+      "kind": "value",
+      "compatibilityVersion": "b20ff4bd6e18bffe479d53846ddc7b966ffd0a47e0e384fdedadc1d3eb437088",
+      "shapeVersion": "b20ff4bd6e18bffe479d53846ddc7b966ffd0a47e0e384fdedadc1d3eb437088",
+      "description": "",
+      "metadata": {
+        "label": null,
+        "aliases": [],
+        "provenance": []
+      },
+      "fields": [
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphSourceKey",
+          "name": "source_key",
+          "jsonName": "source_key",
+          "tag": 1,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 95
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphSourcePath",
+          "name": "path",
+          "jsonName": "path",
+          "tag": 2,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 96
+          }
+        },
+        {
+          "iri": "https://ogentic.com/ontology/homepage/graphSourceCommit",
+          "name": "commit_sha",
+          "jsonName": "commit_sha",
+          "tag": 3,
+          "kind": {
+            "kind": "string"
+          },
+          "repeated": false,
+          "required": true,
+          "nonblank": true,
+          "primaryKey": false,
+          "column": null,
+          "inverse": null,
+          "transitive": false,
+          "subPropertyOf": null,
+          "description": "",
+          "metadata": {
+            "label": null,
+            "aliases": [],
+            "provenance": []
+          },
+          "source": {
+            "path": "homepage.proto",
+            "line": 97
+          }
+        }
+      ],
+      "implements": [],
+      "pairs": [],
+      "schema": null,
+      "table": null,
       "reservations": {
         "names": [],
         "tags": []

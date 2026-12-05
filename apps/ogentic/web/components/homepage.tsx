@@ -1,11 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import type { VerifiedEntity } from "@contracts/domains/projects/api-components";
+import { resolveAppSpec, type VerifiedEntity } from "@contracts/domains/projects/api-components";
 import type { HomepageGraph } from "@contracts/domains/projects/graph";
+import { ApiConnections } from "@features/projects/inspect-graph/api-connections";
+import { HomepageGraphPreview } from "@features/projects/inspect-graph/homepage-graph";
+import { SupabaseResources } from "@features/projects/inspect-graph/supabase-resources";
+import { appSpec } from "@/app-spec";
 import { Container } from "@/components/container";
 import { Features } from "@/components/features";
+import { Footer } from "@/components/footer";
 import { Heading } from "@/components/heading";
 import { Hero } from "@/components/hero";
+import { Navbar } from "@/components/navbar";
 import type { readHomepage, Testimonial } from "@/lib/homepage";
+import { renderPublishedRoute } from "@/src/platform/render-published-route";
 import type {
   HomepageContent,
   HomepageContentCompatibilityVersion,
@@ -13,6 +20,7 @@ import type {
 
 type MarketingHomepageContent = VerifiedEntity<HomepageContent, HomepageContentCompatibilityVersion,
   "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5">;
+const homepageSpec = resolveAppSpec(appSpec);
 
 function Quotes({ testimonials }: { testimonials: Testimonial[] }) {
   return (
@@ -27,20 +35,31 @@ function Quotes({ testimonials }: { testimonials: Testimonial[] }) {
   );
 }
 
-export function Homepage({ homepage, graph }: {
+export function Homepage({ homepage, graph, demoAvailable }: {
   homepage: Awaited<ReturnType<typeof readHomepage>> | null;
   graph: HomepageGraph | null;
+  demoAvailable: boolean;
 }) {
   const published: MarketingHomepageContent | null = homepage?.content ?? null;
   const metric = homepage?.metric;
   const testimonials = homepage?.testimonials ?? [];
   const demo = homepage?.demo;
 
-  return (
-    <>
-      <Hero content={published} unavailable={!homepage} graph={graph} />
-      <Features audience={published?.audienceSummary} />
-      {(metric || testimonials.length > 0) && (
+  return renderPublishedRoute("/", {
+    "homepage-page": ({ slot }) => <>{slot("header")}<main>{slot("content")}</main>{slot("footer")}</>,
+    navbar: () => <Navbar />,
+    "homepage-hero": ({ slot }) => <Hero content={published} unavailable={!homepage} graph={slot("graph")} />,
+    "homepage-graph": ({ slot }) => <HomepageGraphPreview graph={graph} renderConnections={(headingAs) => {
+      const panels = <>{slot("api", { headingAs })}{slot("resources", { headingAs })}</>;
+      if (headingAs === "h3") return panels;
+      return homepageSpec.apis.length > 0 || homepageSpec.supabaseResources.length > 0
+        ? <div className="mt-4 space-y-4">{panels}</div>
+        : null;
+    }} />,
+    "api-connections": ({ context }) => <ApiConnections apis={homepageSpec.apis} headingAs={context.headingAs} />,
+    "supabase-resources": ({ context }) => <SupabaseResources resources={homepageSpec.supabaseResources} headingAs={context.headingAs} />,
+    "homepage-features": () => <Features audience={published?.audienceSummary} />,
+    "homepage-stories": () => (metric || testimonials.length > 0) && (
         <section id="customers" aria-label="Customer stories" className="border-t py-12 md:py-16">
           <Container>
             <Heading className="lg:text-5xl">{testimonials.length ? "What teams are saying" : "Teams using Ogentic"}</Heading>
@@ -54,8 +73,8 @@ export function Homepage({ homepage, graph }: {
             {testimonials.length > 0 && <Quotes testimonials={testimonials} />}
           </Container>
         </section>
-      )}
-      {demo && (
+    ),
+    "homepage-demo": () => demo && (
         <section id="local-preview" aria-label="Local demo" className="scroll-mt-6 border-t bg-secondary/55 py-12 md:py-16">
           <Container>
             <p className="mb-3 font-mono text-xs tracking-widest text-primary uppercase">Local demo</p>
@@ -65,7 +84,7 @@ export function Homepage({ homepage, graph }: {
             <Link className="mt-6 inline-block text-sm text-primary hover:underline" to="/">Return to the live preview</Link>
           </Container>
         </section>
-      )}
-    </>
-  );
+    ),
+    footer: () => <Footer demoAvailable={demoAvailable} />,
+  });
 }

@@ -4,6 +4,8 @@ import { getRequest } from "@tanstack/react-start/server";
 import { Container } from "@/components/container";
 import { LocalIde, localIdeAppOrigin } from "@/components/local-ide";
 import { Brand } from "@/components/navbar";
+import { publishedRouteProps } from "../platform/published-platform";
+import { renderPublishedRoute } from "../platform/render-published-route";
 
 const localIdeAccess = createServerFn({ method: "GET" }).handler(() => {
   const enabled = process.env.NODE_ENV === "development";
@@ -12,12 +14,13 @@ const localIdeAccess = createServerFn({ method: "GET" }).handler(() => {
 });
 
 export const Route = createFileRoute("/ide")({
-  head: () => ({
-    meta: [
-      { title: "CloudFormation IDE | Ogentic" },
-      { name: "description", content: "Edit and validate AWS CloudFormation templates in Ogentic's local browser workbench." },
-    ],
-  }),
+  head: () => {
+    const metadata = publishedRouteProps("/ide", "ide-page");
+    return { meta: [
+      ...(typeof metadata?.title === "string" ? [{ title: metadata.title }] : []),
+      ...(typeof metadata?.description === "string" ? [{ name: "description", content: metadata.description }] : []),
+    ] };
+  },
   loader: async ({ location }) => {
     const { enabled, redirectToLocalApp } = await localIdeAccess();
     if (redirectToLocalApp) {
@@ -34,25 +37,24 @@ export const Route = createFileRoute("/ide")({
 
 function IdePage() {
   const { enabled } = Route.useLoaderData();
-  return (
-    <>
+  return renderPublishedRoute("/ide", {
+    "ide-page": ({ slot }) => <>{slot("header")}<main><Container className="py-10 md:py-14">{slot("content")}</Container></main></>,
+    "ide-header": () => (
       <header className="border-b">
         <Container className="flex min-h-16 flex-wrap items-center justify-between gap-4 py-3">
           <Brand />
           <Link to="/design-system" reloadDocument className="text-sm font-medium text-muted-foreground hover:text-foreground">Design System</Link>
         </Container>
       </header>
-      <main>
-        <Container className="py-10 md:py-14">
-          <div className="mb-7 max-w-2xl">
-            <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">CloudFormation IDE</h1>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Edit AWS templates with suggestions and diagnostics, then validate them from the integrated terminal.
-            </p>
-          </div>
-          <LocalIde enabled={enabled} />
-        </Container>
-      </main>
-    </>
-  );
+    ),
+    "ide-intro": () => (
+      <div className="mb-7 max-w-2xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">CloudFormation IDE</h1>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          Edit AWS templates with suggestions and diagnostics, then validate them from the integrated terminal.
+        </p>
+      </div>
+    ),
+    "ide-workbench": ({ allowsAction }) => <LocalIde enabled={enabled && allowsAction("launch", "local-ide-gateway")} />,
+  });
 }

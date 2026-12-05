@@ -13,12 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as IdeRouteImport } from './routes/ide'
 import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as ApiHomepageRouteImport } from './routes/api.homepage'
 import { Route as AuthConfirmRouteImport } from './routes/auth.confirm'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSignInRouteImport } from './routes/projects.sign-in'
+import { Route as V1ProjectsRouteImport } from './routes/v1.projects'
+import { Route as ProjectsProjectSlugComponentsRouteImport } from './routes/projects.$projectSlug.components'
 import { Route as ProjectsProjectSlugOntologyRouteImport } from './routes/projects.$projectSlug.ontology'
-import { Route as ApiProjectsProjectSlugOntologyRouteImport } from './routes/api.projects.$projectSlug.ontology'
+import { Route as V1PagesPageRouteImport } from './routes/v1.pages.$page'
+import { Route as V1ProjectsProjectSlugSplatRouteImport } from './routes/v1.projects.$projectSlug.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,11 +42,6 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiHomepageRoute = ApiHomepageRouteImport.update({
-  id: '/api/homepage',
-  path: '/api/homepage',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthConfirmRoute = AuthConfirmRouteImport.update({
   id: '/auth/confirm',
   path: '/auth/confirm',
@@ -60,17 +57,33 @@ const ProjectsSignInRoute = ProjectsSignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const V1ProjectsRoute = V1ProjectsRouteImport.update({
+  id: '/v1/projects',
+  path: '/v1/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsProjectSlugComponentsRoute =
+  ProjectsProjectSlugComponentsRouteImport.update({
+    id: '/$projectSlug/components',
+    path: '/$projectSlug/components',
+    getParentRoute: () => ProjectsRoute,
+  } as any)
 const ProjectsProjectSlugOntologyRoute =
   ProjectsProjectSlugOntologyRouteImport.update({
     id: '/$projectSlug/ontology',
     path: '/$projectSlug/ontology',
     getParentRoute: () => ProjectsRoute,
   } as any)
-const ApiProjectsProjectSlugOntologyRoute =
-  ApiProjectsProjectSlugOntologyRouteImport.update({
-    id: '/api/projects/$projectSlug/ontology',
-    path: '/api/projects/$projectSlug/ontology',
-    getParentRoute: () => rootRouteImport,
+const V1PagesPageRoute = V1PagesPageRouteImport.update({
+  id: '/v1/pages/$page',
+  path: '/v1/pages/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V1ProjectsProjectSlugSplatRoute =
+  V1ProjectsProjectSlugSplatRouteImport.update({
+    id: '/$projectSlug/$',
+    path: '/$projectSlug/$',
+    getParentRoute: () => V1ProjectsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -78,23 +91,27 @@ export interface FileRoutesByFullPath {
   '/design-system': typeof DesignSystemRoute
   '/ide': typeof IdeRoute
   '/projects': typeof ProjectsRouteWithChildren
-  '/api/homepage': typeof ApiHomepageRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/projects/sign-in': typeof ProjectsSignInRoute
+  '/v1/projects': typeof V1ProjectsRouteWithChildren
   '/projects/': typeof ProjectsIndexRoute
+  '/projects/$projectSlug/components': typeof ProjectsProjectSlugComponentsRoute
   '/projects/$projectSlug/ontology': typeof ProjectsProjectSlugOntologyRoute
-  '/api/projects/$projectSlug/ontology': typeof ApiProjectsProjectSlugOntologyRoute
+  '/v1/pages/$page': typeof V1PagesPageRoute
+  '/v1/projects/$projectSlug/$': typeof V1ProjectsProjectSlugSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/design-system': typeof DesignSystemRoute
   '/ide': typeof IdeRoute
-  '/api/homepage': typeof ApiHomepageRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/projects/sign-in': typeof ProjectsSignInRoute
+  '/v1/projects': typeof V1ProjectsRouteWithChildren
   '/projects': typeof ProjectsIndexRoute
+  '/projects/$projectSlug/components': typeof ProjectsProjectSlugComponentsRoute
   '/projects/$projectSlug/ontology': typeof ProjectsProjectSlugOntologyRoute
-  '/api/projects/$projectSlug/ontology': typeof ApiProjectsProjectSlugOntologyRoute
+  '/v1/pages/$page': typeof V1PagesPageRoute
+  '/v1/projects/$projectSlug/$': typeof V1ProjectsProjectSlugSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -102,12 +119,14 @@ export interface FileRoutesById {
   '/design-system': typeof DesignSystemRoute
   '/ide': typeof IdeRoute
   '/projects': typeof ProjectsRouteWithChildren
-  '/api/homepage': typeof ApiHomepageRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/projects/sign-in': typeof ProjectsSignInRoute
+  '/v1/projects': typeof V1ProjectsRouteWithChildren
   '/projects/': typeof ProjectsIndexRoute
+  '/projects/$projectSlug/components': typeof ProjectsProjectSlugComponentsRoute
   '/projects/$projectSlug/ontology': typeof ProjectsProjectSlugOntologyRoute
-  '/api/projects/$projectSlug/ontology': typeof ApiProjectsProjectSlugOntologyRoute
+  '/v1/pages/$page': typeof V1PagesPageRoute
+  '/v1/projects/$projectSlug/$': typeof V1ProjectsProjectSlugSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,35 +135,41 @@ export interface FileRouteTypes {
     | '/design-system'
     | '/ide'
     | '/projects'
-    | '/api/homepage'
     | '/auth/confirm'
     | '/projects/sign-in'
+    | '/v1/projects'
     | '/projects/'
+    | '/projects/$projectSlug/components'
     | '/projects/$projectSlug/ontology'
-    | '/api/projects/$projectSlug/ontology'
+    | '/v1/pages/$page'
+    | '/v1/projects/$projectSlug/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/design-system'
     | '/ide'
-    | '/api/homepage'
     | '/auth/confirm'
     | '/projects/sign-in'
+    | '/v1/projects'
     | '/projects'
+    | '/projects/$projectSlug/components'
     | '/projects/$projectSlug/ontology'
-    | '/api/projects/$projectSlug/ontology'
+    | '/v1/pages/$page'
+    | '/v1/projects/$projectSlug/$'
   id:
     | '__root__'
     | '/'
     | '/design-system'
     | '/ide'
     | '/projects'
-    | '/api/homepage'
     | '/auth/confirm'
     | '/projects/sign-in'
+    | '/v1/projects'
     | '/projects/'
+    | '/projects/$projectSlug/components'
     | '/projects/$projectSlug/ontology'
-    | '/api/projects/$projectSlug/ontology'
+    | '/v1/pages/$page'
+    | '/v1/projects/$projectSlug/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -152,9 +177,9 @@ export interface RootRouteChildren {
   DesignSystemRoute: typeof DesignSystemRoute
   IdeRoute: typeof IdeRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
-  ApiHomepageRoute: typeof ApiHomepageRoute
   AuthConfirmRoute: typeof AuthConfirmRoute
-  ApiProjectsProjectSlugOntologyRoute: typeof ApiProjectsProjectSlugOntologyRoute
+  V1ProjectsRoute: typeof V1ProjectsRouteWithChildren
+  V1PagesPageRoute: typeof V1PagesPageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -187,13 +212,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/homepage': {
-      id: '/api/homepage'
-      path: '/api/homepage'
-      fullPath: '/api/homepage'
-      preLoaderRoute: typeof ApiHomepageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth/confirm': {
       id: '/auth/confirm'
       path: '/auth/confirm'
@@ -215,6 +233,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSignInRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/v1/projects': {
+      id: '/v1/projects'
+      path: '/v1/projects'
+      fullPath: '/v1/projects'
+      preLoaderRoute: typeof V1ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectSlug/components': {
+      id: '/projects/$projectSlug/components'
+      path: '/$projectSlug/components'
+      fullPath: '/projects/$projectSlug/components'
+      preLoaderRoute: typeof ProjectsProjectSlugComponentsRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
     '/projects/$projectSlug/ontology': {
       id: '/projects/$projectSlug/ontology'
       path: '/$projectSlug/ontology'
@@ -222,12 +254,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectSlugOntologyRouteImport
       parentRoute: typeof ProjectsRoute
     }
-    '/api/projects/$projectSlug/ontology': {
-      id: '/api/projects/$projectSlug/ontology'
-      path: '/api/projects/$projectSlug/ontology'
-      fullPath: '/api/projects/$projectSlug/ontology'
-      preLoaderRoute: typeof ApiProjectsProjectSlugOntologyRouteImport
+    '/v1/pages/$page': {
+      id: '/v1/pages/$page'
+      path: '/v1/pages/$page'
+      fullPath: '/v1/pages/$page'
+      preLoaderRoute: typeof V1PagesPageRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/v1/projects/$projectSlug/$': {
+      id: '/v1/projects/$projectSlug/$'
+      path: '/$projectSlug/$'
+      fullPath: '/v1/projects/$projectSlug/$'
+      preLoaderRoute: typeof V1ProjectsProjectSlugSplatRouteImport
+      parentRoute: typeof V1ProjectsRoute
     }
   }
 }
@@ -235,12 +274,14 @@ declare module '@tanstack/react-router' {
 interface ProjectsRouteChildren {
   ProjectsSignInRoute: typeof ProjectsSignInRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
+  ProjectsProjectSlugComponentsRoute: typeof ProjectsProjectSlugComponentsRoute
   ProjectsProjectSlugOntologyRoute: typeof ProjectsProjectSlugOntologyRoute
 }
 
 const ProjectsRouteChildren: ProjectsRouteChildren = {
   ProjectsSignInRoute: ProjectsSignInRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
+  ProjectsProjectSlugComponentsRoute: ProjectsProjectSlugComponentsRoute,
   ProjectsProjectSlugOntologyRoute: ProjectsProjectSlugOntologyRoute,
 }
 
@@ -248,14 +289,26 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
   ProjectsRouteChildren,
 )
 
+interface V1ProjectsRouteChildren {
+  V1ProjectsProjectSlugSplatRoute: typeof V1ProjectsProjectSlugSplatRoute
+}
+
+const V1ProjectsRouteChildren: V1ProjectsRouteChildren = {
+  V1ProjectsProjectSlugSplatRoute: V1ProjectsProjectSlugSplatRoute,
+}
+
+const V1ProjectsRouteWithChildren = V1ProjectsRoute._addFileChildren(
+  V1ProjectsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DesignSystemRoute: DesignSystemRoute,
   IdeRoute: IdeRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
-  ApiHomepageRoute: ApiHomepageRoute,
   AuthConfirmRoute: AuthConfirmRoute,
-  ApiProjectsProjectSlugOntologyRoute: ApiProjectsProjectSlugOntologyRoute,
+  V1ProjectsRoute: V1ProjectsRouteWithChildren,
+  V1PagesPageRoute: V1PagesPageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

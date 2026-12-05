@@ -6,6 +6,7 @@ use serde::Serialize;
 use crate::{Failure, github::ScopedGithub};
 
 const ARTIFACT_PATHS: &[&str] = &[
+    "generated/json-schemas.json",
     "generated/manifest.json",
     "generated/ontology.ttl",
     "generated/postgres.sql",

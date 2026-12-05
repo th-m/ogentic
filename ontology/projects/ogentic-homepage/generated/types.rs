@@ -55,6 +55,21 @@ fn ontology_timestamp(value: &str) -> bool {
     }
 }
 
+#[derive(Deserialize)]
+#[serde(try_from = "f64")]
+struct OntologyInteger(i32);
+
+impl TryFrom<f64> for OntologyInteger {
+    type Error = &'static str;
+
+    fn try_from(number: f64) -> Result<Self, Self::Error> {
+        if number.fract() == 0.0 && number >= f64::from(i32::MIN) && number <= f64::from(i32::MAX) {
+            return Ok(Self(number as i32));
+        }
+        Err("expected a signed 32-bit integer")
+    }
+}
+
 pub const HOMEPAGE_CONTENT_COMPATIBILITY_VERSION: &str = "b6a8330d8473cb31f3686e4e36c983ef09e4ba3d97b623a4a64ac3b353c888a5";
 pub type HomepageContentCompatibilityVersion = OntologyCompatibilityVersion<0xb6a8330d8473cb31, 0xf3686e4e36c983ef, 0x09e4ba3d97b623a4, 0xa64ac3b353c888a5>;
 
@@ -142,6 +157,239 @@ impl TryFrom<ontology_raw::HomepageContent> for HomepageContent {
     }
 }
 
+pub const HOMEPAGE_METRIC_COMPATIBILITY_VERSION: &str = "4e4ee914f856a3e1d5580b7bf393b8027c6d55a8ffca8d8810fa52dc57db1651";
+pub type HomepageMetricCompatibilityVersion = OntologyCompatibilityVersion<0x4e4ee914f856a3e1, 0xd5580b7bf393b802, 0x7c6d55a8ffca8d88, 0x10fa52dc57db1651>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::HomepageMetric")]
+pub struct HomepageMetric {
+    #[serde(rename = "customer_count")]
+    pub customer_count: i32,
+    #[serde(rename = "measured_on", skip_serializing_if = "Option::is_none")]
+    pub measured_on: Option<String>,
+}
+
+impl HomepageMetric {
+    pub fn validate(&self) -> Result<(), String> {
+        if let Some(value) = &self.measured_on {
+            if value.trim().is_empty() {
+                return Err("HomepageMetric.measured_on: expected a nonblank string".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::HomepageMetric> for HomepageMetric {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::HomepageMetric) -> Result<Self, Self::Error> {
+        let value = Self {
+            customer_count: raw.customer_count.0,
+            measured_on: raw.measured_on,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const HOMEPAGE_TESTIMONIAL_COMPATIBILITY_VERSION: &str = "c7341df42906d4fd49652dba9d01cad0bb7318e4c0cf41629040bdeec4423725";
+pub type HomepageTestimonialCompatibilityVersion = OntologyCompatibilityVersion<0xc7341df42906d4fd, 0x49652dba9d01cad0, 0xbb7318e4c0cf4162, 0x9040bdeec4423725>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::HomepageTestimonial")]
+pub struct HomepageTestimonial {
+    #[serde(rename = "quote")]
+    pub quote: String,
+    #[serde(rename = "attribution")]
+    pub attribution: String,
+}
+
+impl HomepageTestimonial {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.quote.trim().is_empty() {
+            return Err("HomepageTestimonial.quote: expected a nonblank string".into());
+        }
+        if self.attribution.trim().is_empty() {
+            return Err("HomepageTestimonial.attribution: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::HomepageTestimonial> for HomepageTestimonial {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::HomepageTestimonial) -> Result<Self, Self::Error> {
+        let value = Self {
+            quote: raw.quote,
+            attribution: raw.attribution,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const PUBLISHED_GRAPH_NODE_COMPATIBILITY_VERSION: &str = "b8922c3cbe5c8af93178e8fe5b87c0c26d6ffb26b62587c8388d8176f1a19109";
+pub type PublishedGraphNodeCompatibilityVersion = OntologyCompatibilityVersion<0xb8922c3cbe5c8af9, 0x3178e8fe5b87c0c2, 0x6d6ffb26b62587c8, 0x388d8176f1a19109>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::PublishedGraphNode")]
+pub struct PublishedGraphNode {
+    #[serde(rename = "node_key")]
+    pub node_key: String,
+    #[serde(rename = "kind")]
+    pub kind: String,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "summary")]
+    pub summary: String,
+}
+
+impl PublishedGraphNode {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.node_key.trim().is_empty() {
+            return Err("PublishedGraphNode.node_key: expected a nonblank string".into());
+        }
+        if self.kind.trim().is_empty() {
+            return Err("PublishedGraphNode.kind: expected a nonblank string".into());
+        }
+        if self.name.trim().is_empty() {
+            return Err("PublishedGraphNode.name: expected a nonblank string".into());
+        }
+        if self.summary.trim().is_empty() {
+            return Err("PublishedGraphNode.summary: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::PublishedGraphNode> for PublishedGraphNode {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::PublishedGraphNode) -> Result<Self, Self::Error> {
+        let value = Self {
+            node_key: raw.node_key,
+            kind: raw.kind,
+            name: raw.name,
+            summary: raw.summary,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const PUBLISHED_GRAPH_PROJECT_COMPATIBILITY_VERSION: &str = "8364ab957caaa2e262013eddd686c22076c73a5614615e2aa820fadb96ab7302";
+pub type PublishedGraphProjectCompatibilityVersion = OntologyCompatibilityVersion<0x8364ab957caaa2e2, 0x62013eddd686c220, 0x76c73a5614615e2a, 0xa820fadb96ab7302>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::PublishedGraphProject")]
+pub struct PublishedGraphProject {
+    #[serde(rename = "slug")]
+    pub slug: String,
+}
+
+impl PublishedGraphProject {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.slug.trim().is_empty() {
+            return Err("PublishedGraphProject.slug: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::PublishedGraphProject> for PublishedGraphProject {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::PublishedGraphProject) -> Result<Self, Self::Error> {
+        let value = Self {
+            slug: raw.slug,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const PUBLISHED_GRAPH_REPOSITORY_COMPATIBILITY_VERSION: &str = "03bdc57c99b55f178a33f1e818122134e907c3c5e52b12947ce431d1e8c83a6b";
+pub type PublishedGraphRepositoryCompatibilityVersion = OntologyCompatibilityVersion<0x03bdc57c99b55f17, 0x8a33f1e818122134, 0xe907c3c5e52b1294, 0x7ce431d1e8c83a6b>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::PublishedGraphRepository")]
+pub struct PublishedGraphRepository {
+    #[serde(rename = "owner")]
+    pub owner: String,
+    #[serde(rename = "name")]
+    pub name: String,
+}
+
+impl PublishedGraphRepository {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.owner.trim().is_empty() {
+            return Err("PublishedGraphRepository.owner: expected a nonblank string".into());
+        }
+        if self.name.trim().is_empty() {
+            return Err("PublishedGraphRepository.name: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::PublishedGraphRepository> for PublishedGraphRepository {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::PublishedGraphRepository) -> Result<Self, Self::Error> {
+        let value = Self {
+            owner: raw.owner,
+            name: raw.name,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub const PUBLISHED_GRAPH_SOURCE_COMPATIBILITY_VERSION: &str = "b20ff4bd6e18bffe479d53846ddc7b966ffd0a47e0e384fdedadc1d3eb437088";
+pub type PublishedGraphSourceCompatibilityVersion = OntologyCompatibilityVersion<0xb20ff4bd6e18bffe, 0x479d53846ddc7b96, 0x6ffd0a47e0e384fd, 0xedadc1d3eb437088>;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "ontology_raw::PublishedGraphSource")]
+pub struct PublishedGraphSource {
+    #[serde(rename = "source_key")]
+    pub source_key: String,
+    #[serde(rename = "path")]
+    pub path: String,
+    #[serde(rename = "commit_sha")]
+    pub commit_sha: String,
+}
+
+impl PublishedGraphSource {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.source_key.trim().is_empty() {
+            return Err("PublishedGraphSource.source_key: expected a nonblank string".into());
+        }
+        if self.path.trim().is_empty() {
+            return Err("PublishedGraphSource.path: expected a nonblank string".into());
+        }
+        if self.commit_sha.trim().is_empty() {
+            return Err("PublishedGraphSource.commit_sha: expected a nonblank string".into());
+        }
+        Ok(())
+    }
+}
+
+impl TryFrom<ontology_raw::PublishedGraphSource> for PublishedGraphSource {
+    type Error = String;
+
+    fn try_from(raw: ontology_raw::PublishedGraphSource) -> Result<Self, Self::Error> {
+        let value = Self {
+            source_key: raw.source_key,
+            path: raw.path,
+            commit_sha: raw.commit_sha,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
 mod ontology_raw {
     use serde::Deserialize;
 
@@ -162,5 +410,63 @@ mod ontology_raw {
         pub(super) cta_url: Option<String>,
         #[serde(rename = "publishedAt", default, deserialize_with = "super::ontology_present")]
         pub(super) published_at: Option<String>,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct HomepageMetric {
+        #[serde(rename = "customer_count")]
+        pub(super) customer_count: super::OntologyInteger,
+        #[serde(rename = "measured_on", default, deserialize_with = "super::ontology_present")]
+        pub(super) measured_on: Option<String>,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct HomepageTestimonial {
+        #[serde(rename = "quote")]
+        pub(super) quote: String,
+        #[serde(rename = "attribution")]
+        pub(super) attribution: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct PublishedGraphNode {
+        #[serde(rename = "node_key")]
+        pub(super) node_key: String,
+        #[serde(rename = "kind")]
+        pub(super) kind: String,
+        #[serde(rename = "name")]
+        pub(super) name: String,
+        #[serde(rename = "summary")]
+        pub(super) summary: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct PublishedGraphProject {
+        #[serde(rename = "slug")]
+        pub(super) slug: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct PublishedGraphRepository {
+        #[serde(rename = "owner")]
+        pub(super) owner: String,
+        #[serde(rename = "name")]
+        pub(super) name: String,
+    }
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    pub struct PublishedGraphSource {
+        #[serde(rename = "source_key")]
+        pub(super) source_key: String,
+        #[serde(rename = "path")]
+        pub(super) path: String,
+        #[serde(rename = "commit_sha")]
+        pub(super) commit_sha: String,
     }
 }
