@@ -1,0 +1,73 @@
+# Ogentic AI Harness Roadmap
+
+Make Ogentic a cloud AI harness built on Strands. Give every run the project’s versioned goals, constraints and connected infrastructure context so teams can develop, ship and improve their applications through Ogentic.
+
+## In scope
+
+- **Cloud harness.** Use Strands to run Ogentic agents in the cloud. Give each run versioned project intent and infrastructure context across applications, environments and components, with source references that show where the context came from. Carry forward the work planned for AWS Threads integration. [Strands Agents](https://strandsagents.com/)
+
+- **User Analytics.** Add a top-level section for usage and goals. Start with Ogentic’s own usage. Connect PostHog, Google Analytics and additional providers through a shared event and goal model.
+
+- **Design and analysis skills.** Refine the skills for UI design, infrastructure design, ontology design and analytics interpretation.
+
+- **Development and CI/CD.** Compare changes against the component reference in Ogentic Supabase and test compatibility against the published contract. Give each component its own Semantic Versioning (SemVer) release history. Bump major for breaking changes, minor for additive changes and patch for performance changes, secret changes and redeploys.
+
+- **Agentic pages.** Give each top-level section a dedicated agent. Let people and agents use the same validated actions with the current page context. Use Builder’s starter as a reference for page actions and SoundSculpt’s component registry as a reference for how components are registered and resolved. [Builder agent-native starter](https://github.com/BuilderIO/builder-agent-native-starter)
+
+- **Terminal access.** Let users reach their Ogentic agent from their preferred terminal. Evaluate Rex and Tailscale as bridging options.
+
+- **Tenant connections.** Let teams connect their own AWS accounts, GitHub repositories and Supabase projects. Keep component references in Ogentic’s Supabase project. Write generated and edited files to the tenant’s selected repository.
+
+- **Factory repair loops.** Route deployment logs and component traces to the agent so it can make a fix and rerun the relevant checks. Use Playwright failure evidence to drive the same cycle for frontend work. [Playwright Trace Viewer](https://playwright.dev/docs/trace-viewer)
+
+## First milestone
+
+**One component from intent to preview.** Use one Ogentic-owned component in a preview environment. A user starts in Projects, and the hosted Strands agent reads the recorded intent, the environment and the published component reference before proposing a pull request. The user can trace the contract check and preview outcome to the commit that ran.
+
+**Run context.** Pin the intent and project graph revision, component reference, target environment, resolved infrastructure references and Git base when a run starts. Show where those inputs came from and flag a mismatch between declared and observed infrastructure. Use the same versioned Protobuf graph contracts for Ogentic and tenant projects. Validate decoded data, relationships and port schemas before passing context to the agent, and use Effect for typed workflow failures. [Harness graph contract](https://github.com/th-m/ogentic/blob/7c33ba2551227bf8b83900524f979d05e7795eee/docs/harness-graph.md)
+
+**Cloud hosting candidate.** Evaluate the TypeScript Strands Harness SDK on Amazon Bedrock AgentCore Runtime. Prove that the Projects page can stream a run and reconnect to it, and that evidence survives a runtime session ending. Keep the planned AWS Threads integration tied to the same run and graph contracts. [Strands TypeScript deployment guide](https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/typescript/index)
+
+**Candidate component.** Use the homepage hero’s “Explore the graph” action. A seeded preview would show that a visitor can open the graph and inspect the Supabase data reader. A broken link to the graph gives Playwright a focused failure the agent can diagnose and fix. [Homepage hero](https://github.com/th-m/ogentic/blob/7c33ba2551227bf8b83900524f979d05e7795eee/apps/ogentic/web/components/hero.tsx#L25-L53) · [Homepage graph and provider references](https://github.com/th-m/ogentic/blob/7c33ba2551227bf8b83900524f979d05e7795eee/apps/ogentic/web/harness-graph.json#L14-L67)
+
+**Existing workflow and remaining work.** Ogentic already verifies ontology changes against a Git base and checks consumers. The Amplify preview command runs separately. The existing release reporter checks a merged commit, so a pull request preview needs its own build and test receipt tied to the artifact and commit. The pilot also needs a preview trigger, seeded data and a deploy identity scoped to preview. [Ontology workflow](https://github.com/th-m/ogentic/blob/7c33ba2551227bf8b83900524f979d05e7795eee/docs/ontology-workflow.md#L3-L9) · [Amplify preview command](https://github.com/th-m/ogentic/blob/7c33ba2551227bf8b83900524f979d05e7795eee/tools/amplify.mjs#L29-L108) · [Release reporter](https://github.com/th-m/ogentic/blob/7c33ba2551227bf8b83900524f979d05e7795eee/tools/record-ontology-deployment.ts#L5-L30)
+
+**One automatic preview rerun.** After the agent commits a fix to the same pull request branch, it starts one fresh preview and reruns the failing check. If that attempt fails, the run stops and shows the latest failure, the patch and the evidence for review.
+
+**Pilot acceptance.** A user can see the pinned run inputs, pull request, compatibility result and preview for the tested commit in Projects. A seeded Playwright failure produces a trace, a patch and exactly one automatic fresh preview that runs the same check. A second failure or a failure that needs provider or credential changes shows the evidence for handoff. Verify that the pilot identity can deploy only to preview.
+
+## Proposed milestones after the pilot
+
+2. **Versioned component releases.** Compare the candidate to its registered reference in Ogentic Supabase. Check Protobuf, graph ports and existing consumers. CI reports the reason for the version bump, validates the current Git base, and records the released version, artifact and environment. Show that an additive change passes existing consumers and a breaking change waits for reconciliation.
+
+3. **Deployment repair.** Extend the preview loop from Playwright to deployment failures. Send scoped logs and component traces for the failed run to the agent and test the proposed fix in the same pull request. Show that the run links the failed deployment, the patch and the fresh preview. A production failure can start the same repair flow, and the repaired release follows the normal production policy. [Strands Factory](https://strandsagents.com/blog/introducing-strands-factory/)
+
+4. **Tenant connections.** Connect a tenant’s AWS account, GitHub repository and Supabase project. Keep component references in Ogentic Supabase and put file writes on a branch in the tenant’s selected repository. Before enabling writes, verify which provider resources, component, repository and branch are in scope. Use two tenants to verify that resource discovery, reads, writes and revocation apply to the intended project.
+
+5. **Page agents and terminal access.** Extend the Projects pilot to Design System, IDE, App Platform, User Analytics and future top-level pages. Give each section a dedicated agent. The page and agent use the same validated actions with the current page and selection. Show that the primary action on each page has the same permissions and outcome from either entry point. Give any terminal an authenticated way to reconnect to the same cloud run. Evaluate Rex for terminal integration and Tailscale for private connectivity. Terminal work can proceed alongside tenant onboarding when the run interface is stable. [Builder starter](https://github.com/BuilderIO/builder-agent-native-starter) · [SoundSculpt Repository Atlas](https://github.com/sound-sculpt/mono-repo/blob/616d5d2174b0baceecad60afd2cc0208d6ff4e91/tools/library-dependency-atlas/README.md#L15-L37) · [SoundSculpt registry generator](https://github.com/sound-sculpt/mono-repo/blob/616d5d2174b0baceecad60afd2cc0208d6ff4e91/tools/shadcn/README.md#L19-L39)
+
+6. **User Analytics.** Start capturing Ogentic usage in the pilot. Once the funnel is measurable, ship a top-level page with goals, reports and a read-only analytics agent. The first goal is the share of runs that reach a verified preview from recorded intent. One successful repaired run counts as one verified run and one repair attempt. Use PostHog for the product funnel and GA4 for acquisition, with the source shown beside each metric. Keep the event and goal catalog independent of provider mappings so more providers can be added. Tenant application analytics follows project access and provider connections. [PostHog API](https://posthog.com/docs/api) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1/basics)
+
+Refine the UI, infrastructure, ontology and analytics skills as their workflows land. Give each skill examples and checks drawn from actual work, such as a keyboard interaction, a deployment plan, a contract change or a goal report.
+
+## Production approval and versioning
+
+**Production approval.** Eligible compatible releases may promote automatically. Breaking changes, infrastructure changes and secret rotations require human approval. Every promotion uses current checks for the exact commit and artifact being deployed. Evidence from an earlier pull request preview can carry forward only when it covers that candidate. The production release record includes the commit, component version, environment and deployment result.
+
+**Release identity.** The proposed rule gives an explicitly requested redeploy a new patch version, even when it uses the same artifact. A repeated request or infrastructure retry of the same release reuses its identity and version. A preview rerun stays with the original run. Only a successful deployment advances the environment’s deployed version.
+
+| Example from component version `1.4.2` | Version | Production approval |
+| --- | --- | --- |
+| Compatible performance improvement | `1.4.3` | Can promote automatically when eligible |
+| Compatible new field | `1.5.0` | Can promote automatically when eligible |
+| Published contract breaks | `2.0.0` | Required |
+| Secret rotation with the same contract | `1.4.3` | Required |
+| Infrastructure change | Use the contract impact to set the bump | Required |
+| Explicit redeploy of the same artifact | `1.4.3` | Can promote automatically when eligible |
+| Retry of a deployment request | Reuse the requested release | Carry forward the existing release decision |
+
+When a release combines changes, use the highest applicable bump and apply the approval decision independently. Record secret references and rotation metadata in the release history. Test retries and simultaneous promotions against the same baseline so each new release gets one version.
+
+## Open questions
+
+No product scope questions remain for roadmap review. Confirm the pilot component, cloud host and terminal transport through the pilot and integration checks above.
