@@ -4,7 +4,7 @@ npm and `package-lock.json` control JavaScript installs. Bun runs the local web 
 
 ## Verify the local runtime
 
-Install the Bun version from [`.bun-version`](../.bun-version), then run:
+Install the Bun version from [`.bun-version`](../.bun-version) before running these checks.
 
 ```sh
 npm ci --include=dev
@@ -36,7 +36,9 @@ Exercise sign-in and the static bundle on the exact local image with `OGENTIC_TE
 
 ## Run an isolated ECS preview
 
-The [preview template](../infra/ogentic-bun-preview.yaml) references an immutable ARM64 image digest in private ECR. It uses ECS Express Mode to provide HTTPS and forwards traffic to the Bun container on port 4173. Supply an ECS task execution role and an ECS Express infrastructure role. For sign-in checks, use an isolated Supabase fixture, pass the ARN of its Secrets Manager configuration, and allowlist the preview origin plus `/auth/confirm` in the fixture. The task execution role needs `secretsmanager:GetSecretValue` for that secret.
+The [preview template](../infra/ogentic-bun-preview.yaml) references an immutable ARM64 image digest in private ECR. It uses ECS Express Mode to provide HTTPS and forwards traffic to the Bun container on port 4173. Supply an ECS task execution role and an ECS Express infrastructure role. The template uses the account’s default VPC, which needs two public subnets in separate Availability Zones with at least eight free IP addresses each. [ECS Express networking](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-work.html#express-service-work-networking)
+
+For sign-in checks, use an isolated Supabase fixture, pass the ARN of its Secrets Manager configuration, and allowlist the preview origin plus `/auth/confirm` in the fixture. The task execution role needs `secretsmanager:GetSecretValue` for that secret.
 
 Pass `Image`, `ExecutionRoleArn`, and `InfrastructureRoleArn` to the template. Set `FixtureSecretArn` and `WebOrigin` after the HTTPS preview hostname and fixture are ready. The stack outputs the active service ARN and preview endpoint. Confirm Bun readiness, sign-in and cookie attributes, authenticated and anonymous API behavior, and static assets against that endpoint.
 
