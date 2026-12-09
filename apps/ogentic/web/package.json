@@ -4,12 +4,12 @@
   "type": "module",
   "scripts": {
     "predev": "npm --prefix ../../.. run generate:platform-components",
-    "dev": "vite --config vite.start.config.ts",
+    "dev": "bun --no-env-file --no-install run --bun vite --config vite.start.config.ts",
     "prebuild": "npm --prefix ../../.. run generate:platform-components",
-    "build": "vite build --config vite.start.config.ts && npm run typecheck",
-    "start": "node --env-file-if-exists=../../../.env.local server.mjs dist/client",
+    "build": "bun --no-env-file --no-install run --bun vite build --config vite.start.config.ts && npm run typecheck",
+    "start": "bun --no-env-file --no-install --env-file=../../../.env.local server.mjs dist/client",
     "pretypecheck": "npm --prefix ../../.. run generate:platform-components",
-    "typecheck": "tsc --noEmit --project tsconfig.json"
+    "typecheck": "bun --no-env-file --no-install run --bun tsc --noEmit --project tsconfig.json"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

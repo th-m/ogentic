@@ -21,7 +21,7 @@ Before editing files for a substantial task, use the following workflow.
 - Use the most specific local skill for the task. Load additional skills when the task spans multiple packages or concerns.
 <!-- intent-skills:end -->
 
-Run `npm ci --include=dev` from the workspace root when setting up a local checkout or Codex Cloud environment. Run `npm run check:tanstack-skills` after installation to verify the Start migration and Router type-safety skills from the locked packages.
+Install Bun at the version in [`.bun-version`](.bun-version) to run TypeScript. Use Rust for other backend application code. Run `npm ci --include=dev` from the workspace root when setting up a local checkout or Codex Cloud environment. Run `npm run check:tanstack-skills` after installation to verify the Start migration and Router type-safety skills from the locked packages.
 
 ## Project foundations
 
