@@ -6,7 +6,7 @@ const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 if (extra.length || !project || project.length > 63 || !slug.test(project)
   || !repositoryId || !/^[1-9][0-9]{0,18}$/.test(repositoryId)
   || BigInt(repositoryId) > 9_223_372_036_854_775_807n || !graphPath) {
-  throw new Error("Usage: node --experimental-strip-types tools/seed-platform-component-graph.ts PROJECT REPOSITORY_ID GRAPH_JSON");
+  throw new Error("Usage: bun --no-env-file --no-install tools/seed-platform-component-graph.ts PROJECT REPOSITORY_ID GRAPH_JSON");
 }
 
 const url = process.env.OGENTIC_COMPONENT_GRAPH_ADMIN_DATABASE_URL;

@@ -148,10 +148,13 @@ function rustConsumer(candidate: string) {
   cpSync(join(repository, "ontology/pilot/Cargo.toml"), join(consumer, "Cargo.toml"));
   cpSync(join(repository, "ontology/pilot/src"), join(consumer, "src"), { recursive: true });
   cpSync(join(repository, "ontology/Cargo.lock"), join(consumer, "Cargo.lock"));
-  return spawnSync(cargo, ["check", "--offline", "--manifest-path", join(consumer, "Cargo.toml")], {
+  // The copied crates share a package name and may share timestamps. Check each candidate independently.
+  return spawnSync(cargo, [
+    "check", "--offline", "--manifest-path", join(consumer, "Cargo.toml"),
+    "--target-dir", join(consumer, "target"),
+  ], {
     cwd: repository,
     encoding: "utf8",
-    env: { ...process.env, CARGO_TARGET_DIR: process.env.CARGO_TARGET_DIR ?? join(repository, "ontology/target") },
   });
 }
 
