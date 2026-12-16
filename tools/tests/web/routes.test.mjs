@@ -461,6 +461,10 @@ test("keeps local run controls and CLI outputs private to authenticated project 
     mkdirSync(join(fixture, "tools"));
     mkdirSync(join(fixture, "state"));
     mkdirSync(workspace, { recursive: true });
+    writeFileSync(join(fixture, "package.json"), JSON.stringify({
+      name: "ogentic-homepage",
+      scripts: { "application:run": "bun --no-env-file --no-install tools/application-run.ts" },
+    }));
     writeFileSync(join(fixture, "state/test-project.json"), "{}");
     writeFileSync(join(fixture, "tools/application-run.ts"), `
       import assert from "node:assert/strict";

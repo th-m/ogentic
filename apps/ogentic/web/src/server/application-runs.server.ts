@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { Effect } from "effect";
@@ -9,7 +9,9 @@ import { aipReply, invalidArgument, readAipJson, respondAip } from "./aip.server
 import { requireProjectEditor } from "./project-ontology.server";
 
 const execute = promisify(execFile);
-const scriptPath = "tools/application-run.ts";
+// Resolve the operator's local workspace command at runtime. The TypeScript
+// worker and its SQLite store must stay outside the Amplify server bundle.
+const workerScript = "application:run";
 
 function localRunHome(request: Request) {
   const home = process.env.OGENTIC_RUN_HOME?.trim();
@@ -19,8 +21,11 @@ function localRunHome(request: Request) {
 async function findToolRoot() {
   let directory = process.cwd();
   while (true) {
-    const tool = await stat(join(directory, scriptPath)).catch(() => undefined);
-    if (tool?.isFile()) return directory;
+    const manifest = await readFile(join(directory, "package.json"), "utf8").catch(() => undefined);
+    if (manifest) {
+      const pkg = JSON.parse(manifest);
+      if (pkg.name === "ogentic-homepage" && typeof pkg.scripts?.[workerScript] === "string") return directory;
+    }
     const parent = dirname(directory);
     if (parent === directory) throw new Error("Application run tool is missing");
     directory = parent;
@@ -43,7 +48,7 @@ async function runTool(home: string, actor: string, repository: string, project:
   const executable = process.versions.bun ? process.execPath : "bun";
   const action = intent === undefined ? ["list", project] : ["start", project, intent];
   const { PATH, HOME, XDG_CONFIG_HOME, TMPDIR } = process.env;
-  const { stdout } = await execute(executable, ["--no-env-file", "--no-install", join(root, scriptPath), ...action], {
+  const { stdout } = await execute(executable, ["--no-env-file", "--no-install", "run", "--silent", workerScript, ...action], {
     cwd: root,
     env: { PATH, HOME, XDG_CONFIG_HOME, TMPDIR, OGENTIC_RUN_HOME: resolve(root, home), OGENTIC_ACTOR: actor, OGENTIC_REPOSITORY: repository },
     signal,

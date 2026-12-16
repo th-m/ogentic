@@ -9,9 +9,11 @@ The [project registration](../harness/projects/gambit/registration.json) pins th
 | Run | `bdf8b8db-c9fc-4bc0-b104-2ab3e9c7d200` |
 | Source bases | Ogentic `51034c4b742a130bc87b2f1c88e441824e650ccc` and Gambit `04df5b41c5b0ecb6676ac628a0a4cc40a6453663` |
 | Graph SHA-256 | `b7c4dee6b0456b96b86ad4c460878ef6aadb5c5f3315c72d75d92344bc5f7ed4` |
-| First reviewed candidate | Commit `7255ef1f865925ce7b2df0bbc284d48dc0473672`, tree `593fcfa6fdf247c827d898cda320a9d0d79e113b` |
+| First draft candidate | Commit `7255ef1f865925ce7b2df0bbc284d48dc0473672`, tree `593fcfa6fdf247c827d898cda320a9d0d79e113b` |
 | Served local SPA SHA-256 | `71ab54d7b97c7c2f6750b16202d2d25e7e4c7a44663f60572fdd2751889007ed` over sorted asset paths, NUL separators and bytes |
 | Database change | `20261216230736_gambit_preview_runtime.sql` tested against a disposable PostgreSQL 17 instance with Auth fixtures |
+| Game API ZIP SHA-256 | `6ba20749e4f886391923b7016ff0294865ef7d034245fa004eae298320c431b2` |
+| Match workflow ZIP SHA-256 | `1866a2d0c3928d874ad68971c6d416bc0bf0cdd3756ceb829dd9a3051f64bf16` |
 | Runtime | React Router static SPA, Rust game rules and command handler, Rust Lambda Durable Functions coordinator, Supabase Auth, Postgres and Realtime. The local adapter uses test seats and memory. |
 
 One local operator dispatched the coding agent and submitted scoped changes to a Bun worker. The worker owned the Git checkout, file digests, checks, commit and draft. The agent's read-only proposal produced the acceptance matrix. Most edits were supplied by coding agents via the worker's write and apply commands. No autonomous queue consumer or hosted Strands execution was exercised. The existing Rust ontology and component workers keep their file restrictions.
@@ -20,6 +22,9 @@ The worker ledger recorded one queue event at 23:03:42 UTC on December 16, 2026,
 
 ### Verified and open
 
+- [Gambit CI passed](https://github.com/th-m/gambit/actions/runs/49931351906). Both ARM64 ZIPs contained one static executable bootstrap and passed checksum verification. Their offline startup checks reached configuration validation.
+- A separate disposable Supabase stack ran all three migrations. The compiled Rust handler accepted signed-in users through a local Lambda Runtime API fixture. Three independent trials saw a member receive the new revision via Realtime. A nonmember could not read it. Two Chromium sessions restored local Auth sessions from redirect fragments, created and joined a room, and reloaded the invitation. This exercised local Auth, PostgREST and Realtime. Email delivery and the AWS event path remain untested.
+- Ogentic's first CI run failed during Amplify packaging. Its dependency tracer tried to parse the local TypeScript worker. The Projects adapter now finds the named Bun command in the local workspace manifest. A fresh Amplify package built successfully without the worker source.
 - The preview passed TypeScript, the static build, CDK synthesis and 19 Rust tests, including 324 deterministic match scenarios. Local Chromium finished a mobile solo game and a two-browser mixed game, with the same outcome after reconnect. The latter uses API moves between browser assertions. Five test identities exercised a rejection, approval, a mission and duplicate submissions. The static site also passed a direct invitation-route reload.
 - The database fixture checked duplicate creation, conflicts, replay and member-only revision access. A separate clean archive of the original main reproduced the legacy app's 43 failing tests and 21 TypeScript diagnostics. The new preview has independent scripts.
 - A manual review caught role hints outside the closed card and a delayed Seer victory. Both were repaired through the worker. It also caught an empty generated workflow. The writer now rejects blank payloads and verifies that the planned sources exist when staging the checked tree.
