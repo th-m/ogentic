@@ -58,7 +58,7 @@ Use `readPublishedHarnessRelease` with the checked digest and evidence from the 
 The checked-in Ogentic seed drives the homepage, Projects, editors, sign-in, IDE and design-system surfaces. Builds derive the renderer and server adapter configurations from the same graph digest. They check renderers, slots, ontology pins, file paths, and the active homepage and editor HTTP bindings. The first rollout requires provisioning the linked project and submitting the seed through the same checked publication workflow.
 
 ```sh
-node --experimental-strip-types tools/seed-platform-component-graph.ts \
+bun --no-env-file --no-install tools/seed-platform-component-graph.ts \
   ogentic-homepage 1481789073 harness/projects/ogentic-homepage/graph.json
 npm run check:harness-graph
 npm run generate:platform-components
@@ -67,7 +67,7 @@ npm run check:platform-components
 
 Run the seed command with `OGENTIC_COMPONENT_GRAPH_ADMIN_DATABASE_URL` set to the database administrator connection. The command preserves an existing draft. Set `OGENTIC_COMPONENT_GRAPH_RELEASE_DATABASE_URL` to a direct or session-pool PostgreSQL connection for the deployer. Run the Amplify build and deploy commands from the checked merge. The deploy wrapper holds a per-environment publisher lock, verifies the graph and bundle before uploading, and records activation after the environment serves the release. `npm run amplify:rollback -- production <commit-sha>` uses the retained, previously activated bundle.
 
-Run `npm run amplify:bundle` and `npm run test:web` to exercise the release build and route contracts locally. `npm run test:packaged-auth` starts a disposable Supabase stack and exercises the same compute bundle over loopback HTTPS with Chromium. The authentication smoke needs Docker, Chromium, and OpenSSL.
+Run `npm run build` and `npm run test:web` to exercise the Bun build and route contracts locally. `npm run test:packaged-auth:bun` starts a disposable Supabase stack and exercises the Bun server over loopback HTTPS with Chromium. Run `npm run amplify:bundle` and `npm run test:packaged-auth` to verify the Amplify Node compute bundle used for rollback. Both authentication checks need Docker, Chromium, and OpenSSL.
 
 ### HTTP profiles
 

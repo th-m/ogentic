@@ -1,0 +1,104 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Run the Ogentic Bun web image on an isolated ECS Fargate preview origin.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+  com.aws.cloudformation.Context:
+    ref: [docs/bun-runtime.md]
+Parameters:
+  Image:
+    Type: String
+    AllowedPattern: '[0-9]{12}\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com(?:\.cn)?/[a-z0-9._/-]+@sha256:[a-f0-9]{64}'
+    Description: Immutable ARM64 image in private ECR.
+  ExecutionRoleArn:
+    Type: String
+    Description: ECS task execution role with ECR pull, log write, and optional fixture secret access.
+  InfrastructureRoleArn:
+    Type: String
+    Description: ECS Express Mode infrastructure role.
+  FixtureSecretArn:
+    Type: String
+    Default: ''
+    Description: Optional Secrets Manager ARN for isolated Supabase fixture configuration.
+  WebOrigin:
+    Type: String
+    Default: ''
+    AllowedPattern: '(?:https://[a-zA-Z0-9.-]+)?'
+    Description: Preview HTTPS origin used for auth callbacks.
+Conditions:
+  HasFixture: !Not [!Equals [!Ref FixtureSecretArn, '']]
+  HasWebOrigin: !Not [!Equals [!Ref WebOrigin, '']]
+Resources:
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+  Task:
+    Type: AWS::ECS::TaskDefinition
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Run the SSR server, API routes, and built static files on one origin.
+        must:
+          - Use an immutable image digest and the ARM64 Fargate platform.
+          - Use isolated test data for preview authentication.
+    Properties:
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: '512'
+      Memory: '1024'
+      ExecutionRoleArn: !Ref ExecutionRoleArn
+      RuntimePlatform:
+        CpuArchitecture: ARM64
+        OperatingSystemFamily: LINUX
+      ContainerDefinitions:
+        - Name: Main
+          Image: !Ref Image
+          Essential: true
+          PortMappings:
+            - Name: web
+              ContainerPort: 4173
+              Protocol: tcp
+          Environment: !If
+            - HasWebOrigin
+            - - Name: OGENTIC_WEB_ORIGIN
+                Value: !Ref WebOrigin
+            - !Ref AWS::NoValue
+          Secrets: !If
+            - HasFixture
+            - - Name: OGENTIC_SUPABASE_URL
+                ValueFrom: !Sub '${FixtureSecretArn}:OGENTIC_SUPABASE_URL::'
+              - Name: OGENTIC_SUPABASE_PUBLISHABLE_KEY
+                ValueFrom: !Sub '${FixtureSecretArn}:OGENTIC_SUPABASE_PUBLISHABLE_KEY::'
+              - Name: OGENTIC_HOMEPAGE_SUPABASE_URL
+                ValueFrom: !Sub '${FixtureSecretArn}:OGENTIC_HOMEPAGE_SUPABASE_URL::'
+              - Name: OGENTIC_HOMEPAGE_SUPABASE_PUBLISHABLE_KEY
+                ValueFrom: !Sub '${FixtureSecretArn}:OGENTIC_HOMEPAGE_SUPABASE_PUBLISHABLE_KEY::'
+            - !Ref AWS::NoValue
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref Logs
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: web
+  Preview:
+    Type: AWS::ECS::ExpressGatewayService
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Test the Bun image behind HTTPS before any production traffic changes.
+        must:
+          - Leave the production hostname and activation record to the checked release workflow.
+    Properties:
+      ServiceName: !Ref AWS::StackName
+      TaskDefinitionArn: !Ref Task
+      InfrastructureRoleArn: !Ref InfrastructureRoleArn
+      HealthCheckPath: /healthz
+      ScalingTarget:
+        MinTaskCount: 1
+        MaxTaskCount: 2
+Outputs:
+  ServiceArn:
+    Description: Express Mode service ARN for deployment verification.
+    Value: !GetAtt Preview.ServiceArn
+  Endpoint:
+    Description: HTTPS preview endpoint.
+    Value: !GetAtt Preview.Endpoint

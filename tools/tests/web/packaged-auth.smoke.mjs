@@ -1,4 +1,4 @@
-// Run after packaging. Uses Docker, openssl, Chromium, and a temporary local Supabase project.
+// Run after building for Bun or packaging for Amplify, with Docker, openssl, and Chromium.
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash, randomUUID, X509Certificate } from "node:crypto";
@@ -16,15 +16,25 @@ import { localAuthStack } from "./local-auth-stack.mjs";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const loopback = "127.0.0.1";
-const [bundlePath, ...extra] = process.argv.slice(2);
-assert.equal(extra.length, 0, "Pass at most one local Amplify bundle directory");
-const bundle = resolve(root, bundlePath ?? "apps/ogentic/web/.amplify");
-const bundleManifest = JSON.parse(readFileSync(join(bundle, "deployment-manifest.json"), "utf8"));
-assert.equal(bundleManifest.compute?.default?.directory, "compute/default", "Expected an Ogentic Amplify compute package");
-assert.equal(bundleManifest.compute.default.entrypoint, "index.js", "Expected the packaged compute launcher");
-assert.equal(bundleManifest.staticAssets, "static");
+const args = process.argv.slice(2);
+const useBun = args[0] === "--bun";
+const webImage = process.env.OGENTIC_TEST_WEB_IMAGE;
+const [bundlePath, ...extra] = useBun ? args.slice(1) : args;
+assert.equal(extra.length, 0, "Pass at most one local artifact directory");
+assert.ok(!webImage || (useBun && !bundlePath), "Use OGENTIC_TEST_WEB_IMAGE with --bun and no local artifact directory");
+assert.ok(!webImage || ["darwin", "linux"].includes(process.platform), "The image smoke requires Docker on macOS or Linux");
+const bundle = resolve(root, bundlePath ?? (useBun ? "apps/ogentic/web" : "apps/ogentic/web/.amplify"));
 const compute = join(bundle, "compute", "default");
-assert.ok(existsSync(join(compute, "index.js")), "Package the preview before running this smoke test");
+if (useBun && !webImage) {
+  assert.ok(existsSync(join(bundle, "server.mjs")) && existsSync(join(bundle, "dist/server/server.js")),
+    "Build the Bun app before running this smoke test");
+} else if (!useBun) {
+  const manifest = JSON.parse(readFileSync(join(bundle, "deployment-manifest.json"), "utf8"));
+  assert.equal(manifest.compute?.default?.directory, "compute/default", "Expected an Ogentic Amplify compute package");
+  assert.equal(manifest.compute.default.entrypoint, "index.js", "Expected the packaged compute launcher");
+  assert.equal(manifest.staticAssets, "static");
+  assert.ok(existsSync(join(compute, "index.js")), "Package the preview before running this smoke test");
+}
 
 const directory = mkdtempSync(join(tmpdir(), "ogentic-packaged-auth-"));
 const projectId = `ogentic-auth-${randomUUID().slice(0, 8)}`;
@@ -187,6 +197,7 @@ async function evaluate(devTools, fn, argument) {
 let stackStarted = false;
 let localStack;
 let preview;
+let previewContainer;
 let chromium;
 let devTools;
 let https;
@@ -199,7 +210,7 @@ try {
   const pin = createHash("sha256").update(new X509Certificate(cert).publicKey.export({ type: "spki", format: "der" })).digest("base64");
   const previewPort = await port();
   https = createHttpsServer({ cert, key: readFileSync(keyFile) }, (req, res) => {
-    if (!staticAsset(req, res)) proxy(previewPort, req, res);
+    if (useBun || !staticAsset(req, res)) proxy(previewPort, req, res);
   });
   const origin = `https://${loopback}:${await listen(https)}`;
 
@@ -238,21 +249,76 @@ try {
     select id, :'fixture_user', 'editor' from ontology_private.projects where slug = '${fixtureSlug}';
   `, [`fixture_user=${link.user.id}`]);
 
-  preview = start(process.execPath, [join(compute, "index.js")], {
-    cwd: compute,
-    env: {
-      PATH: process.env.PATH,
-      NODE_ENV: "production",
-      AWS_LAMBDA_HTTP_ENDPOINT: `${loopback}:${previewPort}`,
-      OGENTIC_WEB_ORIGIN: origin,
-      OGENTIC_SUPABASE_URL: supabaseOrigin,
-      OGENTIC_SUPABASE_PUBLISHABLE_KEY: localStack.publishableKey,
-    },
-  });
+  const previewEnv = {
+    NODE_ENV: "production",
+    OGENTIC_WEB_ORIGIN: origin,
+    OGENTIC_SUPABASE_URL: supabaseOrigin,
+    OGENTIC_SUPABASE_PUBLISHABLE_KEY: localStack.publishableKey,
+  };
+  if (webImage) {
+    const image = run("docker", ["image", "inspect", "--format", "{{.Id}}", "--", webImage]).trim();
+    assert.match(image, /^sha256:[a-f0-9]{64}$/, "Expected a local Docker image ID");
+    const hostNetwork = process.platform === "linux";
+    const network = hostNetwork ? ["--network", "host"] : ["--publish", `${loopback}:${previewPort}:4173`];
+    const serverSupabase = new URL(supabaseOrigin);
+    if (!hostNetwork) serverSupabase.hostname = "host.docker.internal";
+    const containerEnv = {
+      ...previewEnv,
+      OGENTIC_SUPABASE_URL: serverSupabase.origin,
+      HOST: hostNetwork ? loopback : "0.0.0.0",
+      PORT: hostNetwork ? String(previewPort) : "4173",
+    };
+    previewContainer = `ogentic-web-smoke-${randomUUID()}`;
+    run("docker", ["run", "--detach", "--pull=never", "--name", previewContainer, ...network,
+      ...Object.keys(containerEnv).flatMap((name) => ["--env", name]), image], {
+      env: { ...process.env, ...containerEnv }, timeout: 30_000,
+    });
+  } else {
+    const previewArgs = useBun
+      ? ["--no-env-file", "--no-install", join(bundle, "server.mjs"), join(bundle, "dist/client")]
+      : [join(compute, "index.js")];
+    preview = start(useBun ? "bun" : process.execPath, previewArgs, {
+      cwd: useBun ? bundle : compute,
+      env: {
+        PATH: process.env.PATH,
+        ...previewEnv,
+        ...(useBun ? { HOST: loopback, PORT: String(previewPort) } : { AWS_LAMBDA_HTTP_ENDPOINT: `${loopback}:${previewPort}` }),
+      },
+    });
+  }
   await waitFor("packaged preview API", async () => {
     const response = await fetch(`http://${loopback}:${previewPort}/v1/projects`, { signal: AbortSignal.timeout(1500) });
     return response.status === 401;
   }, preview);
+
+  if (useBun) {
+    const previewOrigin = `http://${loopback}:${previewPort}`;
+    const get = (path, method = "GET") => fetch(new URL(path, previewOrigin), { method, signal: AbortSignal.timeout(5000) });
+    const health = await get("/healthz");
+    assert.equal(health.status, 200);
+    assert.equal(health.headers.get("cache-control"), "no-store");
+    assert.deepEqual(await health.json(), { status: "ok", runtime: "bun" });
+    const healthHead = await get("/healthz", "HEAD");
+    assert.equal(healthHead.status, 200);
+    assert.equal(await healthHead.text(), "");
+
+    const page = await get("/projects/sign-in");
+    assert.equal(page.status, 200);
+    const assetPath = (await page.text()).match(/(?:href|src)="(\/assets\/[^"]+)"/)?.[1];
+    assert.ok(assetPath, "Expected a compiled asset from the sign-in page");
+    for (const method of ["GET", "HEAD"]) {
+      const asset = await get(assetPath, method);
+      assert.equal(asset.status, 200);
+      assert.equal(asset.headers.get("cache-control"), "public, max-age=31536000, immutable");
+      const data = await asset.arrayBuffer();
+      assert.equal(data.byteLength > 0, method === "GET");
+    }
+    const catalog = await get("/design-system/catalog/index.html");
+    assert.equal(catalog.status, 200);
+    assert.match(catalog.headers.get("content-type"), /^text\/html/);
+    assert.doesNotMatch(catalog.headers.get("cache-control") ?? "", /immutable/);
+    await catalog.body?.cancel();
+  }
 
   const profile = join(directory, "chromium");
   chromium = start(browserCommand, [
@@ -307,11 +373,19 @@ try {
     projects: [fixtureSlug], hidden: 404, ontology: 200, graph: 200, graphRole: "editor", saved: 200,
     version: 1, stale: 409, staleCode: "ABORTED",
   });
-  console.log("Packaged preview passed real Supabase sign-in, secure session, project isolation, and authenticated draft update");
+  const artifact = useBun ? (webImage ? "Bun web image" : "Bun web app") : "Amplify reference";
+  console.log(`${artifact} passed real Supabase sign-in, secure session, project isolation, and authenticated draft update`);
 } finally {
   devTools?.close();
   chromium?.kill();
   preview?.kill();
+  if (previewContainer) {
+    const removed = spawnSync("docker", ["container", "rm", "--force", previewContainer], { encoding: "utf8", timeout: 30_000 });
+    if (removed.error || (removed.status !== 0 && !removed.stderr?.includes("No such container"))) {
+      console.error(`Could not remove the disposable container ${previewContainer}`);
+      process.exitCode = 1;
+    }
+  }
   https?.closeAllConnections();
   https?.close();
   if (localStack?.stop) {

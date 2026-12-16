@@ -136,7 +136,7 @@ function build(release, cache, artifact) {
         "cd /tmp/ogentic",
         "tar -xf /tmp/ogentic-source.tar",
         "npm ci --include=dev --no-audit --no-fund",
-        "npm run amplify:bundle",
+        'if test -f .bun-version; then npm exec --yes --package="bun@$(cat .bun-version)" -- npm run amplify:bundle; else npm run amplify:bundle; fi',
         "cp -a apps/ogentic/web/.amplify/. /bundle/",
       ].join(" && "),
     ]);
@@ -269,7 +269,7 @@ async function deploy(environment, release, artifact, action) {
   }
   const bundle = cachedBundle(artifact, release);
   const eventId = randomUUID();
-  const reporter = ["--experimental-strip-types", "tools/record-component-graph-activation.ts",
+  const reporter = ["--no-env-file", "--no-install", "tools/record-component-graph-activation.ts",
     projectSlug, environment, release.commit, eventId, action, bundle.artifactDigest];
   await withPublisherSession(environment, async (session, backend, signal) => {
     let checked;
@@ -313,7 +313,7 @@ async function deploy(environment, release, artifact, action) {
       if (!receipt?.recorded) throw new Error("The deployment receipt was declined.");
       console.log(`Recorded ${projectSlug} activation in ${environment} at ${release.commit}.`);
     } catch {
-      const retry = ["node", ...reporter].join(" ");
+      const retry = ["bun", ...reporter].join(" ");
       throw new Error(`Amplify deployment ${deploymentId} is active, but its graph receipt was not saved. Once you confirm it remains active, retry the receipt without uploading again:\n${retry}`);
     }
   });

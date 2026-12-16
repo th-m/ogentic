@@ -849,9 +849,8 @@ async fn run_verifier(graph: &Value, evidence: &GitEvidence) -> Result<VerifierR
     }))
     .map_err(|_| Failure::terminal("Could not encode the checked component graph input"))?;
     let path = env::var_os("PATH").unwrap_or_else(|| "/usr/local/bin:/usr/bin:/bin".into());
-    let mut verifier = Command::new("node")
-        .arg("--disable-warning=MODULE_TYPELESS_PACKAGE_JSON")
-        .arg("--experimental-strip-types")
+    let mut verifier = Command::new("bun")
+        .args(["--no-env-file", "--no-install"])
         .arg(verifier_entrypoint())
         .env_clear()
         .env("PATH", path)
@@ -989,7 +988,7 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "requires Node.js and the repository's npm dependencies"]
+    #[ignore = "requires Bun and the repository's npm dependencies"]
     async fn component_graph_verifier_accepts_planned_sources_only_in_the_draft() {
         let path = "apps/web/src/routes/projects.$projectSlug.ts";
         let graph = json!({

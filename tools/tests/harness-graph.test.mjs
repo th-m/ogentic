@@ -374,7 +374,8 @@ test("UI placement, routes, and actions resolve versioned renderer and operation
 test("the worker verification entry point emits the normalized graph with structured evidence diagnostics", () => {
   const { graph, evidence } = typeContractGraph();
   const verifier = fileURLToPath(new URL("../../contracts/harness/verify.ts", import.meta.url));
-  const verify = () => spawnSync(process.execPath, [verifier], {
+  const runtimeFlags = process.versions.bun ? ["--no-env-file", "--no-install"] : [];
+  const verify = () => spawnSync(process.execPath, [...runtimeFlags, verifier], {
     input: JSON.stringify({ graph, evidence }), encoding: "utf8",
   });
   const approved = verify();

@@ -24,7 +24,8 @@ try {
 
   for (const [name, skill] of skills) {
     const id = `${name}#${skill}`;
-    const result = JSON.parse(execFileSync(process.execPath, [cli, "load", id, "--json"], {
+    const runtimeFlags = process.versions.bun ? ["--no-env-file", "--no-install"] : [];
+    const result = JSON.parse(execFileSync(process.execPath, [...runtimeFlags, cli, "load", id, "--json"], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "inherit"],

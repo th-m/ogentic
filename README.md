@@ -6,7 +6,7 @@ The project graph represents those decisions as typed nodes and relationships. T
 
 ## Getting started
 
-Run `npm ci --include=dev` with Node.js 22.12 or newer, then `npm run dev`. TanStack Start serves the app at `http://127.0.0.1:4173`. Use `npm run build` and `npm start` to serve the production build.
+Install Bun at the version in [`.bun-version`](.bun-version). Run `npm ci --include=dev` with Node.js 22.12 or newer, then `npm run dev`. TanStack Start serves the app at `http://127.0.0.1:4173`. Use `npm run build` and `npm start` to serve the production build with Bun. [Runtime and AWS preview](docs/bun-runtime.md)
 
 Run `npm run test:web` after building to verify route behavior against the SSR bundle.
 
@@ -33,7 +33,7 @@ npm run check:tanstack-skills
 
 Use TanStack CLI for library, documentation, and add-on discovery. TanStack Intent loads skills shipped with the installed libraries. The shared agent instructions describe how to use both tools. [TanStack CLI](https://tanstack.com/cli/latest) · [TanStack Intent](https://tanstack.com/intent/latest)
 
-Use the same root install and skill check in Codex Cloud. Add both commands to the environment's Install script, then publish the environment. Rebuild and republish after lockfile changes so new tasks start with the updated packages. [Codex Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+Use the pinned Bun version, the root npm install, and the skill check in Codex Cloud. Add the commands to the environment's Install script, then publish the environment. Rebuild and republish after lockfile changes so new tasks start with the updated packages. [Codex Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 
 ```sh
 npm ci --include=dev

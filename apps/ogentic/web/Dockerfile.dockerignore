@@ -1,0 +1,14 @@
+.git/
+**/node_modules/
+**/.env*
+**/.homepage-demo.local.json
+**/.next/
+**/.amplify*
+**/.tanstack/
+**/.playwright-mcp/
+**/dist/
+**/target/
+**/*.tsbuildinfo
+apps/ogentic/web/public/design-system/catalog/
+apps/ogentic/web/platform-components.generated.json
+apps/ogentic/web/platform-adapters.generated.json

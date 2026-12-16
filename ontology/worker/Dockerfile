@@ -22,14 +22,19 @@ RUN --mount=type=secret,id=build_ca --mount=type=cache,target=/usr/local/cargo/r
     cp -R "$vendored/bin" "$vendored/include" /build/protoc/; \
     chmod -R a+rX /build/protoc
 
-FROM node:24.22.3-bookworm-slim
+FROM oven/bun:1.4.3-debian@sha256:923bedb355f7746666659f71e724998159a5c8c54bd1cb1030e1975a0698415b
+WORKDIR /
 ENV OGENTIC_PROTOC=/opt/ogentic/protoc/bin/protoc \
     OGENTIC_PROTOC_INCLUDE=/opt/ogentic/protoc/include \
-    OGENTIC_PROTOC_GEN_ES=/opt/ogentic/node_modules/@bufbuild/protoc-gen-es/bin/protoc-gen-es
+    OGENTIC_PROTOC_GEN_ES=/opt/ogentic/protoc-gen-es
 COPY --from=generator /build/node_modules /opt/ogentic/node_modules
-COPY --chown=node:node contracts/generated/ /opt/ogentic/contracts/generated/
-COPY --chown=node:node contracts/harness/ /opt/ogentic/contracts/harness/
+COPY --chown=bun:bun contracts/generated/ /opt/ogentic/contracts/generated/
+COPY --chown=bun:bun contracts/harness/ /opt/ogentic/contracts/harness/
 COPY --from=compiler /build/protoc /opt/ogentic/protoc
 COPY --from=compiler /build/ogentic-ontology-worker /usr/local/bin/ogentic-ontology-worker
-USER node
+COPY --chmod=0755 <<'EOF' /opt/ogentic/protoc-gen-es
+#!/bin/sh
+exec bun --no-env-file --no-install /opt/ogentic/node_modules/@bufbuild/protoc-gen-es/bin/protoc-gen-es "$@"
+EOF
+USER bun
 ENTRYPOINT ["ogentic-ontology-worker"]

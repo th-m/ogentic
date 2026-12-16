@@ -13,7 +13,7 @@ if (extra.length || !project || project.length > 63 || !slug.test(project)
   || (action !== "record" && action !== "rollback")
   || (artifactDigest !== undefined && !/^[0-9a-f]{64}$/.test(artifactDigest))
   || (mode !== undefined && (!check || artifactDigest === undefined))) {
-  throw new Error("Usage: node --experimental-strip-types tools/record-component-graph-activation.ts PROJECT ENVIRONMENT COMMIT_SHA DEPLOYMENT_EVENT_UUID record|rollback [ARTIFACT_SHA [--check]]");
+  throw new Error("Usage: bun --no-env-file --no-install tools/record-component-graph-activation.ts PROJECT ENVIRONMENT COMMIT_SHA DEPLOYMENT_EVENT_UUID record|rollback [ARTIFACT_SHA [--check]]");
 }
 
 const url = process.env.OGENTIC_COMPONENT_GRAPH_RELEASE_DATABASE_URL;
