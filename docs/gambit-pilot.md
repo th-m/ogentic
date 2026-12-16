@@ -1,0 +1,79 @@
+# Gambit through the local application worker
+
+The [project registration](../harness/projects/gambit/registration.json) pins the source for the [preview graph](../harness/projects/gambit/graph.json). The game is in [th-m/gambit draft 5](https://github.com/th-m/gambit/pull/5). Its [operator guide](https://github.com/th-m/gambit/blob/7255ef1f865925ce7b2df0bbc284d48dc0473672/PREVIEW.md) covers the one-command local launch and separate AWS preview gates.
+
+## Pilot record
+
+| Evidence | Value |
+| --- | --- |
+| Run | `bdf8b8db-c9fc-4bc0-b104-2ab3e9c7d200` |
+| Source bases | Ogentic `51034c4b742a130bc87b2f1c88e441824e650ccc` and Gambit `04df5b41c5b0ecb6676ac628a0a4cc40a6453663` |
+| Graph SHA-256 | `b7c4dee6b0456b96b86ad4c460878ef6aadb5c5f3315c72d75d92344bc5f7ed4` |
+| First reviewed candidate | Commit `7255ef1f865925ce7b2df0bbc284d48dc0473672`, tree `593fcfa6fdf247c827d898cda320a9d0d79e113b` |
+| Served local SPA SHA-256 | `71ab54d7b97c7c2f6750b16202d2d25e7e4c7a44663f60572fdd2751889007ed` over sorted asset paths, NUL separators and bytes |
+| Database change | `20261216230736_gambit_preview_runtime.sql` tested against a disposable PostgreSQL 17 instance with Auth fixtures |
+| Runtime | React Router static SPA, Rust game rules and command handler, Rust Lambda Durable Functions coordinator, Supabase Auth, Postgres and Realtime. The local adapter uses test seats and memory. |
+
+One local operator dispatched the coding agent and submitted scoped changes to a Bun worker. The worker owned the Git checkout, file digests, checks, commit and draft. The agent's read-only proposal produced the acceptance matrix. Most edits were supplied by coding agents via the worker's write and apply commands. No autonomous queue consumer or hosted Strands execution was exercised. The existing Rust ontology and component workers keep their file restrictions.
+
+The worker ledger recorded one queue event at 23:03:42 UTC on December 16, 2026, one claim, 55 patch submissions, the first checked commit at 23:25:24, a linked draft eight seconds later and a local preview receipt at 23:25:45. The first checks became obsolete after further patches. The final five checks were recorded against one Git tree. The ledger measures elapsed time. It cannot separate operator effort, parallel work or time spent waiting for provider access. See the [prioritized follow-ups](roadmap.md#gambit-application-pilot).
+
+### Verified and open
+
+- The preview passed TypeScript, the static build, CDK synthesis and 19 Rust tests, including 324 deterministic match scenarios. Local Chromium finished a mobile solo game and a two-browser mixed game, with the same outcome after reconnect. The latter uses API moves between browser assertions. Five test identities exercised a rejection, approval, a mission and duplicate submissions. The static site also passed a direct invitation-route reload.
+- The database fixture checked duplicate creation, conflicts, replay and member-only revision access. A separate clean archive of the original main reproduced the legacy app's 43 failing tests and 21 TypeScript diagnostics. The new preview has independent scripts.
+- A manual review caught role hints outside the closed card and a delayed Seer victory. Both were repaired through the worker. It also caught an empty generated workflow. The writer now rejects blank payloads and verifies that the planned sources exist when staging the checked tree.
+- Local registration and the disposable binding tests do not create hosted membership. [Bind the project](gambit-project-binding.md) with the actual GitHub App, base protection and authorized editor UUID. The pilot used operator Git credentials for the draft.
+- The AWS sandbox login had expired and the visible Gambit database was inactive. No shared database was resumed or migrated. Require an isolated preview, test users and redirect origins. Record the exact Amplify build, URL, Lambda versions, ZIP digests and live migration plus the signed-in browser and callback replay results. The legacy Netlify status belongs to a different build.
+- A hosted interruption, automatic deployment reconciliation and a deliberately broken hosted preview followed by a bounded repair are still open. Keep production on hold pending a reviewed graph export and exact release record.
+
+## Configure a local run
+
+Start at a trusted Ogentic checkout with the pinned Bun, installed npm dependencies, Git, GitHub CLI and a clean fetch of the target's origin/main. Keep working credentials outside either checkout. Use a private absolute directory for OGENTIC_RUN_HOME with mode 0700. Save an operator-controlled gambit.json there. Set checkout to the absolute main clone and replace the placeholder editor with an authorized subject.
+
+```json
+{
+  "repository": "th-m/gambit",
+  "repositoryId": "961238056",
+  "checkout": "/absolute/path/to/gambit",
+  "editors": ["approved-editor-subject"],
+  "paths": ["preview/", "backend/", "ogentic/", "infra/", "supabase/config.toml", "supabase/migrations/", "amplify.jsonc", ".bun-version", "package.json", "package-lock.json", ".gitignore", "PREVIEW.md", ".github/workflows/gambit-preview.yml"],
+  "checks": {
+    "rules": ["cargo", "test", "--manifest-path", "backend/Cargo.toml", "--workspace", "--locked"],
+    "types": ["bun", "run", "preview:check"],
+    "stack": ["bun", "run", "preview:synth"],
+    "web": ["bun", "run", "preview:build"],
+    "browser": ["bun", "run", "preview:test"]
+  }
+}
+```
+
+The operator must review the repository and check commands before running them. They execute local code with the host user's permissions. The file allowlist controls proposed changes. It cannot sandbox build scripts. Keep OGENTIC_RUN_HOME unset on hosted web servers. Locally the Projects components page checks the authenticated editor and same origin before enqueueing. The CLI is an operator tool and trusts its environment.
+
+```sh
+export OGENTIC_RUN_HOME="$HOME/.ogentic/runs"
+export OGENTIC_REPOSITORY=th-m/gambit
+export OGENTIC_ACTOR=approved-editor-subject
+npm run application:run -- start gambit "Describe the preview change"
+npm run application:run -- list gambit
+# Set id to the returned run UUID. Use the returned worktree for npm ci --include=dev.
+npm run application:run -- claim gambit "$id"
+export OGENTIC_LEASE="$(cat "$OGENTIC_RUN_HOME/$id.lease")"
+npm run application:run -- code gambit "$id" ogentic/acceptance.md "Update acceptance cases"
+npm run application:run -- show gambit "$id"
+```
+
+The above example illustrates one step. Supply every planned source before the first check. Use `write gambit "$id" path` with complete file contents on stdin or `apply gambit "$id"` with a files array of path and content objects. The read-only coding agent cannot write directly. Keep the five-minute claim active with heartbeat between steps. Long child commands renew their claim. After expiry, claim the same ID again and reload the lease. The earlier token must fail. A new patch invalidates the prior tree's checks.
+
+```sh
+for check in rules types stack web browser
+do
+  npm run application:run -- check gambit "$id" "$check" || exit 1
+done
+npm run application:run -- commit gambit "$id"
+npm run application:run -- pr gambit "$id"
+# In the game checkout start bun run preview:local, then in Ogentic record readback.
+npm run application:run -- local-preview gambit "$id" 4317
+```
+
+The local receipt verifies the served revision and asset digest and leaves the run in review. Repeating readback of the same build is idempotent. The pr action checks the remote repository ID and main tip, pushes the verified SHA and reconciles the same-repository draft. One explicit `repair gambit "$id" "reason"` reopens a draft for changes and fresh checks. A second repair requires review. No command in this flow promotes to production.

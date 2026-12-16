@@ -1,0 +1,567 @@
+{
+  "revisionId": "gambit-preview-v1",
+  "gitRevision": {
+    "repositoryId": "961238056",
+    "commitSha": "04df5b41c5b0ecb6676ac628a0a4cc40a6453663"
+  },
+  "nodes": [
+    {
+      "id": "gambit",
+      "name": "Gambit",
+      "sourceFile": {
+        "path": "technical-plan.md"
+      },
+      "project": {
+        "objective": "Use the Ogentic application workflow to deliver an isolated, shareable preview of Gambit's social deduction game.",
+        "acceptanceCriteria": [
+          "Every run pins the repository, Git base, graph revision, preview target, scope, and checks before claim.",
+          "Two independent signed-in sessions join a lobby by code and preserve their seats through a deep-link reload.",
+          "Duplicate or late commands cannot produce more than one state transition or reveal private player data.",
+          "One human and four bots can complete a match, and human seats survive reconnects.",
+          "Preview evidence links the exact commit, graph, Amplify artifact, Lambda versions, database migration, and browser results."
+        ]
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Isolated preview",
+      "environment": {
+        "stage": "STAGE_PREVIEW"
+      },
+      "constraints": [
+        "Use an isolated preview AWS identity, resources, and Supabase project with synthetic player data.",
+        "Stop before production promotion."
+      ]
+    },
+    {
+      "id": "gambit-game",
+      "name": "Gambit game",
+      "application": {
+        "purpose": "Host and play five- to ten-player social deduction matches with stable seats, private information and deterministic rule resolution."
+      }
+    },
+    {
+      "id": "gambit-web",
+      "name": "Gambit web",
+      "frontend": {
+        "framework": "React Router static SPA with TypeScript built and checked on Bun"
+      },
+      "sourceFile": {
+        "path": "app/root.tsx"
+      },
+      "componentType": {
+        "id": "gambit-web",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Use npm and the lockfile for dependencies.",
+        "Render deep links and sign-in callbacks through Amplify Gen 3 static hosting.",
+        "Read only member-authorized public state and player-scoped private data."
+      ]
+    },
+    {
+      "id": "game-api",
+      "name": "Game API",
+      "backend": {
+        "runtime": "Rust on AWS Lambda"
+      },
+      "sourceFile": {
+        "path": "backend/game-api/src/main.rs"
+      },
+      "componentType": {
+        "id": "game-api",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Authenticate the Supabase token and authorize the actor against the game and seat on the server.",
+        "Enforce host-only start, frozen rule choices, expected revision, phase and command idempotency.",
+        "Persist an accepted command before waking its workflow.",
+        "Return private roles, ballots, effects and identifiers only to the entitled player."
+      ]
+    },
+    {
+      "id": "match-workflow",
+      "name": "Match workflow",
+      "backend": {
+        "runtime": "Rust on AWS Lambda Durable Functions"
+      },
+      "sourceFile": {
+        "path": "backend/match-workflow/src/main.rs"
+      },
+      "componentType": {
+        "id": "match-workflow",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Start one named workflow per match and reconcile missed signals after a resume.",
+        "Apply the pinned game rules and recorded randomness to human and bot commands.",
+        "Commit one authoritative revision and its events atomically, even after a retry."
+      ]
+    },
+    {
+      "id": "game-database",
+      "name": "Game database",
+      "database": {
+        "engine": "Supabase PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20260125000000_create_game_tables.sql"
+      },
+      "componentType": {
+        "id": "game-database",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Use forward migrations, stable seats, expected revisions and an append-only command receipt.",
+        "Persist public state separately from roles, ballots and private effects.",
+        "Enforce member- and player-scoped database access and live updates."
+      ]
+    },
+    {
+      "id": "static-hosting",
+      "name": "Amplify static hosting",
+      "infrastructure": {
+        "provider": "AWS",
+        "resourceType": "Amplify Gen 3 static hosting"
+      },
+      "sourceFile": {
+        "path": "infra/lib/gambit-preview-stack.ts"
+      },
+      "componentType": {
+        "id": "static-hosting",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Serve the static web artifact in preview and route deep links to the SPA.",
+        "Allowlist the preview auth callback."
+      ]
+    },
+    {
+      "id": "lambda-api",
+      "name": "API compute",
+      "infrastructure": {
+        "provider": "AWS",
+        "resourceType": "Lambda game API defined in AWS CDK"
+      },
+      "sourceFile": {
+        "path": "infra/lib/gambit-preview-stack.ts"
+      },
+      "componentType": {
+        "id": "lambda-api",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Deploy versioned Rust handlers to preview using a preview-scoped role."
+      ]
+    },
+    {
+      "id": "durable-compute",
+      "name": "Durable compute",
+      "infrastructure": {
+        "provider": "AWS",
+        "resourceType": "Lambda Durable Functions defined in AWS CDK"
+      },
+      "sourceFile": {
+        "path": "infra/lib/gambit-preview-stack.ts"
+      },
+      "componentType": {
+        "id": "durable-compute",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Keep match processing independent of the local Ogentic worker after deployment."
+      ]
+    },
+    {
+      "id": "supabase-project",
+      "name": "Supabase preview services",
+      "infrastructure": {
+        "provider": "Supabase",
+        "resourceType": "Dedicated Auth, PostgreSQL and Realtime preview project"
+      },
+      "sourceFile": {
+        "path": "supabase/config.toml"
+      },
+      "componentType": {
+        "id": "supabase-project",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Keep production data and credentials outside the preview definition.",
+        "Store credential references only."
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "gambit-to-preview",
+      "sourceId": "gambit",
+      "targetId": "preview",
+      "contains": {}
+    },
+    {
+      "id": "gambit-to-gambit-game",
+      "sourceId": "gambit",
+      "targetId": "gambit-game",
+      "contains": {}
+    },
+    {
+      "id": "gambit-game-to-gambit-web",
+      "sourceId": "gambit-game",
+      "targetId": "gambit-web",
+      "contains": {}
+    },
+    {
+      "id": "gambit-game-to-game-api",
+      "sourceId": "gambit-game",
+      "targetId": "game-api",
+      "contains": {}
+    },
+    {
+      "id": "gambit-game-to-match-workflow",
+      "sourceId": "gambit-game",
+      "targetId": "match-workflow",
+      "contains": {}
+    },
+    {
+      "id": "gambit-game-to-game-database",
+      "sourceId": "gambit-game",
+      "targetId": "game-database",
+      "contains": {}
+    },
+    {
+      "id": "preview-to-static-hosting",
+      "sourceId": "preview",
+      "targetId": "static-hosting",
+      "contains": {}
+    },
+    {
+      "id": "preview-to-lambda-api",
+      "sourceId": "preview",
+      "targetId": "lambda-api",
+      "contains": {}
+    },
+    {
+      "id": "preview-to-durable-compute",
+      "sourceId": "preview",
+      "targetId": "durable-compute",
+      "contains": {}
+    },
+    {
+      "id": "preview-to-supabase-project",
+      "sourceId": "preview",
+      "targetId": "supabase-project",
+      "contains": {}
+    },
+    {
+      "id": "gambit-game-to-preview",
+      "sourceId": "gambit-game",
+      "targetId": "preview",
+      "deploysTo": {}
+    },
+    {
+      "id": "gambit-web-to-game-api",
+      "sourceId": "gambit-web",
+      "targetId": "game-api",
+      "dataFlow": {
+        "outputPort": "command",
+        "inputPort": "command"
+      }
+    },
+    {
+      "id": "game-api-to-match-workflow",
+      "sourceId": "game-api",
+      "targetId": "match-workflow",
+      "dataFlow": {
+        "outputPort": "accepted-command",
+        "inputPort": "accepted-command"
+      }
+    },
+    {
+      "id": "match-workflow-to-game-database",
+      "sourceId": "match-workflow",
+      "targetId": "game-database",
+      "dataFlow": {
+        "outputPort": "revision",
+        "inputPort": "revision"
+      }
+    },
+    {
+      "id": "game-api-to-gambit-web",
+      "sourceId": "game-api",
+      "targetId": "gambit-web",
+      "dataFlow": {
+        "outputPort": "public-state",
+        "inputPort": "public-state"
+      }
+    }
+  ],
+  "dataSchemas": [
+    {
+      "id": "game-command-v1",
+      "jsonSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gameId",
+          "commandId",
+          "expectedRevision",
+          "action"
+        ],
+        "properties": {
+          "gameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "commandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "accepted-command-v1",
+      "jsonSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gameId",
+          "commandId",
+          "expectedRevision",
+          "action",
+          "phaseId",
+          "actorId"
+        ],
+        "properties": {
+          "gameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "commandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "phaseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "actorId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    {
+      "id": "match-revision-v1",
+      "jsonSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gameId",
+          "revision",
+          "commandId"
+        ],
+        "properties": {
+          "gameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "commandId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    {
+      "id": "public-match-state-v1",
+      "jsonSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gameId",
+          "revision",
+          "phase",
+          "goodScore",
+          "evilScore"
+        ],
+        "properties": {
+          "gameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "goodScore": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evilScore": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ],
+  "componentTypes": [
+    {
+      "id": "gambit-web",
+      "version": "1.0.0",
+      "name": "Gambit web",
+      "layer": "COMPONENT_LAYER_FRONTEND",
+      "sourceFile": {
+        "path": "app/root.tsx"
+      },
+      "contractDeclared": true,
+      "inputPorts": [
+        {
+          "id": "public-state",
+          "schemaId": "public-match-state-v1"
+        }
+      ],
+      "outputPorts": [
+        {
+          "id": "command",
+          "schemaId": "game-command-v1"
+        }
+      ]
+    },
+    {
+      "id": "game-api",
+      "version": "1.0.0",
+      "name": "Game API",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "backend/game-api/src/main.rs"
+      },
+      "contractDeclared": true,
+      "inputPorts": [
+        {
+          "id": "command",
+          "schemaId": "game-command-v1"
+        }
+      ],
+      "outputPorts": [
+        {
+          "id": "accepted-command",
+          "schemaId": "accepted-command-v1"
+        },
+        {
+          "id": "public-state",
+          "schemaId": "public-match-state-v1"
+        }
+      ]
+    },
+    {
+      "id": "match-workflow",
+      "version": "1.0.0",
+      "name": "Match workflow",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "backend/match-workflow/src/main.rs"
+      },
+      "contractDeclared": true,
+      "inputPorts": [
+        {
+          "id": "accepted-command",
+          "schemaId": "accepted-command-v1"
+        }
+      ],
+      "outputPorts": [
+        {
+          "id": "revision",
+          "schemaId": "match-revision-v1"
+        }
+      ]
+    },
+    {
+      "id": "game-database",
+      "version": "1.0.0",
+      "name": "Game database",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20260125000000_create_game_tables.sql"
+      },
+      "contractDeclared": true,
+      "inputPorts": [
+        {
+          "id": "revision",
+          "schemaId": "match-revision-v1"
+        }
+      ]
+    },
+    {
+      "id": "static-hosting",
+      "version": "1.0.0",
+      "name": "Amplify static hosting",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "infra/lib/gambit-preview-stack.ts"
+      },
+      "contractDeclared": true
+    },
+    {
+      "id": "lambda-api",
+      "version": "1.0.0",
+      "name": "API compute",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "infra/lib/gambit-preview-stack.ts"
+      },
+      "contractDeclared": true
+    },
+    {
+      "id": "durable-compute",
+      "version": "1.0.0",
+      "name": "Durable compute",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "infra/lib/gambit-preview-stack.ts"
+      },
+      "contractDeclared": true
+    },
+    {
+      "id": "supabase-project",
+      "version": "1.0.0",
+      "name": "Supabase preview services",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "supabase/config.toml"
+      },
+      "contractDeclared": true
+    }
+  ]
+}

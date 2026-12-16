@@ -131,7 +131,7 @@ function requireEditorApi(kind: ProjectResourceKind) {
   }
 }
 
-function projectEffect<Data>(projectSlug: string | undefined, run: (client: Client, signal: AbortSignal) => Promise<Data>, kind?: ProjectResourceKind) {
+function projectEffect<Data>(projectSlug: string | undefined, run: (client: Client, signal: AbortSignal, actor: string) => Promise<Data>, kind?: ProjectResourceKind) {
   return Effect.tryPromise({
     try: async (signal) => {
       setResponseHeader("cache-control", privateProjectHeaders["cache-control"]);
@@ -145,7 +145,7 @@ function projectEffect<Data>(projectSlug: string | undefined, run: (client: Clie
       if (error?.status === 0 || (error?.status ?? 0) >= 500) throw providerProblem("UNKNOWN");
       if (!data?.claims.sub) throw providerProblem("PT401");
       if (kind) requireEditorApi(kind);
-      return run(supabase, signal);
+      return run(supabase, signal, data.claims.sub);
     },
     catch: (cause) => cause instanceof AipError ? cause : providerProblem("UNKNOWN"),
   }).pipe(Effect.timeoutFail({
@@ -214,10 +214,23 @@ export function readProjectJob(projectSlug: string, id: string) {
   });
 }
 
-export function readProjectMemberships() {
-  return projectEffect(undefined, async (client, signal) => decodeRpc(
+async function projectMemberships(client: Client, signal: AbortSignal) {
+  return decodeRpc(
     await client.rpc("ontology_projects").abortSignal(signal), validateProjects,
-  ));
+  );
+}
+
+export function readProjectMemberships() {
+  return projectEffect(undefined, projectMemberships);
+}
+
+export function requireProjectEditor(projectSlug: string) {
+  return projectEffect(projectSlug, async (client, signal, actor) => {
+    const project = (await projectMemberships(client, signal)).find(({ slug }) => slug === projectSlug);
+    if (!project) throw providerProblem("PT404");
+    if (project.role !== "editor" && project.role !== "maintainer") throw providerProblem("PT403");
+    return { actor, repository: project.repository };
+  });
 }
 
 async function legacyRead<Data>(work: Effect.Effect<Data, AipError>): Promise<OntologyResult<Data>> {

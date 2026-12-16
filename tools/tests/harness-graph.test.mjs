@@ -10,6 +10,7 @@ import { Effect } from "effect";
 import { DataTransferSchema, ProjectGraphSchema } from "../../contracts/generated/ogentic/harness/v1/graph_pb.ts";
 import { compileHarnessGraph, readHarnessGraph, verifyPublishedHarnessGraph } from "../../contracts/harness/graph.ts";
 import { readPublishedHarnessRelease } from "../../contracts/harness/release.ts";
+import { validateApplicationGraph } from "../application-graph.ts";
 
 const example = JSON.parse(readFileSync(new URL("../../apps/ogentic/web/harness-graph.json", import.meta.url)));
 const payload = {
@@ -40,6 +41,29 @@ test("an authored graph round-trips and routes protobuf payloads to the consumer
     schemaId: "homepage-copy-v1",
     payload,
   });
+});
+
+test("Gambit registration pins a preview graph and its validated command transfer", async () => {
+  const raw = readFileSync(new URL("../../harness/projects/gambit/graph.json", import.meta.url));
+  const digest = await validateApplicationGraph("gambit");
+  assert.equal(digest, createHash("sha256").update(raw).digest("hex"));
+  await assert.rejects(validateApplicationGraph("ogentic-homepage"), /Unregistered application graph/);
+  await assert.rejects(validateApplicationGraph("../gambit"), /Invalid application slug/);
+
+  const graph = run(compileHarnessGraph({ ...JSON.parse(raw.toString("utf8")), revisionId: digest }));
+  const decoded = run(readHarnessGraph(graph.toBinary()));
+  const command = {
+    gameId: "00000000-0000-0000-0000-000000000001",
+    commandId: "00000000-0000-0000-0000-000000000002",
+    expectedRevision: 0,
+    action: "submit-vote",
+  };
+  const transfer = run(graph.encodeTransfer("gambit-web-to-game-api", command, "preview"));
+  assert.deepEqual(run(decoded.decodeTransfer(transfer, "preview")), {
+    schemaId: "game-command-v1", nodeId: "game-api", portId: "command", payload: command,
+  });
+  rejects(decoded.decodeTransfer(transfer, "production"), /known deployment environment/);
+  rejects(graph.encodeTransfer("gambit-web-to-game-api", { ...command, expectedRevision: -1 }, "preview"), /does not match/);
 });
 
 test("Protovalidate rejects invalid node fields and missing layer data after decoding", () => {

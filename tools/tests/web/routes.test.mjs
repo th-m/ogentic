@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash, createHmac } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { after, mock, test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { decodePlatformConfiguration } from "../../../apps/ogentic/web/src/platform/verified-configurations.ts";
@@ -439,4 +440,82 @@ test("lists only visible projects with an opaque page token", async () => {
   assert.deepEqual(second.projects.map(({ name }) => name), ["projects/another-project"]);
   assert.equal(second.nextPageToken, undefined);
   assert.equal((await call(`${graphApi}/revisions?pageToken=${encodeURIComponent(first.nextPageToken)}`, { headers })).status, 400);
+});
+
+test("keeps local run controls and CLI outputs private to authenticated project editors", async () => {
+  const headers = await signedInHeaders();
+  const localOrigin = "https://app.ogentic.localhost:4173";
+  const runPath = "/v1/projects/test-project/applicationRuns";
+  const callLocal = (path, init) => app.fetch(new Request(new URL(path, localOrigin), init));
+  const runHome = process.env.OGENTIC_RUN_HOME;
+  const previousKey = process.env.OGENTIC_TEST_WEB_SECRET;
+  const cwd = process.cwd();
+  const fixture = realpathSync(mkdtempSync(join(tmpdir(), "ogentic-web-runs-")));
+  const workspace = join(fixture, "apps/ogentic/web");
+  const components = "/projects/test-project/components";
+  try {
+    delete process.env.OGENTIC_RUN_HOME;
+    assert.equal((await callLocal(runPath, { headers })).status, 404);
+    assert.doesNotMatch(await (await callLocal(components, { headers })).text(), /Local application runs/);
+
+    mkdirSync(join(fixture, "tools"));
+    mkdirSync(join(fixture, "state"));
+    mkdirSync(workspace, { recursive: true });
+    writeFileSync(join(fixture, "state/test-project.json"), "{}");
+    writeFileSync(join(fixture, "tools/application-run.ts"), `
+      import assert from "node:assert/strict";
+      const [action, project, intent] = process.argv.slice(2);
+      assert.ok(process.versions.bun);
+      assert.equal(process.env.OGENTIC_RUN_HOME, ${JSON.stringify(join(fixture, "state"))});
+      assert.equal(process.env.OGENTIC_ACTOR, ${JSON.stringify(user.id)});
+      assert.equal(process.env.OGENTIC_REPOSITORY, "test/project");
+      assert.equal(process.env.OGENTIC_TEST_WEB_SECRET, undefined);
+      const run = {
+        id: "pinned-run", project, repository: "test/project", intent: intent ?? "Existing run", status: "queued",
+        base: "base-sha", graphDigest: "graph-sha", branch: "graph/pinned", updatedAt: "2026-01-01T00:00:00Z",
+        checks: [{ name: "Build", passed: true, privateOutput: "hidden" }],
+        pr: "https://github.com/test/project/pull/5?private=hidden", preview: "javascript:untrusted", lease: "hidden",
+      };
+      console.log(JSON.stringify(action === "list" ? [run] : run));
+    `);
+    process.chdir(workspace);
+    process.env.OGENTIC_RUN_HOME = "state";
+    process.env.OGENTIC_TEST_WEB_SECRET = "isolated";
+    assert.equal((await call(runPath, { headers })).status, 404);
+    assert.equal((await callLocal(runPath)).status, 401);
+    assert.equal((await callLocal("/v1/projects/another-project/applicationRuns", { headers })).status, 403);
+    assert.equal((await callLocal("/v1/projects/missing-project/applicationRuns", { headers })).status, 404);
+    assert.match(await (await callLocal(components, { headers })).text(), /Local application runs/);
+
+    const payload = { intent: "  Keep the heading 'Round complete'  ", actor: "other-user", repository: "other/project" };
+    const post = (body, origin) => callLocal(runPath, {
+      method: "POST", headers: { ...headers, ...(origin && { origin }) }, body: JSON.stringify(body),
+    });
+    assert.equal((await post(payload)).status, 403);
+    assert.equal((await post(payload, appOrigin)).status, 403);
+    assert.equal((await post({ intent: " ".repeat(4001) }, localOrigin)).status, 400);
+
+    const list = await callLocal(runPath, { headers });
+    assert.equal(list.status, 200);
+    assert.equal(list.headers.get("cache-control"), "private, no-store");
+    const [run] = await list.json();
+    assert.equal(run.intent, "Existing run");
+    assert.equal(run.base, "base-sha");
+    assert.equal(run.graphDigest, "graph-sha");
+    assert.equal(run.pr, pullRequestUrl);
+    assert.equal(run.preview, undefined);
+    assert.equal(run.lease, undefined);
+    assert.deepEqual(run.checks, [{ name: "Build", passed: true }]);
+
+    const start = await post(payload, localOrigin);
+    assert.equal(start.status, 200);
+    assert.deepEqual(await start.json(), { ...run, intent: payload.intent.trim() });
+  } finally {
+    if (runHome === undefined) delete process.env.OGENTIC_RUN_HOME;
+    else process.env.OGENTIC_RUN_HOME = runHome;
+    if (previousKey === undefined) delete process.env.OGENTIC_TEST_WEB_SECRET;
+    else process.env.OGENTIC_TEST_WEB_SECRET = previousKey;
+    process.chdir(cwd);
+    rmSync(fixture, { recursive: true, force: true });
+  }
 });

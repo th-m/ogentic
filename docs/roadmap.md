@@ -36,6 +36,17 @@ Make Ogentic a cloud AI harness built on Strands. Give every run the project’s
 
 **Pilot acceptance.** A user can see the pinned run inputs, pull request, compatibility result and preview for the tested commit in Projects. A seeded Playwright failure produces a trace, a patch and exactly one automatic fresh preview that runs the same check. A second failure or a failure that needs provider or credential changes shows the evidence for handoff. Verify that the pilot identity can deploy only to preview.
 
+## Gambit application pilot
+
+The [local run report and operator guide](gambit-pilot.md) tracks the first tenant game. A local worker produced [Gambit draft 5](https://github.com/th-m/gambit/pull/5) and a browser-tested, loopback-only build. The hosted Strands milestone and hosted game acceptance remain open. The first run took 22 minutes from queue to local preview receipt. This is elapsed time for one run with concurrent human and agent work.
+
+| Priority | Observation and impact | Owner and next acceptance check |
+| --- | --- | --- |
+| P0 | One run could build locally but could neither bind a live editor nor deliver a hosted URL. AWS sign-in expired and the only visible Gambit database was inactive. The GitHub App and control-plane editor mapping were unverified. | Tenant connections. Before work starts, show a renewable readiness report for the intended account, App installation, protected branch, project membership, isolated database and callback origins. Prove expiry and recovery without changing targets. |
+| P0 | Provisioning and evidence collection remain separate from the worker. A local artifact receipt cannot establish that the cloud runs the checked code. | Delivery. Bind stack, Amplify build, function versions and migration to one commit. Resume after a lost response without another deployment. Require a real signed-in, mixed game and duplicate-event replay at that URL. |
+| P1 | One operator coordinated 55 patch submissions and five final check invocations. A zero-byte workflow reached the workspace before review caught it. | Worker. Keep the new empty-file and planned-path checks. Add a managed queue consumer, immutable step evidence, a clean checkout and check scheduling by tree. Prove one trace-driven repair, then stop on a second failure. |
+| P1 | The old app and the preview have different build paths. The old suite produced the same 43 failures and 21 TypeScript diagnostics on the base and candidate. | Verification. Store a baseline per target, identify new regressions and label the preview actually under test. Prevent unrelated successful deploy checks from supplying the preview receipt. |
+
 ## Proposed milestones after the pilot
 
 2. **Versioned component releases.** Compare the candidate to its registered reference in Ogentic Supabase. Check Protobuf, graph ports and existing consumers. CI reports the reason for the version bump, validates the current Git base, and records the released version, artifact and environment. Show that an additive change passes existing consumers and a breaking change waits for reconciliation.

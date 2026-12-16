@@ -48,6 +48,8 @@ jobs:
           git diff --exit-code -- contracts/generated contracts/rust/graph.binpb
           npm run check:harness-graph
           npm run test:harness-graph
+          npm run check:application-run
+          npm run test:application-run
           npm run generate:platform-components
           npm run check:platform-components
       - name: Install the pinned Rust toolchain
