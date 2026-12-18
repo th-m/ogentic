@@ -1,8 +1,8 @@
 {
-  "revisionId": "gambit-preview-v1",
+  "revisionId": "gambit-preview-v2",
   "gitRevision": {
     "repositoryId": "961238056",
-    "commitSha": "04df5b41c5b0ecb6676ac628a0a4cc40a6453663"
+    "commitSha": "3293d5920421c6cc9b16a61bb39a4cb30866c350"
   },
   "nodes": [
     {
@@ -47,7 +47,7 @@
         "framework": "React Router static SPA with TypeScript built and checked on Bun"
       },
       "sourceFile": {
-        "path": "app/root.tsx"
+        "path": "preview/main.tsx"
       },
       "componentType": {
         "id": "gambit-web",
@@ -105,7 +105,7 @@
         "engine": "Supabase PostgreSQL"
       },
       "sourceFile": {
-        "path": "supabase/migrations/20260125000000_create_game_tables.sql"
+        "path": "supabase/migrations/20261216230736_gambit_preview_runtime.sql"
       },
       "componentType": {
         "id": "game-database",
@@ -443,7 +443,7 @@
       "name": "Gambit web",
       "layer": "COMPONENT_LAYER_FRONTEND",
       "sourceFile": {
-        "path": "app/root.tsx"
+        "path": "preview/main.tsx"
       },
       "contractDeclared": true,
       "inputPorts": [
@@ -513,7 +513,7 @@
       "name": "Game database",
       "layer": "COMPONENT_LAYER_DATABASE",
       "sourceFile": {
-        "path": "supabase/migrations/20260125000000_create_game_tables.sql"
+        "path": "supabase/migrations/20261216230736_gambit_preview_runtime.sql"
       },
       "contractDeclared": true,
       "inputPorts": [

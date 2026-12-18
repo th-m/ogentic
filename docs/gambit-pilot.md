@@ -1,8 +1,8 @@
 # Gambit through the local application worker
 
-The [project registration](../harness/projects/gambit/registration.json) pins the source for the [preview graph](../harness/projects/gambit/graph.json). The game is in [th-m/gambit draft 5](https://github.com/th-m/gambit/pull/5). Its [operator guide](https://github.com/th-m/gambit/blob/7255ef1f865925ce7b2df0bbc284d48dc0473672/PREVIEW.md) covers the one-command local launch and separate AWS preview gates.
+The [project registration](../harness/projects/gambit/registration.json) pins the [preview graph](../harness/projects/gambit/graph.json) to the merged Gambit source. [Gambit #7](https://github.com/th-m/gambit/pull/7) supersedes [#5](https://github.com/th-m/gambit/pull/5) and [#6](https://github.com/th-m/gambit/pull/6). The [operator guide](https://github.com/th-m/gambit/blob/3293d5920421c6cc9b16a61bb39a4cb30866c350/PREVIEW.md) covers local play and the AWS preview. SMS delivery remains disabled pending Twilio approval.
 
-## Pilot record
+## Original pilot record
 
 | Evidence | Value |
 | --- | --- |
