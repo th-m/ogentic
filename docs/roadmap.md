@@ -47,6 +47,21 @@ The [local run report and operator guide](gambit-pilot.md) tracks the first tena
 | P1 | One operator coordinated 55 patch submissions and five final check invocations. A zero-byte workflow reached the workspace before review caught it. | Worker. Keep the new empty-file and planned-path checks. Add a managed queue consumer, immutable step evidence, a clean checkout and check scheduling by tree. Prove one trace-driven repair, then stop on a second failure. |
 | P1 | The old app and the preview have different build paths. The old suite produced the same 43 failures and 21 TypeScript diagnostics on the base and candidate. | Verification. Store a baseline per target, identify new regressions and label the preview actually under test. Prevent unrelated successful deploy checks from supplying the preview receipt. |
 
+### Gambit theme pilot
+
+[Gambit #8](https://github.com/th-m/gambit/pull/8) reached the AWS sandbox at `9e62ef1`. Each of the four worlds completed a match with a Google host and seven guests. Across 24 ballots, each of the 140 recorded votes corresponded to one voter and one commit per ballot. A fifth match finished with a solo host and four bots. All five durable executions succeeded.
+
+The times below are approximate observations from one run. The final column lists checks still open for Ogentic.
+
+| Priority | Observed friction and recovery | Owner and next acceptance check |
+| --- | --- | --- |
+| P1 | Occupied ports 4317 and 4318 blocked Playwright. Adding support for an isolated pair, 4417 and 4418, took about one minute. | Worker. Run two previews concurrently. Verify that each browser suite and receipt uses its own web and API ports and that stopping one leaves the other running. |
+| P1 | AWS CLI 2.37.9 did not recognize `amplifygen3`. Extracting CLI 2.44.3 locally from a signed package restored the command in about two minutes. | Delivery. Check command availability before building, report the executable path and version, and verify recovery on a clean runner without changing the system CLI. |
+| P1 | The CDK template checked for a bootstrap parameter absent from the sandbox. The operator compared it with the deployed stack and removed the generated bootstrap check for the prebuilt packages. | Delivery. Support prebuilt packages explicitly in synthesis. Compare resources with the existing stack and reject unexpected replacements before deploying. |
+| P1 | Direct Auth requests previously bypassed the consent page. The [deployed Send SMS hook](gambit-pilot.md#preview-sms-verification) now rejects them without a fresh receipt. | Identity. Include the isolated Auth hook test and a hosted refusal check in the release workflow for future phone sign-in changes. |
+| P1 | An eight-player test failed because CSS uppercased the winner text. Embedded SVG data URLs coincided with a 2 GB Playwright trace. Diagnosis took about three minutes. The preview switched to blob URLs and the eight-seat rerun passed. | Verification. Check the winner across all eight screens independently of capitalization. Force one failure, record the new trace size and confirm the trace still identifies the failing seat and action. |
+| P2 | The text worker applied more than 50 files without hitting a limit. Compact WebP images and grouped inline SVGs passed checksum verification and kept the local preview under its 100-file cap. | Worker. Report the emitted file count before preview verification. Exercise the 100-file boundary and confirm that changing one served asset invalidates the receipt. |
+
 ## Proposed milestones after the pilot
 
 2. **Versioned component releases.** Compare the candidate to its registered reference in Ogentic Supabase. Check Protobuf, graph ports and existing consumers. CI reports the reason for the version bump, validates the current Git base, and records the released version, artifact and environment. Show that an additive change passes existing consumers and a breaking change waits for reconciliation.
