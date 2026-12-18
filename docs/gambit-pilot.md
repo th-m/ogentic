@@ -8,7 +8,7 @@ The approved Twilio campaign is active on the sandbox preview. The game API reco
 
 The sender deployed at `82e1470` as version 1 in `GambitPreviewSms`. The existing game API and durable workflow stayed at version 6. The endpoint rejected unsigned and altered requests with HTTP 401. A direct request to Supabase Auth without consent returned HTTP 403. The isolated Auth suite covered a new user, a returning user, missing and expired consent, and replay.
 
-The verified carrier delivery and phone sign-in predated activation of the hook. To verify delivery through the new sender, use a signed-out browser and match a fresh consent receipt to one claim, a delivered message and a subsequent sign-in for the same recipient. Keep phone numbers and codes out of the verification record.
+After activation, a signed-out browser requested one text from the preview. The hook claimed the accepted receipt exactly once, 0.903 seconds after consent. Twilio reported delivery, Supabase confirmed sign-in for the same recipient within 16 seconds of consent, and the preview showed Create room. Repeat this check after sender changes and keep phone numbers and codes out of the verification record.
 
 ## Original pilot record
 
