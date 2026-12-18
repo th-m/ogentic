@@ -1,8 +1,8 @@
 {
-  "revisionId": "gambit-preview-v2",
+  "revisionId": "gambit-preview-v3",
   "gitRevision": {
     "repositoryId": "961238056",
-    "commitSha": "3293d5920421c6cc9b16a61bb39a4cb30866c350"
+    "commitSha": "092366fcfbd866a0470b7b260fa2a256e1b1db24"
   },
   "nodes": [
     {
@@ -190,6 +190,59 @@
         "Keep production data and credentials outside the preview definition.",
         "Store credential references only."
       ]
+    },
+    {
+      "id": "sms-hook",
+      "name": "Sign-in text sender",
+      "backend": {
+        "runtime": "Rust on AWS Lambda"
+      },
+      "sourceFile": {
+        "path": "backend/game-api/src/bin/sms-hook.rs"
+      },
+      "componentType": {
+        "id": "sms-hook",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Authenticate Supabase Send SMS signatures and require a matching recipient before requesting a claim.",
+        "Consume one current sign-in consent receipt per event before contacting the approved messaging service. Never retry an uncertain send."
+      ]
+    },
+    {
+      "id": "sms-compute",
+      "name": "SMS hook endpoint",
+      "infrastructure": {
+        "provider": "AWS",
+        "resourceType": "API Gateway and a versioned Lambda for the Supabase Send SMS hook"
+      },
+      "sourceFile": {
+        "path": "infra/lib/gambit-sms-stack.ts"
+      },
+      "componentType": {
+        "id": "sms-compute",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Release the sender independently of the game workflow. Resolve signing and delivery credentials only in the preview stack."
+      ]
+    },
+    {
+      "id": "sms-claims",
+      "name": "Consent claims",
+      "database": {
+        "engine": "Supabase PostgreSQL"
+      },
+      "sourceFile": {
+        "path": "supabase/migrations/20261218172000_gambit_sms_hook.sql"
+      },
+      "componentType": {
+        "id": "sms-claims",
+        "version": "1.0.0"
+      },
+      "constraints": [
+        "Only the service role can claim an unspent receipt within 30 seconds. Never record raw numbers or codes in claims."
+      ]
     }
   ],
   "relationships": [
@@ -294,6 +347,24 @@
         "outputPort": "public-state",
         "inputPort": "public-state"
       }
+    },
+    {
+      "id": "gambit-game-to-sms-hook",
+      "sourceId": "gambit-game",
+      "targetId": "sms-hook",
+      "contains": {}
+    },
+    {
+      "id": "preview-to-sms-compute",
+      "sourceId": "preview",
+      "targetId": "sms-compute",
+      "contains": {}
+    },
+    {
+      "id": "gambit-game-to-sms-claims",
+      "sourceId": "gambit-game",
+      "targetId": "sms-claims",
+      "contains": {}
     }
   ],
   "dataSchemas": [
@@ -560,6 +631,36 @@
       "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
       "sourceFile": {
         "path": "supabase/config.toml"
+      },
+      "contractDeclared": true
+    },
+    {
+      "id": "sms-hook",
+      "version": "1.0.0",
+      "name": "Sign-in text sender",
+      "layer": "COMPONENT_LAYER_BACKEND",
+      "sourceFile": {
+        "path": "backend/game-api/src/bin/sms-hook.rs"
+      },
+      "contractDeclared": true
+    },
+    {
+      "id": "sms-compute",
+      "version": "1.0.0",
+      "name": "SMS hook endpoint",
+      "layer": "COMPONENT_LAYER_INFRASTRUCTURE",
+      "sourceFile": {
+        "path": "infra/lib/gambit-sms-stack.ts"
+      },
+      "contractDeclared": true
+    },
+    {
+      "id": "sms-claims",
+      "version": "1.0.0",
+      "name": "Consent claims",
+      "layer": "COMPONENT_LAYER_DATABASE",
+      "sourceFile": {
+        "path": "supabase/migrations/20261218172000_gambit_sms_hook.sql"
       },
       "contractDeclared": true
     }

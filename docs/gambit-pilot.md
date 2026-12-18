@@ -1,6 +1,14 @@
 # Gambit through the local application worker
 
-The [project registration](../harness/projects/gambit/registration.json) pins the [preview graph](../harness/projects/gambit/graph.json) to the merged Gambit source. [Gambit #7](https://github.com/th-m/gambit/pull/7) supersedes [#5](https://github.com/th-m/gambit/pull/5) and [#6](https://github.com/th-m/gambit/pull/6). The [operator guide](https://github.com/th-m/gambit/blob/3293d5920421c6cc9b16a61bb39a4cb30866c350/PREVIEW.md) covers local play and the AWS preview. SMS delivery remains disabled pending Twilio approval.
+The [project registration](../harness/projects/gambit/registration.json) pins the [preview graph](../harness/projects/gambit/graph.json) to the merged Gambit source. [Gambit #8](https://github.com/th-m/gambit/pull/8) adds four playable worlds and text sign-in to [#7](https://github.com/th-m/gambit/pull/7), which superseded [#5](https://github.com/th-m/gambit/pull/5) and [#6](https://github.com/th-m/gambit/pull/6). The [operator guide](https://github.com/th-m/gambit/blob/092366fcfbd866a0470b7b260fa2a256e1b1db24/PREVIEW.md) covers local play, AWS deployment and the emergency stop for phone sign-in.
+
+## Preview SMS verification
+
+The approved Twilio campaign is active on the sandbox preview. The game API records consent before it requests a code. Supabase Auth signs a request to a separate Rust Lambda. Only a matching, unspent receipt less than 30 seconds old permits a send. The sender commits the claim before calling Twilio. A claim records permission consumed and does not establish delivery.
+
+The sender deployed at `82e1470` as version 1 in `GambitPreviewSms`. The existing game API and durable workflow stayed at version 6. The endpoint rejected unsigned and altered requests with HTTP 401. A direct request to Supabase Auth without consent returned HTTP 403. The isolated Auth suite covered a new user, a returning user, missing and expired consent, and replay.
+
+The verified carrier delivery and phone sign-in predated activation of the hook. To verify delivery through the new sender, use a signed-out browser and match a fresh consent receipt to one claim, a delivered message and a subsequent sign-in for the same recipient. Keep phone numbers and codes out of the verification record.
 
 ## Original pilot record
 
