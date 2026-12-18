@@ -1,0 +1,18 @@
+{
+  "format": "ogentic.application-registration.v1",
+  "projectSlug": "gambit",
+  "repository": "th-m/gambit",
+  "repositoryId": "961238056",
+  "baseSha": "3293d5920421c6cc9b16a61bb39a4cb30866c350",
+  "graphDigest": "d27c5958323bf975e1aba80a02ee3fd63b2c58118fc2dd8d972ce1d8bcf21b57",
+  "sourceFiles": [
+    { "path": "backend/game-api/src/main.rs", "blobSha": "3fa4f2f41433168e7b67dab5334ae27c399ad73d" },
+    { "path": "backend/match-workflow/src/main.rs", "blobSha": "26460c903a191cb7d1adedd2c57e48dc216d557c" },
+    { "path": "infra/lib/gambit-preview-stack.ts", "blobSha": "eb5a79d9d0ef0a61f869501c771fb35111bfaf7d" },
+    { "path": "preview/main.tsx", "blobSha": "2963cce028e73c121b2a765dbe602f816a1eadff" },
+    { "path": "supabase/config.toml", "blobSha": "149b2d9af51e41c5cac57d44d2ae75ed2eaf8dcf" },
+    { "path": "supabase/migrations/20261216230736_gambit_preview_runtime.sql", "blobSha": "9929a470dae374db4419b27a2d5fbe22053c06cb" },
+    { "path": "technical-plan.md", "blobSha": "53a5386986c45d32e13cdec7ed98cbf17958edf2" }
+  ],
+  "plannedSourceFiles": []
+}

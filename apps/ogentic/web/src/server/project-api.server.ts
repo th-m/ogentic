@@ -10,6 +10,7 @@ import {
   decodeEditorVerifyRequest, editorDraftState, editorResourceState, namedEditorDraft,
 } from "@contracts/domains/projects/editor-operations";
 import { invalidArgument, paginate, readAipJson, respondAip } from "./aip.server";
+import { applicationRunsApi } from "./application-runs.server";
 import {
   readComponentGraph, readOntology, readProjectJob, readProjectMemberships, startComponentGraphJob, startOntologyJob,
   writeComponentDraft, writeOntologyDraft,
@@ -145,6 +146,7 @@ function startProjectOperation(request: Request, slug: string, resource: Project
 }
 
 export function projectApi(request: Request, projectSlug: string, path: string | undefined) {
+  if (path === "applicationRuns" && (request.method === "GET" || request.method === "POST")) return applicationRunsApi(request, projectSlug);
   if (request.method === "GET") {
     if (path === "ontology" || path === "componentGraph") return readProjectResource(request, projectSlug, path);
     if (path === "ontology/draft") return readProjectDraft(request, projectSlug, "ontology");

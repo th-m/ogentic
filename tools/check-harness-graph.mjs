@@ -6,6 +6,7 @@ import { Effect } from "effect";
 import { compileHarnessGraph } from "../contracts/harness/graph.ts";
 import { isRepositorySourcePath } from "../contracts/harness/registry.ts";
 import { readPublishedHarnessRelease } from "../contracts/harness/release.ts";
+import { validateApplicationGraph } from "./application-graph.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const paths = process.argv.slice(2);
@@ -29,7 +30,7 @@ function readRegular(path) {
   return readFileSync(file, "utf8");
 }
 
-function verification(file, raw, graph) {
+async function verification(file, raw, graph) {
   const location = /^harness\/projects\/([a-z0-9-]+)\/graph\.json$/.exec(relative(root, file));
   if (!location) return compileHarnessGraph(graph);
   const slug = location[1];
@@ -38,6 +39,10 @@ function verification(file, raw, graph) {
   const manifestFile = resolve(dirname(file), "manifest.json");
   if (!lstatSync(manifestFile, { throwIfNoEntry: false })) {
     if (isCandidate) throw new Error("Missing candidate export manifest");
+    if (lstatSync(resolve(dirname(file), "registration.json"), { throwIfNoEntry: false })) {
+      await validateApplicationGraph(slug);
+      return Effect.void;
+    }
     return compileHarnessGraph(graph);
   }
 
@@ -70,7 +75,7 @@ for (const path of files) {
   try {
     const raw = readFileSync(path, "utf8");
     const graph = JSON.parse(raw);
-    const result = Effect.runSync(Effect.either(verification(path, raw, graph)));
+    const result = Effect.runSync(Effect.either(await verification(path, raw, graph)));
     if (result._tag === "Left") throw result.left;
     console.log(`${name} · ${graph.nodes.length} nodes and ${graph.relationships?.length ?? 0} relationships validated`);
   } catch (error) {
