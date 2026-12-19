@@ -47,6 +47,17 @@ The [local run report and operator guide](gambit-pilot.md) tracks the first tena
 | P1 | One operator coordinated 55 patch submissions and five final check invocations. A zero-byte workflow reached the workspace before review caught it. | Worker. Keep the new empty-file and planned-path checks. Add a managed queue consumer, immutable step evidence, a clean checkout and check scheduling by tree. Prove one trace-driven repair, then stop on a second failure. |
 | P1 | The old app and the preview have different build paths. The old suite produced the same 43 failures and 21 TypeScript diagnostics on the base and candidate. | Verification. Store a baseline per target, identify new regressions and label the preview actually under test. Prevent unrelated successful deploy checks from supplying the preview receipt. |
 
+### Gambit lobby and recovery
+
+The [worker report](gambit-pilot.md#lobby-and-recovery) separates the checked source, the hosted sandbox and the human sign-in check. Keep the merged base pinned until the Gambit draft lands. Then refresh the source bindings against the actual merge commit and check that the lobby migration moves from planned to pinned.
+
+| Priority | Observed friction and recovery | Owner and next acceptance check |
+| --- | --- | --- |
+| P0 | The connected database account did not include the selected project. Two CLI link attempts returned HTTP 502. Checking the existing project through the management API took about two minutes. | Provider integration. Compare the project ref with the stack, verify read access and the last migration, then refuse a mismatched project before writing. Exercise a failed link with an authenticated fallback. |
+| P1 | The pinned offline Bun image tag was missing. Verifying a cached image with the same Bun version and repeating the signed hook fixture took about a minute. | Verification. Check the three offline images, runtime versions, loopback ports and isolation up front. Run the Auth fixtures without a provider connection or paid messages. |
+| P1 | Two late browser scenarios required another full check of the assembled source. The first partial run was stopped after about 50 seconds. | Worker. Collect file inventories from each contributor before freezing a candidate. Test a delayed submission and ensure no earlier passing check can be reused against a different tree. |
+| P1 | A local readback and a hosted build write to the same output directory. Separate build directories keep the local proof reproducible. | Delivery. Verify both manifests and artifact digests from one source commit and reject any upload that includes local test identities. |
+
 ### Gambit theme pilot
 
 [Gambit #8](https://github.com/th-m/gambit/pull/8) reached the AWS sandbox at `9e62ef1`. Each of the four worlds completed a match with a Google host and seven guests. Across 24 ballots, each of the 140 recorded votes corresponded to one voter and one commit per ballot. A fifth match finished with a solo host and four bots. All five durable executions succeeded.

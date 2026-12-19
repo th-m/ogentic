@@ -52,18 +52,22 @@ test("Gambit registration pins a preview graph and its validated command transfe
 
   const graph = run(compileHarnessGraph({ ...JSON.parse(raw.toString("utf8")), revisionId: digest }));
   const decoded = run(readHarnessGraph(graph.toBinary()));
-  const command = {
-    gameId: "00000000-0000-0000-0000-000000000001",
-    commandId: "00000000-0000-0000-0000-000000000002",
-    expectedRevision: 0,
-    action: "submit-vote",
-  };
+  const command = { id: "vote-2", code: "Q2X9MT", revision: 7, type: "vote", vote: true };
+  const send = (payload) => graph.encodeTransfer("gambit-web-to-game-api", payload, "preview");
+  for (const payload of [
+    { id: "create", type: "create" },
+    { id: "join", type: "join", code: "Q2X9MT" },
+    { id: "confirm", code: "Q2X9MT", revision: 3, type: "confirm", name: "Maya" },
+    { id: "claim", code: "Q2X9MT", revision: 4, type: "approve", member: 3, reservation: 2 },
+  ]) assert.deepEqual(run(decoded.decodeTransfer(run(send(payload)), "preview")).payload, payload);
+  rejects(send({ id: "approve", type: "approve", code: "Q2X9MT", revision: 4 }), /does not match/);
+  rejects(send({ id: "join", type: "join" }), /does not match/);
   const transfer = run(graph.encodeTransfer("gambit-web-to-game-api", command, "preview"));
   assert.deepEqual(run(decoded.decodeTransfer(transfer, "preview")), {
-    schemaId: "game-command-v1", nodeId: "game-api", portId: "command", payload: command,
+    schemaId: "game-command-v2", nodeId: "game-api", portId: "command", payload: command,
   });
   rejects(decoded.decodeTransfer(transfer, "production"), /known deployment environment/);
-  rejects(graph.encodeTransfer("gambit-web-to-game-api", { ...command, expectedRevision: -1 }, "preview"), /does not match/);
+  rejects(graph.encodeTransfer("gambit-web-to-game-api", { ...command, revision: -1 }, "preview"), /does not match/);
 });
 
 test("Protovalidate rejects invalid node fields and missing layer data after decoding", () => {

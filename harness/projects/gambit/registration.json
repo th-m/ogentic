@@ -4,7 +4,7 @@
   "repository": "th-m/gambit",
   "repositoryId": "961238056",
   "baseSha": "092366fcfbd866a0470b7b260fa2a256e1b1db24",
-  "graphDigest": "b94c85dc3c8767821e2e51c4a1d52531063c9c589245c40d4be4419ed4c94015",
+  "graphDigest": "4a3d517785a2e19b443db9dfe54cb22814d32aa4d9a6c26140555f426cc868be",
   "sourceFiles": [
     { "path": "backend/game-api/src/bin/sms-hook.rs", "blobSha": "59f36b7372667092d1bff12afca2133bbd5d99c6" },
     { "path": "backend/game-api/src/main.rs", "blobSha": "5fb68756658705cffbb125333ac5c64d116fae5c" },
@@ -17,5 +17,7 @@
     { "path": "supabase/migrations/20261218172000_gambit_sms_hook.sql", "blobSha": "16791cae28df74ff88da7d4e99786f7ed3c619f3" },
     { "path": "technical-plan.md", "blobSha": "53a5386986c45d32e13cdec7ed98cbf17958edf2" }
   ],
-  "plannedSourceFiles": []
+  "plannedSourceFiles": [
+    "supabase/migrations/20261219203802_gambit_lobby.sql"
+  ]
 }

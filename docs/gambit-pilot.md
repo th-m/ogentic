@@ -2,6 +2,22 @@
 
 The [project registration](../harness/projects/gambit/registration.json) pins the [preview graph](../harness/projects/gambit/graph.json) to the merged Gambit source. [Gambit #8](https://github.com/th-m/gambit/pull/8) adds four playable worlds and text sign-in to [#7](https://github.com/th-m/gambit/pull/7), which superseded [#5](https://github.com/th-m/gambit/pull/5) and [#6](https://github.com/th-m/gambit/pull/6). The [operator guide](https://github.com/th-m/gambit/blob/092366fcfbd866a0470b7b260fa2a256e1b1db24/PREVIEW.md) covers local play, AWS deployment and the emergency stop for phone sign-in.
 
+## Lobby and recovery
+
+[Gambit draft #9](https://github.com/th-m/gambit/pull/9) moves public names inside the shared lobby. The worker used the merged base above and [contract v2](https://github.com/th-m/gambit/blob/b856fd678e0706d5e56dbd75bab8f98a08d8b721/ogentic/contract.md). A host can manage reservations, approve claims, transfer the table and set three timers. Restoring the session looks up one active membership, including a pending seat. A missed action and a deliberate departure use different bot rules.
+
+| Reproducible input or check | Local evidence |
+| --- | --- |
+| Worker | `774970a6-b4a4-442d-9fcd-f0dd27bffc6b` on `graph/gambit-774970a6-b` |
+| Graph SHA-256 | `4a3d517785a2e19b443db9dfe54cb22814d32aa4d9a6c26140555f426cc868be` |
+| Candidate | [`b856fd6`](https://github.com/th-m/gambit/commit/b856fd678e0706d5e56dbd75bab8f98a08d8b721), tree `77e2b48eb3431b55b32a3bc0380dcf2b792a0eb5`, [CI run](https://github.com/th-m/gambit/actions/runs/50538788402) |
+| Worker checks | Rust workspace, TypeScript, CDK synthesis, web build and 32 Chromium scenarios passed on that tree. The local SPA readback SHA-256 was `ff654fcb05d70547d0cfa238bd2a84977c4b238e0fe1b903a5bce5b37febeeba`. |
+| Four worlds | Each ran a complete eight-human game with both reservation paths, one replayed Start, 24 leadership votes, three teams, 11 mission passes, one guess and eight matching reveals. |
+| Recovery | Eight returning sessions joined a second table. Six left the lobby. With all clients away, the server resolved two missed ballots. The guest then left deliberately and reclaimed the same role and disguise. All memberships cleared on completion. |
+| Data and Auth | The disposable database passed concurrent admission, receipt, expiry, visibility, old-state and stale-writer checks. An isolated Auth fixture tested a text host with seven guests. The separate signed SMS hook fixture used a local sink. |
+
+The [roadmap](roadmap.md#gambit-lobby-and-recovery) records the observed delays, recovery steps and owners. The lobby migration is planned against the pinned base. After an approved merge, bind the actual merged source and revalidate. A local receipt cannot establish that the hosted preview serves this commit. For the sandbox, compare the stack versions and package hashes, migration history, Amplify manifest and the [opt-in Google walkthrough](https://github.com/th-m/gambit/blob/b856fd678e0706d5e56dbd75bab8f98a08d8b721/ogentic/verify-preview.ts) separately. Keep room codes, contacts, browser storage and private roles out of the record. Production still requires a reviewed graph export and matching release record.
+
 ## Preview SMS verification
 
 The approved Twilio campaign is active on the sandbox preview. The game API records consent before it requests a code. Supabase Auth signs a request to a separate Rust Lambda. Only a matching, unspent receipt less than 30 seconds old permits a send. The sender commits the claim before calling Twilio. A claim records permission consumed and does not establish delivery.
