@@ -1,22 +1,24 @@
 # Gambit through the local application worker
 
-The [project registration](../harness/projects/gambit/registration.json) pins the [preview graph](../harness/projects/gambit/graph.json) to the merged Gambit source. [Gambit #8](https://github.com/th-m/gambit/pull/8) adds four playable worlds and text sign-in to [#7](https://github.com/th-m/gambit/pull/7), which superseded [#5](https://github.com/th-m/gambit/pull/5) and [#6](https://github.com/th-m/gambit/pull/6). The [operator guide](https://github.com/th-m/gambit/blob/092366fcfbd866a0470b7b260fa2a256e1b1db24/PREVIEW.md) covers local play, AWS deployment and the emergency stop for phone sign-in.
+The [project registration](../harness/projects/gambit/registration.json) pins [preview graph v5](../harness/projects/gambit/graph.json) to [Gambit merge `9833334`](https://github.com/th-m/gambit/commit/9833334fd3219688b3813163385c9e357d5c32e0). All 11 source files, including the lobby migration, are pinned to Git blobs from that commit. The [operator guide](https://github.com/th-m/gambit/blob/9833334fd3219688b3813163385c9e357d5c32e0/PREVIEW.md) covers local play, AWS deployment and the emergency stop for phone sign-in.
 
 ## Lobby and recovery
 
-[Gambit draft #9](https://github.com/th-m/gambit/pull/9) moves public names inside the shared lobby. The worker used the merged base above and [contract v2](https://github.com/th-m/gambit/blob/b856fd678e0706d5e56dbd75bab8f98a08d8b721/ogentic/contract.md). A host can manage reservations, approve claims, transfer the table and set three timers. Restoring the session looks up one active membership, including a pending seat. A missed action and a deliberate departure use different bot rules.
+[Gambit #9](https://github.com/th-m/gambit/pull/9) moves public names inside the shared lobby. A host can manage reservations, approve claims, transfer the table and set three timers. Restoring the session looks up one active membership, including a pending seat. A missed action and a deliberate departure use different bot rules.
+
+The worker started from [`092366f`](https://github.com/th-m/gambit/commit/092366fcfbd866a0470b7b260fa2a256e1b1db24) with graph v4 and [contract v2](https://github.com/th-m/gambit/blob/b856fd678e0706d5e56dbd75bab8f98a08d8b721/ogentic/contract.md). That base came from [Gambit #8](https://github.com/th-m/gambit/pull/8), which added four playable worlds and text sign-in to [#7](https://github.com/th-m/gambit/pull/7). The latter superseded [#5](https://github.com/th-m/gambit/pull/5) and [#6](https://github.com/th-m/gambit/pull/6). The merge of #9 has the same Git tree as the checked candidate below.
 
 | Reproducible input or check | Local evidence |
 | --- | --- |
 | Worker | `774970a6-b4a4-442d-9fcd-f0dd27bffc6b` on `graph/gambit-774970a6-b` |
-| Graph SHA-256 | `4a3d517785a2e19b443db9dfe54cb22814d32aa4d9a6c26140555f426cc868be` |
+| Worker graph v4 SHA-256 | `4a3d517785a2e19b443db9dfe54cb22814d32aa4d9a6c26140555f426cc868be` |
 | Candidate | [`b856fd6`](https://github.com/th-m/gambit/commit/b856fd678e0706d5e56dbd75bab8f98a08d8b721), tree `77e2b48eb3431b55b32a3bc0380dcf2b792a0eb5`, [CI run](https://github.com/th-m/gambit/actions/runs/50538788402) |
 | Worker checks | Rust workspace, TypeScript, CDK synthesis, web build and 32 Chromium scenarios passed on that tree. The local SPA readback SHA-256 was `ff654fcb05d70547d0cfa238bd2a84977c4b238e0fe1b903a5bce5b37febeeba`. |
 | Four worlds | Each ran a complete eight-human game with both reservation paths, one replayed Start, 24 leadership votes, three teams, 11 mission passes, one guess and eight matching reveals. |
 | Recovery | Eight returning sessions joined a second table. Six left the lobby. With all clients away, the server resolved two missed ballots. The guest then left deliberately and reclaimed the same role and disguise. All memberships cleared on completion. |
 | Data and Auth | The disposable database passed concurrent admission, receipt, expiry, visibility, old-state and stale-writer checks. An isolated Auth fixture tested a text host with seven guests. The separate signed SMS hook fixture used a local sink. |
 
-The [roadmap](roadmap.md#gambit-lobby-and-recovery) records the observed delays, recovery steps and owners. The lobby migration is planned against the pinned base. After an approved merge, bind the actual merged source and revalidate. A local receipt cannot establish that the hosted preview serves this commit. For the sandbox, compare the stack versions and package hashes, migration history, Amplify manifest and the [opt-in Google walkthrough](https://github.com/th-m/gambit/blob/b856fd678e0706d5e56dbd75bab8f98a08d8b721/ogentic/verify-preview.ts) separately. Keep room codes, contacts, browser storage and private roles out of the record. Production still requires a reviewed graph export and matching release record.
+The [roadmap](roadmap.md#gambit-lobby-and-recovery) records the observed delays, recovery steps and owners. For the sandbox, compare the stack versions and package hashes, migration history, Amplify manifest and the [opt-in Google walkthrough](https://github.com/th-m/gambit/blob/b856fd678e0706d5e56dbd75bab8f98a08d8b721/ogentic/verify-preview.ts) separately. Keep room codes, contacts, browser storage and private roles out of the record. Production still requires a reviewed graph export and matching release record.
 
 ## Preview SMS verification
 

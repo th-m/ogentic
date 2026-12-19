@@ -49,7 +49,7 @@ The [local run report and operator guide](gambit-pilot.md) tracks the first tena
 
 ### Gambit lobby and recovery
 
-The [worker report](gambit-pilot.md#lobby-and-recovery) separates the checked source, the hosted sandbox and the human sign-in check. Keep the merged base pinned until the Gambit draft lands. Then refresh the source bindings against the actual merge commit and check that the lobby migration moves from planned to pinned.
+The [worker report](gambit-pilot.md#lobby-and-recovery) separates the checked source, the hosted sandbox and the human sign-in check. Preview graph v5 pins [Gambit #9](https://github.com/th-m/gambit/pull/9) at merge commit `9833334`, including the lobby migration. Production remains on hold pending a reviewed graph export and matching release record.
 
 | Priority | Observed friction and recovery | Owner and next acceptance check |
 | --- | --- | --- |
