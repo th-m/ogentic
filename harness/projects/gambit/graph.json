@@ -1,8 +1,8 @@
 {
-  "revisionId": "gambit-preview-v3",
+  "revisionId": "gambit-preview-v5",
   "gitRevision": {
     "repositoryId": "961238056",
-    "commitSha": "092366fcfbd866a0470b7b260fa2a256e1b1db24"
+    "commitSha": "9833334fd3219688b3813163385c9e357d5c32e0"
   },
   "nodes": [
     {
@@ -18,7 +18,10 @@
           "Two independent signed-in sessions join a lobby by code and preserve their seats through a deep-link reload.",
           "Duplicate or late commands cannot produce more than one state transition or reveal private player data.",
           "One human and four bots can complete a match, and human seats survive reconnects.",
-          "Preview evidence links the exact commit, graph, Amplify artifact, Lambda versions, database migration, and browser results."
+          "Preview evidence links the exact commit, graph, Amplify artifact, Lambda versions, database migration, and browser results.",
+          "Create and join before naming. Restore one active room per identity, including guests and waiting claims.",
+          "Reserve seats, approve claims and confirm unique names before dealing. Close waiting rooms after two hours of inactivity.",
+          "Verify eight human sessions, simultaneous ballots, one bot action per missed deadline and voluntary departure with reclaim."
         ]
       }
     },
@@ -51,12 +54,13 @@
       },
       "componentType": {
         "id": "gambit-web",
-        "version": "1.0.0"
+        "version": "2.0.0"
       },
       "constraints": [
         "Use npm and the lockfile for dependencies.",
         "Render deep links and sign-in callbacks through Amplify Gen 3 static hosting.",
-        "Read only member-authorized public state and player-scoped private data."
+        "Read only member-authorized public state and player-scoped private data.",
+        "Show verified contact fallback only in the joined lobby. Keep drafts private and role cards closed on return."
       ]
     },
     {
@@ -70,13 +74,14 @@
       },
       "componentType": {
         "id": "game-api",
-        "version": "1.0.0"
+        "version": "2.0.0"
       },
       "constraints": [
         "Authenticate the Supabase token and authorize the actor against the game and seat on the server.",
         "Enforce host-only start, frozen rule choices, expected revision, phase and command idempotency.",
         "Persist an accepted command before waking its workflow.",
-        "Return private roles, ballots, effects and identifiers only to the entitled player."
+        "Return private roles, ballots, effects and identifiers only to the entitled player.",
+        "Authorize every host and player action on the server. Reject duplicate names, stale seat ownership and starts before readiness."
       ]
     },
     {
@@ -90,12 +95,13 @@
       },
       "componentType": {
         "id": "match-workflow",
-        "version": "1.0.0"
+        "version": "2.0.0"
       },
       "constraints": [
         "Start one named workflow per match and reconcile missed signals after a resume.",
         "Apply the pinned game rules and recorded randomness to human and bot commands.",
-        "Commit one authoritative revision and its events atomically, even after a retry."
+        "Commit one authoritative revision and its events atomically, even after a retry.",
+        "Wake by the earliest pending deadline. Use one recorded time per step, preserving accepted ballots and consumed abilities on replay."
       ]
     },
     {
@@ -105,16 +111,17 @@
         "engine": "Supabase PostgreSQL"
       },
       "sourceFile": {
-        "path": "supabase/migrations/20261216230736_gambit_preview_runtime.sql"
+        "path": "supabase/migrations/20261219203802_gambit_lobby.sql"
       },
       "componentType": {
         "id": "game-database",
-        "version": "1.0.0"
+        "version": "2.0.0"
       },
       "constraints": [
         "Use forward migrations, stable seats, expected revisions and an append-only command receipt.",
         "Persist public state separately from roles, ballots and private effects.",
-        "Enforce member- and player-scoped database access and live updates."
+        "Enforce member- and player-scoped database access and live updates.",
+        "Admit each identity to one active room atomically. Isolate temporary contacts from receipts and release memberships on either finish path."
       ]
     },
     {
@@ -369,137 +376,371 @@
   ],
   "dataSchemas": [
     {
-      "id": "game-command-v1",
+      "id": "game-command-v2",
       "jsonSchema": {
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "gameId",
-          "commandId",
-          "expectedRevision",
-          "action"
+          "id",
+          "type"
         ],
         "properties": {
-          "gameId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "commandId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "expectedRevision": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "action": {
+          "id": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 80
-          }
-        }
-      }
-    },
-    {
-      "id": "accepted-command-v1",
-      "jsonSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "gameId",
-          "commandId",
-          "expectedRevision",
-          "action",
-          "phaseId",
-          "actorId"
-        ],
-        "properties": {
-          "gameId": {
-            "type": "string",
-            "format": "uuid"
+            "maxLength": 128
           },
-          "commandId": {
+          "code": {
             "type": "string",
-            "format": "uuid"
-          },
-          "expectedRevision": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "action": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 80
-          },
-          "phaseId": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 80
-          },
-          "actorId": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }
-      }
-    },
-    {
-      "id": "match-revision-v1",
-      "jsonSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "gameId",
-          "revision",
-          "commandId"
-        ],
-        "properties": {
-          "gameId": {
-            "type": "string",
-            "format": "uuid"
+            "pattern": "^[A-Z2-9]{6}([A-Z2-9]{2})?$"
           },
           "revision": {
             "type": "integer",
             "minimum": 0
           },
-          "commandId": {
+          "type": {
+            "enum": [
+              "active",
+              "create",
+              "join",
+              "view",
+              "leave",
+              "rejoin",
+              "confirm",
+              "suggest",
+              "remove",
+              "reserve",
+              "release",
+              "request",
+              "withdraw",
+              "approve",
+              "deny",
+              "assign",
+              "start",
+              "settings",
+              "vote",
+              "team",
+              "ability",
+              "skip",
+              "guess"
+            ]
+          },
+          "name": {
             "type": "string",
-            "format": "uuid"
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "member": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reservation": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 10
+          },
+          "mode": {
+            "enum": [
+              "single",
+              "double",
+              "final"
+            ]
+          },
+          "theme": {
+            "enum": [
+              "court",
+              "orbit",
+              "bay",
+              "spy"
+            ]
+          },
+          "timers": {
+            "type": "object",
+            "required": [
+              "vote",
+              "team",
+              "action"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "vote": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "team": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "action": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 300
+              }
+            }
+          },
+          "vote": {
+            "type": "boolean"
+          },
+          "seats": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "target": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "active",
+                    "create"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "code"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "code"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "leave",
+                    "confirm",
+                    "suggest",
+                    "remove",
+                    "reserve",
+                    "release",
+                    "request",
+                    "withdraw",
+                    "approve",
+                    "deny",
+                    "assign",
+                    "start",
+                    "settings",
+                    "vote",
+                    "team",
+                    "ability",
+                    "skip",
+                    "guess"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "revision"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "reserve",
+                    "suggest",
+                    "confirm"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "name"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "release",
+                    "request",
+                    "approve",
+                    "deny",
+                    "assign"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reservation"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "suggest",
+                    "assign",
+                    "approve",
+                    "deny",
+                    "remove"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "member"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "vote"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "vote"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "team"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "seats"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "guess"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "target"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "accepted-command-v2",
+      "jsonSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z2-9]{6}([A-Z2-9]{2})?$"
           }
         }
       }
     },
     {
-      "id": "public-match-state-v1",
+      "id": "match-revision-v2",
       "jsonSchema": {
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "gameId",
-          "revision",
-          "phase",
-          "goodScore",
-          "evilScore"
+          "code",
+          "revision"
         ],
         "properties": {
-          "gameId": {
+          "code": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[A-Z2-9]{6}([A-Z2-9]{2})?$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "public-match-state-v2",
+      "jsonSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "revision",
+          "phase",
+          "good",
+          "evil"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z2-9]{6}([A-Z2-9]{2})?$"
           },
           "revision": {
             "type": "integer",
             "minimum": 0
           },
           "phase": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 80
+            "enum": [
+              "lobby",
+              "leader",
+              "team",
+              "mission",
+              "final",
+              "finished"
+            ]
           },
-          "goodScore": {
+          "good": {
             "type": "integer",
             "minimum": 0
           },
-          "evilScore": {
+          "evil": {
             "type": "integer",
             "minimum": 0
           }
@@ -510,7 +751,7 @@
   "componentTypes": [
     {
       "id": "gambit-web",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "name": "Gambit web",
       "layer": "COMPONENT_LAYER_FRONTEND",
       "sourceFile": {
@@ -520,19 +761,19 @@
       "inputPorts": [
         {
           "id": "public-state",
-          "schemaId": "public-match-state-v1"
+          "schemaId": "public-match-state-v2"
         }
       ],
       "outputPorts": [
         {
           "id": "command",
-          "schemaId": "game-command-v1"
+          "schemaId": "game-command-v2"
         }
       ]
     },
     {
       "id": "game-api",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "name": "Game API",
       "layer": "COMPONENT_LAYER_BACKEND",
       "sourceFile": {
@@ -542,23 +783,23 @@
       "inputPorts": [
         {
           "id": "command",
-          "schemaId": "game-command-v1"
+          "schemaId": "game-command-v2"
         }
       ],
       "outputPorts": [
         {
           "id": "accepted-command",
-          "schemaId": "accepted-command-v1"
+          "schemaId": "accepted-command-v2"
         },
         {
           "id": "public-state",
-          "schemaId": "public-match-state-v1"
+          "schemaId": "public-match-state-v2"
         }
       ]
     },
     {
       "id": "match-workflow",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "name": "Match workflow",
       "layer": "COMPONENT_LAYER_BACKEND",
       "sourceFile": {
@@ -568,29 +809,29 @@
       "inputPorts": [
         {
           "id": "accepted-command",
-          "schemaId": "accepted-command-v1"
+          "schemaId": "accepted-command-v2"
         }
       ],
       "outputPorts": [
         {
           "id": "revision",
-          "schemaId": "match-revision-v1"
+          "schemaId": "match-revision-v2"
         }
       ]
     },
     {
       "id": "game-database",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "name": "Game database",
       "layer": "COMPONENT_LAYER_DATABASE",
       "sourceFile": {
-        "path": "supabase/migrations/20261216230736_gambit_preview_runtime.sql"
+        "path": "supabase/migrations/20261219203802_gambit_lobby.sql"
       },
       "contractDeclared": true,
       "inputPorts": [
         {
           "id": "revision",
-          "schemaId": "match-revision-v1"
+          "schemaId": "match-revision-v2"
         }
       ]
     },
