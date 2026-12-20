@@ -43,6 +43,8 @@ The Storybook and TanStack Start build workflow checks the authored graph. Decla
 
 ## Author and publish components
 
+For an owner-operated production release with local evidence, see the [local graph publisher](local-graph-release.md). It checks two protected merges, records the exact export, and keeps artifact eligibility and observed activation in a private local ledger. Hosted publication uses the separate worker below.
+
 The [component ontology specification](component-ontology.md) lists the concrete application, storage, and provider types and their proposed dedicated contracts.
 
 Open **Projects → Components** for a linked project. A saved draft can hold unfinished Protobuf JSON. A verification job checks a specific draft version against the protected Git base and reports unresolved files, incompatible schema bindings, missing providers, and slot or action errors. Start another verification after changing the draft or its Git base.
