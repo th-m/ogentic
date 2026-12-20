@@ -1,6 +1,8 @@
 # Gambit through the local application worker
 
-The [project registration](../harness/projects/gambit/registration.json) pins [preview graph v5](../harness/projects/gambit/graph.json) to [Gambit merge `9833334`](https://github.com/th-m/gambit/commit/9833334fd3219688b3813163385c9e357d5c32e0). All 11 source files, including the lobby migration, are pinned to Git blobs from that commit. The [operator guide](https://github.com/th-m/gambit/blob/9833334fd3219688b3813163385c9e357d5c32e0/PREVIEW.md) covers local play, AWS deployment and the emergency stop for phone sign-in.
+The [project registration](../harness/projects/gambit/registration.json) pins [preview graph v6](../harness/projects/gambit/graph.json) to [Gambit merge `0b10d68`](https://github.com/th-m/gambit/commit/0b10d68939f3465d83433db29b224048a3c3d1dc). All 11 source files, including the lobby migration, are pinned to Git blobs from that commit. The [operator guide](https://github.com/th-m/gambit/blob/0b10d68939f3465d83433db29b224048a3c3d1dc/PREVIEW.md) covers local play, AWS deployment and the emergency stop for phone sign-in.
+
+The [production manifest](https://github.com/th-m/gambit/blob/0b10d68939f3465d83433db29b224048a3c3d1dc/harness/projects/gambit/manifest.json) binds 12 source files to the implementation in [Gambit #10](https://github.com/th-m/gambit/pull/10). The [local publisher](local-graph-release.md) records publication and deployment separately. The release requires the checked graph merge, matching artifact versions and a live readback.
 
 ## Lobby and recovery
 
@@ -56,7 +58,7 @@ The worker ledger recorded one queue event at 23:03:42 UTC on December 16, 2026,
 - A manual review caught role hints outside the closed card and a delayed Seer victory. Both were repaired through the worker. It also caught an empty generated workflow. The writer now rejects blank payloads and verifies that the planned sources exist when staging the checked tree.
 - Local registration and the disposable binding tests do not create hosted membership. [Bind the project](gambit-project-binding.md) with the actual GitHub App, base protection and authorized editor UUID. The pilot used operator Git credentials for the draft.
 - The AWS sandbox login had expired and the visible Gambit database was inactive. No shared database was resumed or migrated. Require an isolated preview, test users and redirect origins. Record the exact Amplify build, URL, Lambda versions, ZIP digests and live migration plus the signed-in browser and callback replay results. The legacy Netlify status belongs to a different build.
-- A hosted interruption, automatic deployment reconciliation and a deliberately broken hosted preview followed by a bounded repair are still open. Keep production on hold pending a reviewed graph export and exact release record.
+- A hosted interruption, automatic deployment reconciliation and a deliberately broken hosted preview followed by a bounded repair are still open. Each production release requires a reviewed graph export and a matching release record.
 
 ## Configure a local run
 
